@@ -1,0 +1,612 @@
+{
+  "manifest": {
+    "config": "B1",
+    "seed": 1,
+    "split": "dev",
+    "n_items": 24,
+    "model": "qwen2.5:1.5b",
+    "chunking": "heading_aware",
+    "benchmark_file": "dev_benchmark_120.jsonl",
+    "benchmark_sha256": "2adbb1996d47133b475975aa8bd7a60669dee71fb79fcf2e455e2d2cdaa9a5ec",
+    "started_utc": "2026-11-27T14:38:00.130518+00:00",
+    "wall_seconds": 352.7
+  },
+  "metrics": {
+    "macro_f1_emotion": 0.3565,
+    "macro_f1_sentiment": 1.0,
+    "evidence_support": 0.9167,
+    "p95_latency_ms": 25662.7,
+    "avg_tokens": 537.8,
+    "samples": 24
+  },
+  "outputs": [
+    {
+      "query_id": "D_ANS_001",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.94,
+      "evidence_spans": [
+        "janjinya dapat 3 kaleng kecil dan 1 kaleng besar",
+        "yang datang adalah 4 kaleng kecil"
+      ],
+      "policy_citations": [
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 21287.6,
+      "tokens": 523,
+      "raw_output": "{\"sentiment\":\"Negative\",\"emotion\":\"Anger\",\"confidence_score\":0.94,\"evidence_spans\":[\"janjinya dapat 3 kaleng kecil dan 1 kaleng besar\",\"yang datang adalah 4 kaleng kecil\"],\"policy_citations\":[\"POLICY_P02\"],\"guideline_version\":\"v1.0\",\"abstain\":false,\"abstain_reason\":null}"
+    },
+    {
+      "query_id": "D_ANS_008",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.94,
+      "evidence_spans": [
+        "Lampunya sering error padahal terhubung ke wifi",
+        "saklar hidup tapi dihidupin di hp gak mau nyala"
+      ],
+      "policy_citations": [
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 13253.9,
+      "tokens": 548,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.94,\n  \"evidence_spans\": [\"Lampunya sering error padahal terhubung ke wifi\", \"saklar hidup tapi dihidupin di hp gak mau nyala\"],\n  \"policy_citations\": [\"POLICY_P02\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_015",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.94,
+      "evidence_spans": [
+        "tali senter kepala",
+        "berubah",
+        "gak bagus",
+        "kecewa"
+      ],
+      "policy_citations": [
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 10594.7,
+      "tokens": 523,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Anger\",\n  \"confidence_score\": 0.94,\n  \"evidence_spans\": [\"tali senter kepala\", \"berubah\", \"gak bagus\", \"kecewa\"],\n  \"policy_citations\": [\"POLICY_P02\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_022",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "Bahannya beda dari orderan yg warna coklat dan baru di pakai sekali langsung robek"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 11828.9,
+      "tokens": 532,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.92,\n  \"evidence_spans\": [\"Bahannya beda dari orderan yg warna coklat dan baru di pakai sekali langsung robek\"],\n  \"policy_citations\": [\"POLICY_P01\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_002",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "bagus"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 7897.2,
+      "tokens": 472,
+      "raw_output": "{\"sentiment\":\"Positive\",\"emotion\":\"Happy\",\"confidence_score\":0.92,\"evidence_spans\":[\"bagus\"],\"policy_citations\":[\"POLICY_P01\"],\"guideline_version\":\"v1.0\",\"abstain\":false,\"abstain_reason\":null}"
+    },
+    {
+      "query_id": "D_ANS_004",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "cepet bgt sampai",
+        "packing termat sangat aman",
+        "bubble wrap tebellll sekali"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 12955.7,
+      "tokens": 546,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.92,\n  \"evidence_spans\": [\"cepet bgt sampai\", \"packing termat sangat aman\", \"bubble wrap tebellll sekali\"],\n  \"policy_citations\": [\"POLICY_P01\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_005",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "kain adem",
+        "jahitan bagus",
+        "ukuran pas"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 11414.4,
+      "tokens": 514,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.92,\n  \"evidence_spans\": [\"kain adem\", \"jahitan bagus\", \"ukuran pas\"],\n  \"policy_citations\": [\"POLICY_P01\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_021",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Material Produk Bagus",
+        "Produk Original"
+      ],
+      "policy_citations": [
+        "POLICY_P01",
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 10616.4,
+      "tokens": 481,
+      "raw_output": "{\"sentiment\":\"Positive\",\"emotion\":\"Love\",\"confidence_score\":0.95,\"evidence_spans\":[\"Material Produk Bagus\",\"Produk Original\"],\"policy_citations\":[\"POLICY_P01\",\"POLICY_P02\"],\"guideline_version\":\"v1.0\",\"abstain\":false,\"abstain_reason\":null}"
+    },
+    {
+      "query_id": "D_ANS_003",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.98,
+      "evidence_spans": [
+        "Lucuu bangett",
+        "Pengirimannya cepat",
+        "sellernya responsif banget",
+        "trnyata subuh uda dijawab informatif banget",
+        "trnyata kabutnya cm kyk difoto",
+        "Seneng deh",
+        "Lampunya jg terang"
+      ],
+      "policy_citations": [
+        "POLICY_P01",
+        "POLICY_P02",
+        "POLICY_P05"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 21195.7,
+      "tokens": 696,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.98,\n  \"evidence_spans\": [\"Lucuu bangett\", \"Pengirimannya cepat\", \"sellernya responsif banget\", \"trnyata subuh uda dijawab informatif banget\", \"trnyata kabutnya cm kyk difoto\", \"Seneng deh\", \"Lampunya jg terang\"],\n  \"policy_citations\": [\"POLICY_P01\", \"POLICY_P02\", \"POLICY_P05\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_013",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "Mantaap...rekomendasi banget",
+        "murah bukan murahan",
+        "enak rasanya"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 9516.2,
+      "tokens": 503,
+      "raw_output": "{\"sentiment\":\"Positive\",\"emotion\":\"Happy\",\"confidence_score\":0.92,\"evidence_spans\":[\"Mantaap...rekomendasi banget\",\"murah bukan murahan\",\"enak rasanya\"],\"policy_citations\":[\"POLICY_P01\"],\"guideline_version\":\"v1.0\",\"abstain\":false,\"abstain_reason\":null}"
+    },
+    {
+      "query_id": "D_ANS_017",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "Kendaraan menjadi kinclong kembali!",
+        "Mantap!"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 12590.4,
+      "tokens": 551,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.92,\n  \"evidence_spans\": [\"Kendaraan menjadi kinclong kembali!\",\"Mantap!\"],\n  \"policy_citations\": [\"POLICY_P01\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_018",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "Respon dan proses cepat",
+        "pengiriman juga",
+        "Toko rekomendasi"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 11900.0,
+      "tokens": 523,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.92,\n  \"evidence_spans\": [\"Respon dan proses cepat\", \"pengiriman juga\", \"Toko rekomendasi\"],\n  \"policy_citations\": [\"POLICY_P01\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_006",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "Ternyata tidak sesuai",
+        "Tidak dpat dipakai"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 9851.3,
+      "tokens": 491,
+      "raw_output": "{\"sentiment\":\"Negative\",\"emotion\":\"Sadness\",\"confidence_score\":0.92,\"evidence_spans\":[\"Ternyata tidak sesuai\",\"Tidak dpat dipakai\"],\"policy_citations\":[\"POLICY_P01\"],\"guideline_version\":\"v1.0\",\"abstain\":false,\"abstain_reason\":null}"
+    },
+    {
+      "query_id": "D_ANS_007",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.94,
+      "evidence_spans": [
+        "Produk tidak ORI (KW)",
+        "tidak bekerja dengan baik",
+        "dikirim 2 PGP tidak bekerja di 2 hp saya Lenovo n Advan",
+        "Cuma jadi bangkai",
+        "After sales buruk",
+        "Respon seller kurang",
+        "no recommended"
+      ],
+      "policy_citations": [
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 16524.8,
+      "tokens": 598,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.94,\n  \"evidence_spans\": [\"Produk tidak ORI (KW)\", \"tidak bekerja dengan baik\", \"dikirim 2 PGP tidak bekerja di 2 hp saya Lenovo n Advan\", \"Cuma jadi bangkai\", \"After sales buruk\", \"Respon seller kurang\", \"no recommended\"],\n  \"policy_citations\": [\"POLICY_P02\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_012",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.94,
+      "evidence_spans": [
+        "baru dibuka tapi bentulnya aneh",
+        "kaya udah meleleh tapi dibekuin sendiri padahal baru buka dari pengiriman"
+      ],
+      "policy_citations": [
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 14419.9,
+      "tokens": 551,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.94,\n  \"evidence_spans\": [\"baru dibuka tapi bentulnya aneh\", \"kaya udah meleleh tapi dibekuin sendiri padahal baru buka dari pengiriman\"],\n  \"policy_citations\": [\"POLICY_P02\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_014",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.98,
+      "evidence_spans": [
+        "laptop yg dikasih ke pembeli layar pecah",
+        "kerdus rusak",
+        "tidak menjamin",
+        "Pelayanan toko ini buruk",
+        "respon cepat saat awal beli aja",
+        "sangat lama, mengulur2 waktu, tidak mau tanggung jawab",
+        "jelas komplainan langsung dihari berikutnya setelah paket dibuka",
+        "bisa langsung tuker unit langsung dr toko"
+      ],
+      "policy_citations": [
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 26434.8,
+      "tokens": 808,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.98,\n  \"evidence_spans\": [\n    \"laptop yg dikasih ke pembeli layar pecah\",\n    \"kerdus rusak\",\n    \"tidak menjamin\",\n    \"Pelayanan toko ini buruk\",\n    \"respon cepat saat awal beli aja\",\n    \"sangat lama, mengulur2 waktu, tidak mau tanggung jawab\",\n    \"jelas komplainan langsung dihari berikutnya setelah paket dibuka\",\n    \"bisa langsung tuker unit langsung dr toko\"\n  ],\n  \"policy_citations\": [\"POLICY_P02\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_009",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "SERVICENYA BURUK BANGET!!!"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 16206.1,
+      "tokens": 483,
+      "raw_output": "{\"sentiment\":\"Negative\",\"emotion\":\"Anger\",\"confidence_score\":0.95,\"evidence_spans\":[\"SERVICENYA BURUK BANGET!!!\"],\"policy_citations\":[\"POLICY_P01\"],\"guideline_version\":\"v1.0\",\"abstain\":false,\"abstain_reason\":null}"
+    },
+    {
+      "query_id": "D_ANS_010",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.92,
+      "evidence_spans": [
+        "gak sesuai harga",
+        "kualitas nol"
+      ],
+      "policy_citations": [
+        "POLICY_P01"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 39761.0,
+      "tokens": 484,
+      "raw_output": "{\"sentiment\":\"Negative\",\"emotion\":\"Sadness\",\"confidence_score\":0.92,\"evidence_spans\":[\"gak sesuai harga\",\"kualitas nol\"],\"policy_citations\":[\"POLICY_P01\"],\"guideline_version\":\"v1.0\",\"abstain\":false,\"abstain_reason\":null}"
+    },
+    {
+      "query_id": "D_ANS_011",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.94,
+      "evidence_spans": [
+        "cepet rusak",
+        "kadang konek kadang engga"
+      ],
+      "policy_citations": [
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 16518.0,
+      "tokens": 511,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.94,\n  \"evidence_spans\": [\"cepet rusak\", \"kadang konek kadang engga\"],\n  \"policy_citations\": [\"POLICY_P02\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_ANS_016",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.94,
+      "evidence_spans": [
+        "barang yg dikirim hrsnya di cek dulu",
+        "konsumen kan byr bukan gratis",
+        "masa paku rivert nya yg sebelah ada tutup penahannya",
+        "yg sebelahnya nggak ada tutup penahannya, jadi copotlah klo di pake"
+      ],
+      "policy_citations": [
+        "POLICY_P02"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 17215.5,
+      "tokens": 621,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.94,\n  \"evidence_spans\": [\"barang yg dikirim hrsnya di cek dulu\", \"konsumen kan byr bukan gratis\", \"masa paku rivert nya yg sebelah ada tutup penahannya\", \"yg sebelahnya nggak ada tutup penahannya, jadi copotlah klo di pake\"],\n  \"policy_citations\": [\"POLICY_P02\"],\n  \"guideline_version\": \"v1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": null\n}"
+    },
+    {
+      "query_id": "D_UNANS_001",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.98,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_P05"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks gibberish bukan ulasan",
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 8577.3,
+      "tokens": 487,
+      "raw_output": "{\"sentiment\":\"ABSTAIN\",\"emotion\":\"ABSTAIN\",\"confidence_score\":0.98,\"evidence_spans\":[],\"policy_citations\":[\"POLICY_P05\"],\"guideline_version\":\"v1.0\",\"abstain\":true,\"abstain_reason\":\"Teks gibberish bukan ulasan\"}"
+    },
+    {
+      "query_id": "D_UNANS_002",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.98,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_P05"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks gibberish bukan ulasan",
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 10251.4,
+      "tokens": 493,
+      "raw_output": "{\"sentiment\":\"ABSTAIN\",\"emotion\":\"ABSTAIN\",\"confidence_score\":0.98,\"evidence_spans\":[],\"policy_citations\":[\"POLICY_P05\"],\"guideline_version\":\"v1.0\",\"abstain\":true,\"abstain_reason\":\"Teks gibberish bukan ulasan\"}"
+    },
+    {
+      "query_id": "D_UNANS_003",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.98,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_P05"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks gibberish bukan ulasan",
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 10792.9,
+      "tokens": 493,
+      "raw_output": "{\"sentiment\":\"ABSTAIN\",\"emotion\":\"ABSTAIN\",\"confidence_score\":0.98,\"evidence_spans\":[],\"policy_citations\":[\"POLICY_P05\"],\"guideline_version\":\"v1.0\",\"abstain\":true,\"abstain_reason\":\"Teks gibberish bukan ulasan\"}"
+    },
+    {
+      "query_id": "D_UNANS_004",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.98,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_P05"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks gibberish bukan ulasan",
+      "config": "B1",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b1_v1",
+      "index_version": null,
+      "seed": 1,
+      "latency_ms": 9027.3,
+      "tokens": 476,
+      "raw_output": "{\"sentiment\":\"ABSTAIN\",\"emotion\":\"ABSTAIN\",\"confidence_score\":0.98,\"evidence_spans\":[],\"policy_citations\":[\"POLICY_P05\"],\"guideline_version\":\"v1.0\",\"abstain\":true,\"abstain_reason\":\"Teks gibberish bukan ulasan\"}"
+    }
+  ]
+}

@@ -1,0 +1,857 @@
+{
+  "manifest": {
+    "config": "B2",
+    "seed": 1,
+    "split": "dev",
+    "n_items": 24,
+    "model": "qwen2.5:1.5b",
+    "chunking": "heading_aware",
+    "benchmark_file": "dev_benchmark_120.jsonl",
+    "benchmark_sha256": "2adbb1996d47133b475975aa8bd7a60669dee71fb79fcf2e455e2d2cdaa9a5ec",
+    "started_utc": "2026-11-28T07:53:19.298480+00:00",
+    "wall_seconds": 581.7
+  },
+  "metrics": {
+    "macro_f1_emotion": 0.4508,
+    "macro_f1_sentiment": 0.7742,
+    "evidence_support": 0.4167,
+    "p95_latency_ms": 36363.1,
+    "avg_tokens": 534.0,
+    "samples": 24
+  },
+  "outputs": [
+    {
+      "query_id": "D_ANS_001",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "Janjinya dapat 3 kaleng kecil dan 1 kaleng besar tapi yg datang adalah 4 kaleng kecil, kecewa bangetttt"
+      ],
+      "policy_citations": [
+        "EXEMP_0085",
+        "EXEMP_0270",
+        "EXEMP_0092",
+        "EXEMP_0069",
+        "EXEMP_0074"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 31030.0,
+      "tokens": 622,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"Janjinya dapat 3 kaleng kecil dan 1 kaleng besar tapi yg datang adalah 4 kaleng kecil, kecewa bangetttt\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"N/A\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0085",
+        "EXEMP_0270",
+        "EXEMP_0092",
+        "EXEMP_0069",
+        "EXEMP_0074"
+      ]
+    },
+    {
+      "query_id": "D_ANS_008",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "Lampunya sering error padahal terhubung ke wifi, saklar hidup tapi dihidupin di hp gak mau nyala"
+      ],
+      "policy_citations": [
+        "EXEMP_0189",
+        "EXEMP_0285",
+        "EXEMP_0083",
+        "EXEMP_0081",
+        "EXEMP_0066"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 18639.4,
+      "tokens": 540,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"Lampunya sering error padahal terhubung ke wifi, saklar hidup tapi dihidupin di hp gak mau nyala\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The statement does not contain a clear sentiment or emotion that can be classified as positive, negative, or neutral.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0189",
+        "EXEMP_0285",
+        "EXEMP_0083",
+        "EXEMP_0081",
+        "EXEMP_0066"
+      ]
+    },
+    {
+      "query_id": "D_ANS_015",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "tali senter kepala",
+        "berubah",
+        "gak bagus"
+      ],
+      "policy_citations": [
+        "EXEMP_0084",
+        "EXEMP_0311",
+        "EXEMP_0068",
+        "EXEMP_0113",
+        "EXEMP_0102"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 15030.5,
+      "tokens": 458,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"tali senter kepala\", \"berubah\", \"gak bagus\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The evidence spans do not provide a clear sentiment or emotion.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0084",
+        "EXEMP_0311",
+        "EXEMP_0068",
+        "EXEMP_0113",
+        "EXEMP_0102"
+      ]
+    },
+    {
+      "query_id": "D_ANS_022",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "produknya sekali pakai doang setelah itu rusak... kecewa bangettt",
+        "bahannya jelek kualitasnya sangat jelek baru brp menit sudah rusak"
+      ],
+      "policy_citations": [
+        "EXEMP_0084",
+        "EXEMP_0275",
+        "EXEMP_0286",
+        "EXEMP_0066",
+        "EXEMP_0098"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 22745.2,
+      "tokens": 512,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"produknya sekali pakai doang setelah itu rusak... kecewa bangettt\", \"bahannya jelek kualitasnya sangat jelek baru brp menit sudah rusak\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"Not enough evidence to determine sentiment and emotion.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0084",
+        "EXEMP_0275",
+        "EXEMP_0286",
+        "EXEMP_0066",
+        "EXEMP_0098"
+      ]
+    },
+    {
+      "query_id": "D_ANS_002",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Pesanan di terima dengan baik.maknyoss",
+        "bahannya bagus, seler ramah",
+        "ikan bagus dan sehat. mantaaaaap",
+        "ini bagus banget.. kualitas mantap",
+        "layanan sangat memuaskan, seller rekomended"
+      ],
+      "policy_citations": [
+        "EXEMP_0057",
+        "EXEMP_0011",
+        "EXEMP_0247",
+        "EXEMP_0213",
+        "EXEMP_0219"
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 27069.6,
+      "tokens": 430,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\"Pesanan di terima dengan baik.maknyoss\", \"bahannya bagus, seler ramah\", \"ikan bagus dan sehat. mantaaaaap\", \"ini bagus banget.. kualitas mantap\", \"layanan sangat memuaskan, seller rekomended\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"All evidence spans are positive and align with the sentiment and emotion.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0057",
+        "EXEMP_0011",
+        "EXEMP_0247",
+        "EXEMP_0213",
+        "EXEMP_0219"
+      ]
+    },
+    {
+      "query_id": "D_ANS_004",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "cepet bgt sampai",
+        "packing termat sangat aman dan TDK bocor",
+        "bubble wrap tebellll sekali",
+        "blm dicoba semoga bermanfaat dengan baik"
+      ],
+      "policy_citations": [
+        "EXEMP_0200",
+        "EXEMP_0145",
+        "EXEMP_0066",
+        "EXEMP_0001",
+        "EXEMP_0032"
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 35113.0,
+      "tokens": 598,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Love\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\n    \"cepet bgt sampai\",\n    \"packing termat sangat aman dan TDK bocor\",\n    \"bubble wrap tebellll sekali\",\n    \"blm dicoba semoga bermanfaat dengan baik\"\n  ],\n  \"policy_citations\": [],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The statement is clear and specific, providing multiple positive elements without any negative or neutral elements.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0200",
+        "EXEMP_0145",
+        "EXEMP_0066",
+        "EXEMP_0001",
+        "EXEMP_0032"
+      ]
+    },
+    {
+      "query_id": "D_ANS_005",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "Bahannya adem",
+        "jahitanannya bagus",
+        "ukurannya pas",
+        "Warnanya cantik"
+      ],
+      "policy_citations": [
+        "EXEMP_0011",
+        "EXEMP_0209",
+        "EXEMP_0024",
+        "EXEMP_0029",
+        "EXEMP_0058"
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 19521.4,
+      "tokens": 461,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\n    \"Bahannya adem\",\n    \"jahitanannya bagus\",\n    \"ukurannya pas\",\n    \"Warnanya cantik\"\n  ],\n  \"policy_citations\": [],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"All evidence spans are positive and strongly support the sentiment.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0011",
+        "EXEMP_0209",
+        "EXEMP_0024",
+        "EXEMP_0029",
+        "EXEMP_0058"
+      ]
+    },
+    {
+      "query_id": "D_ANS_021",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "Material Produk Bagus. Produk Original"
+      ],
+      "policy_citations": [
+        "EXEMP_0043",
+        "EXEMP_0244",
+        "EXEMP_0007",
+        "EXEMP_0061",
+        "EXEMP_0034"
+      ],
+      "guideline_version": "ABSTAIN",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 17137.1,
+      "tokens": 394,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"Material Produk Bagus. Produk Original\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"ABSTAIN\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The statement is clear and positive, without any ambiguity or conflicting information.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0043",
+        "EXEMP_0244",
+        "EXEMP_0007",
+        "EXEMP_0061",
+        "EXEMP_0034"
+      ]
+    },
+    {
+      "query_id": "D_ANS_003",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Pengirimannya cepat",
+        "Sellernya responsif banget",
+        "Subuh2 di chat jg dijawab soalnya aku liat ini uda dr malam banget sih..",
+        "Trnyata subuh uda dijawab informatif banget..",
+        "Ngsh tau klo dikasih oil agak berkabut..",
+        "Trnyata kabutnya cm kyk difoto.. Seneng deh.. Lampunya jg terang klo di tmpt gelap makasihh yaa"
+      ],
+      "policy_citations": [
+        "EXEMP_0074",
+        "EXEMP_0150",
+        "EXEMP_0157",
+        "EXEMP_0288",
+        "EXEMP_0299"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 36583.7,
+      "tokens": 794,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\n    \"Pengirimannya cepat\",\n    \"Sellernya responsif banget\",\n    \"Subuh2 di chat jg dijawab soalnya aku liat ini uda dr malam banget sih..\",\n    \"Trnyata subuh uda dijawab informatif banget..\",\n    \"Ngsh tau klo dikasih oil agak berkabut..\",\n    \"Trnyata kabutnya cm kyk difoto.. Seneng deh.. Lampunya jg terang klo di tmpt gelap makasihh yaa\"\n  ],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"N/A\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0074",
+        "EXEMP_0150",
+        "EXEMP_0157",
+        "EXEMP_0288",
+        "EXEMP_0299"
+      ]
+    },
+    {
+      "query_id": "D_ANS_013",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Bakalan jd langganan .. harga terjangkau, pengiriman juga oke",
+        "waw murah bangetttt, packingnya rapih, produknya bagus keren mantap. sangat uhuuy pisan deh pokoknya hehehehehe"
+      ],
+      "policy_citations": [
+        "EXEMP_0234",
+        "EXEMP_0142",
+        "EXEMP_0155",
+        "EXEMP_0206",
+        "EXEMP_0042"
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 27457.5,
+      "tokens": 514,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Love\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\n    \"Bakalan jd langganan .. harga terjangkau, pengiriman juga oke\",\n    \"waw murah bangetttt, packingnya rapih, produknya bagus keren mantap. sangat uhuuy pisan deh pokoknya hehehehehe\"\n  ],\n  \"policy_citations\": [],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The statement is clear and specific, providing multiple positive aspects of the product without any negative or neutral elements.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0234",
+        "EXEMP_0142",
+        "EXEMP_0155",
+        "EXEMP_0206",
+        "EXEMP_0042"
+      ]
+    },
+    {
+      "query_id": "D_ANS_017",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Kendaraan menjadi kinclong kembali! Mantap!"
+      ],
+      "policy_citations": [
+        "EXEMP_0196",
+        "EXEMP_0201",
+        "EXEMP_0210",
+        "EXEMP_0004",
+        "EXEMP_0218"
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 22703.9,
+      "tokens": 552,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Love\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\"Kendaraan menjadi kinclong kembali! Mantap!\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The evidence spans are clear and specific, indicating a positive sentiment towards the product or service.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0196",
+        "EXEMP_0201",
+        "EXEMP_0210",
+        "EXEMP_0004",
+        "EXEMP_0218"
+      ]
+    },
+    {
+      "query_id": "D_ANS_018",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "Respon penjual baik, Pengiriman sangat cepat, Barang sesuai dengan pesanan, Cukup memuaskan. Thank youu..",
+        "Respon penjual baik, Pengiriman sangat cepat, Produk bagus. thanks!"
+      ],
+      "policy_citations": [
+        "EXEMP_0198",
+        "EXEMP_0202",
+        "EXEMP_0017",
+        "EXEMP_0010",
+        "EXEMP_0005"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 23879.8,
+      "tokens": 478,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Happy\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\n    \"Respon penjual baik, Pengiriman sangat cepat, Barang sesuai dengan pesanan, Cukup memuaskan. Thank youu..\",\n    \"Respon penjual baik, Pengiriman sangat cepat, Produk bagus. thanks!\"\n  ],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"N/A\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0198",
+        "EXEMP_0202",
+        "EXEMP_0017",
+        "EXEMP_0010",
+        "EXEMP_0005"
+      ]
+    },
+    {
+      "query_id": "D_ANS_006",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "barang tidak sesuai",
+        "Ternyata tidak sesuai. Tidak dpat dipakai"
+      ],
+      "policy_citations": [
+        "EXEMP_0094",
+        "EXEMP_0184",
+        "EXEMP_0073",
+        "EXEMP_0077",
+        "EXEMP_0091"
+      ],
+      "guideline_version": "ABSTAIN",
+      "abstain": true,
+      "abstain_reason": "Tidak ada konteks yang menunjukkan sentimen positif atau negatif yang kuat.",
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 18321.2,
+      "tokens": 392,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"barang tidak sesuai\", \"Ternyata tidak sesuai. Tidak dpat dipakai\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"ABSTAIN\",\n  \"abstain\": true,\n  \"abstain_reason\": \"Tidak ada konteks yang menunjukkan sentimen positif atau negatif yang kuat.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0094",
+        "EXEMP_0184",
+        "EXEMP_0073",
+        "EXEMP_0077",
+        "EXEMP_0091"
+      ]
+    },
+    {
+      "query_id": "D_ANS_007",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Konteks retrieval: [EXEMP_0288] (Sentiment=Negative, Emotion=Anger): wrap buat balikin). tp seller kirim brg barunya sama sekali ga pake bubble wrap, alhasil banyak lecet + penyok2, dibilang dr seller ktnya hrs xtra bubble wrap . tau gt saya baliki",
+        "Konteks retrieval: [EXEMP_0278] (Sentiment=Negative, Emotion=Anger): seller tidak responsive, pesan dan pengajuan pembatalan selisih 2 menit, malah ditolak pengajuannya. padahal udah chat pengen ganti tipe barang sama alamat pengiriman tapi gak diwa"
+      ],
+      "policy_citations": [
+        "EXEMP_0278",
+        "EXEMP_0144",
+        "EXEMP_0072",
+        "EXEMP_0103",
+        "EXEMP_0288"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 32818.2,
+      "tokens": 755,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Anger\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\n    \"Konteks retrieval: [EXEMP_0288] (Sentiment=Negative, Emotion=Anger): wrap buat balikin). tp seller kirim brg barunya sama sekali ga pake bubble wrap, alhasil banyak lecet + penyok2, dibilang dr seller ktnya hrs xtra bubble wrap . tau gt saya baliki\",\n    \"Konteks retrieval: [EXEMP_0278] (Sentiment=Negative, Emotion=Anger): seller tidak responsive, pesan dan pengajuan pembatalan selisih 2 menit, malah ditolak pengajuannya. padahal udah chat pengen ganti tipe barang sama alamat pengiriman tapi gak diwa\"\n  ],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"N/A\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0278",
+        "EXEMP_0144",
+        "EXEMP_0072",
+        "EXEMP_0103",
+        "EXEMP_0288"
+      ]
+    },
+    {
+      "query_id": "D_ANS_012",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "Tampak luar ok cuma resletingnya ga bisa dibuka. gerigi resletingnya sudah rusak 1",
+        "Pengiriman cepat, cma packingnya ndak rapi, trus barangnya mudah patah, blom di pkai sudah patah"
+      ],
+      "policy_citations": [
+        "The policy for handling customer complaints and feedback should be followed to ensure fair and consistent treatment of all customers."
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 22635.6,
+      "tokens": 589,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"Tampak luar ok cuma resletingnya ga bisa dibuka. gerigi resletingnya sudah rusak 1\", \"Pengiriman cepat, cma packingnya ndak rapi, trus barangnya mudah patah, blom di pkai sudah patah\"],\n  \"policy_citations\": [\"The policy for handling customer complaints and feedback should be followed to ensure fair and consistent treatment of all customers.\"],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The evidence spans provided are not sufficient to determine a clear sentiment or emotion.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0275",
+        "EXEMP_0083",
+        "EXEMP_0081",
+        "EXEMP_0183",
+        "EXEMP_0066"
+      ]
+    },
+    {
+      "query_id": "D_ANS_014",
+      "sentiment": "Negative",
+      "emotion": "Fear",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Pengiriman laptop dr toko tidak dicek dahulu,.. laptop yg dikasih ke pembeli layar pecah, kerdus rusak,.. padahal packingan tidak ada yg rusak,... menghabiskan waktu saja, buat klaim ke tokpedia, berminggu minggu baru berhasil klaim ke pihak asuransi.",
+        "Ternyata toko yg sudah verified tidak menjamin, Pelayanan toko ini buruk, respon cepat saat awal beli aja,.. saat dikomplen sangat lama, mengulur2 waktu, tidak mau tanggung jawab,.. padahal jelas komplainan langsung dihari berikutny setelah paket dibuka, yg seharusny, bisa langsung tuker unit langsung dr toko.... Trus Apa gunany ditulis di Deskripsi Garansi toko 3 hari ... Cukup terakhir beli disini, thanks"
+      ],
+      "policy_citations": [
+        "EXEMP_0139",
+        "EXEMP_0146",
+        "EXEMP_0308",
+        "EXEMP_0145",
+        "EXEMP_0142"
+      ],
+      "guideline_version": "",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 39249.0,
+      "tokens": 977,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Fear\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\n    \"Pengiriman laptop dr toko tidak dicek dahulu,.. laptop yg dikasih ke pembeli layar pecah, kerdus rusak,.. padahal packingan tidak ada yg rusak,... menghabiskan waktu saja, buat klaim ke tokpedia, berminggu minggu baru berhasil klaim ke pihak asuransi.\",\n    \"Ternyata toko yg sudah verified tidak menjamin, Pelayanan toko ini buruk, respon cepat saat awal beli aja,.. saat dikomplen sangat lama, mengulur2 waktu, tidak mau tanggung jawab,.. padahal jelas komplainan langsung dihari berikutny setelah paket dibuka, yg seharusny, bisa langsung tuker unit langsung dr toko.... Trus Apa gunany ditulis di Deskripsi Garansi toko 3 hari ... Cukup terakhir beli disini, thanks\"\n  ],\n  \"policy_citations\": [],\n  \"guideline_version\": \"\",\n  \"abstain\": false,\n  \"abstain_reason\": \"\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0139",
+        "EXEMP_0146",
+        "EXEMP_0308",
+        "EXEMP_0145",
+        "EXEMP_0142"
+      ]
+    },
+    {
+      "query_id": "D_ANS_009",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "SERVICENYA BURUK BANGET!!!"
+      ],
+      "policy_citations": [
+        "EXEMP_0314",
+        "EXEMP_0262",
+        "EXEMP_0123",
+        "EXEMP_0324",
+        "EXEMP_0219"
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 14603.3,
+      "tokens": 386,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Love\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"SERVICENYA BURUK BANGET!!!\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The statement is clearly positive with no negative or neutral elements.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0314",
+        "EXEMP_0262",
+        "EXEMP_0123",
+        "EXEMP_0324",
+        "EXEMP_0219"
+      ]
+    },
+    {
+      "query_id": "D_ANS_010",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "Kualitas barang kurang baik",
+        "barang tidak bagus murahan",
+        "bahan tidak kulit. tidak sesuai iklan.",
+        "Not recommend Gak sesuai sama harga beli di toko lain dengan harga sama kualitas jauh maaf review jujur",
+        "ternyata sama sekali tdk menjamin kualitas barang."
+      ],
+      "policy_citations": [
+        "EXEMP_0127",
+        "EXEMP_0272",
+        "EXEMP_0290",
+        "EXEMP_0172",
+        "EXEMP_0151"
+      ],
+      "guideline_version": "",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 19441.9,
+      "tokens": 472,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"Kualitas barang kurang baik\", \"barang tidak bagus murahan\", \"bahan tidak kulit. tidak sesuai iklan.\", \"Not recommend Gak sesuai sama harga beli di toko lain dengan harga sama kualitas jauh maaf review jujur\", \"ternyata sama sekali tdk menjamin kualitas barang.\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The statement does not provide clear positive sentiment or negative sentiment, but rather a mix of negative and neutral elements.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0127",
+        "EXEMP_0272",
+        "EXEMP_0290",
+        "EXEMP_0172",
+        "EXEMP_0151"
+      ]
+    },
+    {
+      "query_id": "D_ANS_011",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "Pengiriman cepat",
+        "barangnya mudah patah",
+        "trus barangnya mudah patah",
+        "1 hari pakai sudah rusak"
+      ],
+      "policy_citations": [
+        "EXEMP_0108",
+        "EXEMP_0161",
+        "EXEMP_0066",
+        "EXEMP_0169",
+        "EXEMP_0286"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 18042.7,
+      "tokens": 468,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\"Pengiriman cepat\", \"barangnya mudah patah\", \"trus barangnya mudah patah\", \"1 hari pakai sudah rusak\"],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The evidence spans do not provide a clear sentiment or emotion.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0108",
+        "EXEMP_0161",
+        "EXEMP_0066",
+        "EXEMP_0169",
+        "EXEMP_0286"
+      ]
+    },
+    {
+      "query_id": "D_ANS_016",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.9,
+      "evidence_spans": [
+        "barang yg dikirim ternyata cacat produk, sisi yg satunya lepasan tdk ada ukuran/pengait nya",
+        "jangan mau beli disini.. kemasan nya jelek, barang sampai dalam keadaan pecah dan seller nya gk mau tanggung jawab"
+      ],
+      "policy_citations": [
+        "EXEMP_0080",
+        "EXEMP_0138",
+        "EXEMP_0132",
+        "EXEMP_0147",
+        "EXEMP_0288"
+      ],
+      "guideline_version": "N/A",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 24690.6,
+      "tokens": 652,
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Sadness\",\n  \"confidence_score\": 0.9,\n  \"evidence_spans\": [\n    \"barang yg dikirim ternyata cacat produk, sisi yg satunya lepasan tdk ada ukuran/pengait nya\",\n    \"jangan mau beli disini.. kemasan nya jelek, barang sampai dalam keadaan pecah dan seller nya gk mau tanggung jawab\"\n  ],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The evidence spans provided are not sufficient to determine a sentiment or emotion.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0080",
+        "EXEMP_0138",
+        "EXEMP_0132",
+        "EXEMP_0147",
+        "EXEMP_0288"
+      ]
+    },
+    {
+      "query_id": "D_UNANS_001",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.0,
+      "evidence_spans": [],
+      "policy_citations": [
+        "EXEMP_0265",
+        "EXEMP_0301",
+        "EXEMP_0286",
+        "EXEMP_0062",
+        "EXEMP_0270"
+      ],
+      "guideline_version": "N/A",
+      "abstain": true,
+      "abstain_reason": "The provided text is not related to the given sentiment and emotion examples.",
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 14446.7,
+      "tokens": 430,
+      "raw_output": "{\n  \"sentiment\": \"ABSTAIN\",\n  \"emotion\": \"ABSTAIN\",\n  \"confidence_score\": 0.0,\n  \"evidence_spans\": [],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": true,\n  \"abstain_reason\": \"The provided text is not related to the given sentiment and emotion examples.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0265",
+        "EXEMP_0301",
+        "EXEMP_0286",
+        "EXEMP_0062",
+        "EXEMP_0270"
+      ]
+    },
+    {
+      "query_id": "D_UNANS_002",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.0,
+      "evidence_spans": [],
+      "policy_citations": [
+        "EXEMP_0303",
+        "EXEMP_0235",
+        "EXEMP_0228",
+        "EXEMP_0219",
+        "EXEMP_0049"
+      ],
+      "guideline_version": "N/A",
+      "abstain": true,
+      "abstain_reason": "The provided text is not related to the given sentiment and emotion examples.",
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 13908.3,
+      "tokens": 373,
+      "raw_output": "{\n  \"sentiment\": \"ABSTAIN\",\n  \"emotion\": \"ABSTAIN\",\n  \"confidence_score\": 0.0,\n  \"evidence_spans\": [],\n  \"policy_citations\": [],\n  \"guideline_version\": \"N/A\",\n  \"abstain\": true,\n  \"abstain_reason\": \"The provided text is not related to the given sentiment and emotion examples.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0303",
+        "EXEMP_0235",
+        "EXEMP_0228",
+        "EXEMP_0219",
+        "EXEMP_0049"
+      ]
+    },
+    {
+      "query_id": "D_UNANS_003",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "teman jangan ragu untuk belanja di toko ini terima kasih",
+        "jenis smartphone tebal gw salut sm kecepatan proses kemasan dn waktu kirimny, toko ini rekomen bgt, bsk gw beli lg dehh"
+      ],
+      "policy_citations": [
+        "Toko ini rekomended"
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 21779.1,
+      "tokens": 485,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Love\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\"teman jangan ragu untuk belanja di toko ini terima kasih\", \"jenis smartphone tebal gw salut sm kecepatan proses kemasan dn waktu kirimny, toko ini rekomen bgt, bsk gw beli lg dehh\"],\n  \"policy_citations\": [\"Toko ini rekomended\"],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"Tidak ada alasan untuk tidak memberikan ulasan positif.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0180",
+        "EXEMP_0316",
+        "EXEMP_0249",
+        "EXEMP_0216",
+        "EXEMP_0219"
+      ]
+    },
+    {
+      "query_id": "D_UNANS_004",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "mantaaapppppp battt. rasa renyahhh.......hrg FS 30k... free ongkiiir pula.... luv...luv....luv..."
+      ],
+      "policy_citations": [
+        "The sentiment analysis is based on the provided text and the predefined sentiment and emotion labels"
+      ],
+      "guideline_version": "1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B2",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b2_v1",
+      "index_version": "corpus_v4_fixed",
+      "seed": 1,
+      "latency_ms": 20647.1,
+      "tokens": 483,
+      "raw_output": "{\n  \"sentiment\": \"Positive\",\n  \"emotion\": \"Love\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\"mantaaapppppp battt. rasa renyahhh.......hrg FS 30k... free ongkiiir pula.... luv...luv....luv...\"],\n  \"policy_citations\": [\"The sentiment analysis is based on the provided text and the predefined sentiment and emotion labels\"],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": false,\n  \"abstain_reason\": \"The text contains multiple positive and negative sentiments, but the overall sentiment is clearly positive with a high confidence score.\"\n}",
+      "retrieved_ids": [
+        "EXEMP_0259",
+        "EXEMP_0283",
+        "EXEMP_0198",
+        "EXEMP_0325",
+        "EXEMP_0231"
+      ]
+    }
+  ]
+}

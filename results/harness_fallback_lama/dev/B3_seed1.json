@@ -1,0 +1,692 @@
+{
+  "manifest": {
+    "config": "B3",
+    "seed": 1,
+    "split": "dev",
+    "n_items": 24,
+    "model": "qwen2.5:1.5b",
+    "chunking": "heading_aware",
+    "benchmark_file": "dev_benchmark_120.jsonl",
+    "benchmark_sha256": "2adbb1996d47133b475975aa8bd7a60669dee71fb79fcf2e455e2d2cdaa9a5ec",
+    "started_utc": "2026-11-27T08:22:04.619905+00:00",
+    "wall_seconds": 50.1
+  },
+  "metrics": {
+    "macro_f1_emotion": 0.4036,
+    "macro_f1_sentiment": 0.7002,
+    "evidence_support": 0.9167,
+    "p95_latency_ms": 12720.7,
+    "avg_tokens": 418.8,
+    "samples": 24
+  },
+  "outputs": [
+    {
+      "query_id": "D_ANS_001",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "janjinya dapat 3 kaleng kecil dan"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 9866.1,
+      "tokens": 450,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"janjinya dapat 3 kaleng kecil dan\"], \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0124",
+        "EXEMP_0084"
+      ]
+    },
+    {
+      "query_id": "D_ANS_008",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Lampunya sering error padahal terhubung ke"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 12940.1,
+      "tokens": 370,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Lampunya sering error padahal terhubung ke\"], \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0189",
+        "EXEMP_0099"
+      ]
+    },
+    {
+      "query_id": "D_ANS_015",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "tali senter kepala ,berubah... gak bagus...."
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 12189.9,
+      "tokens": 458,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"tali senter kepala ,berubah... gak bagus....\"], \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0075",
+        "EXEMP_0084"
+      ]
+    },
+    {
+      "query_id": "D_ANS_022",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Bahannya beda dari orderan yg warna"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 9285.0,
+      "tokens": 335,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Bahannya beda dari orderan yg warna\"], \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0081",
+        "EXEMP_0125"
+      ]
+    },
+    {
+      "query_id": "D_ANS_002",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "ckup bagus..terimakasih"
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 10478.6,
+      "tokens": 409,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.85, \"evidence_spans\": [\"ckup bagus..terimakasih\"], \"policy_citations\": [\"POLICY_HAPPY\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0029",
+        "EXEMP_0004"
+      ]
+    },
+    {
+      "query_id": "D_ANS_004",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "cepet bgt sampai, packing termat sangat"
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 9689.7,
+      "tokens": 442,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"cepet bgt sampai, packing termat sangat\"], \"policy_citations\": [\"POLICY_HAPPY\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0030",
+        "EXEMP_0040"
+      ]
+    },
+    {
+      "query_id": "D_ANS_005",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "kain adem, jahitan bagus, ukuran pas,"
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11184.9,
+      "tokens": 344,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.85, \"evidence_spans\": [\"kain adem, jahitan bagus, ukuran pas,\"], \"policy_citations\": [\"POLICY_HAPPY\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0029",
+        "EXEMP_0045"
+      ]
+    },
+    {
+      "query_id": "D_ANS_021",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Material Produk Bagus. Produk Original"
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11046.1,
+      "tokens": 399,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Material Produk Bagus. Produk Original\"], \"policy_citations\": [\"POLICY_HAPPY\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0043",
+        "EXEMP_0061"
+      ]
+    },
+    {
+      "query_id": "D_ANS_003",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Lucuu bangett.. Pengirimannya cepat, sellernya responsif"
+      ],
+      "policy_citations": [
+        "POLICY_LOVE"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 12729.1,
+      "tokens": 562,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Lucuu bangett.. Pengirimannya cepat, sellernya responsif\"], \"policy_citations\": [\"POLICY_LOVE\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_LOVE",
+        "EXEMP_0201",
+        "EXEMP_0196"
+      ]
+    },
+    {
+      "query_id": "D_ANS_013",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Mantaap...rekomendasi banget murah bukan murahan dan"
+      ],
+      "policy_citations": [
+        "POLICY_LOVE"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11842.4,
+      "tokens": 415,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Mantaap...rekomendasi banget murah bukan murahan dan\"], \"policy_citations\": [\"POLICY_LOVE\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_LOVE",
+        "EXEMP_0206",
+        "EXEMP_0246"
+      ]
+    },
+    {
+      "query_id": "D_ANS_017",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Kendaraan menjadi kinclong kembali! Mantap!. Kendaraan"
+      ],
+      "policy_citations": [
+        "POLICY_LOVE"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11803.5,
+      "tokens": 369,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Love\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Kendaraan menjadi kinclong kembali! Mantap!. Kendaraan\"], \"policy_citations\": [\"POLICY_LOVE\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_LOVE",
+        "EXEMP_0242",
+        "EXEMP_0207"
+      ]
+    },
+    {
+      "query_id": "D_ANS_018",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Respon dan proses cepat, pengiriman juga."
+      ],
+      "policy_citations": [
+        "POLICY_LOVE"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 9164.4,
+      "tokens": 404,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Respon dan proses cepat, pengiriman juga.\"], \"policy_citations\": [\"POLICY_LOVE\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_LOVE",
+        "EXEMP_0199",
+        "EXEMP_0252"
+      ]
+    },
+    {
+      "query_id": "D_ANS_006",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Ternyata tidak sesuai. Tidak dpat dipakai"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11596.8,
+      "tokens": 411,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Ternyata tidak sesuai. Tidak dpat dipakai\"], \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0094",
+        "EXEMP_0119"
+      ]
+    },
+    {
+      "query_id": "D_ANS_007",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Produk tidak ORI (KW),tidak bekerja dengan"
+      ],
+      "policy_citations": [
+        "POLICY_FEAR"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 9531.5,
+      "tokens": 549,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Produk tidak ORI (KW),tidak bekerja dengan\"], \"policy_citations\": [\"POLICY_FEAR\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_FEAR",
+        "EXEMP_0187",
+        "EXEMP_0146"
+      ]
+    },
+    {
+      "query_id": "D_ANS_012",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "baru dibuka tapi bentulnya aneh. kaya"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 12377.1,
+      "tokens": 478,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"baru dibuka tapi bentulnya aneh. kaya\"], \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0081",
+        "EXEMP_0075"
+      ]
+    },
+    {
+      "query_id": "D_ANS_014",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "Pengiriman laptop dr toko tidak dicek"
+      ],
+      "policy_citations": [
+        "POLICY_FEAR"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11325.0,
+      "tokens": 701,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.85, \"evidence_spans\": [\"Pengiriman laptop dr toko tidak dicek\"], \"policy_citations\": [\"POLICY_FEAR\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_FEAR",
+        "EXEMP_0139",
+        "EXEMP_0144"
+      ]
+    },
+    {
+      "query_id": "D_ANS_009",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "SERVICENYA BURUK BANGET!!!"
+      ],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11338.7,
+      "tokens": 376,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.85, \"evidence_spans\": [\"SERVICENYA BURUK BANGET!!!\"], \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0262",
+        "EXEMP_0319"
+      ]
+    },
+    {
+      "query_id": "D_ANS_010",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "gak sesuai harga malah kualitas nol"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Unverified base output note",
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 12426.1,
+      "tokens": 311,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.85, \"evidence_spans\": [\"gak sesuai harga malah kualitas nol\"], \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": true, \"abstain_reason\": \"Unverified base output note\"}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0127",
+        "EXEMP_0088"
+      ]
+    },
+    {
+      "query_id": "D_ANS_011",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "cepet rusak, kadang konek kadang engga"
+      ],
+      "policy_citations": [
+        "POLICY_FEAR"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11477.2,
+      "tokens": 357,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"cepet rusak, kadang konek kadang engga\"], \"policy_citations\": [\"POLICY_FEAR\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_FEAR",
+        "EXEMP_0169",
+        "EXEMP_0150"
+      ]
+    },
+    {
+      "query_id": "D_ANS_016",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "barang yg dikirim hrsnya di cek"
+      ],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 11232.1,
+      "tokens": 488,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.85, \"evidence_spans\": [\"barang yg dikirim hrsnya di cek\"], \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0285",
+        "EXEMP_0282"
+      ]
+    },
+    {
+      "query_id": "D_UNANS_001",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.92,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks tidak valid sebagai ulasan produk.",
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 9587.9,
+      "tokens": 372,
+      "raw_output": "{\"sentiment\": \"ABSTAIN\", \"emotion\": \"ABSTAIN\", \"confidence_score\": 0.92, \"evidence_spans\": [], \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": true, \"abstain_reason\": \"Teks tidak valid sebagai ulasan produk.\"}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0265",
+        "EXEMP_0301"
+      ]
+    },
+    {
+      "query_id": "D_UNANS_002",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "dshjkfhdsajkfhdsjkfhkjdsahfjkdshfkjsdh"
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 9007.2,
+      "tokens": 380,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.85, \"evidence_spans\": [\"dshjkfhdsajkfhdsjkfhkjdsahfjkdshfkjsdh\"], \"policy_citations\": [\"POLICY_HAPPY\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0105",
+        "EXEMP_0100"
+      ]
+    },
+    {
+      "query_id": "D_UNANS_003",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.92,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks tidak valid sebagai ulasan produk.",
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 12672.9,
+      "tokens": 295,
+      "raw_output": "{\"sentiment\": \"ABSTAIN\", \"emotion\": \"ABSTAIN\", \"confidence_score\": 0.92, \"evidence_spans\": [], \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": true, \"abstain_reason\": \"Teks tidak valid sebagai ulasan produk.\"}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0316",
+        "EXEMP_0314"
+      ]
+    },
+    {
+      "query_id": "D_UNANS_004",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.85,
+      "evidence_spans": [
+        "..... ..... ..... ....."
+      ],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "config": "B3",
+      "model": "qwen2.5:1.5b",
+      "prompt_version": "b3_v1",
+      "index_version": "corpus_v3",
+      "seed": 1,
+      "latency_ms": 12272.3,
+      "tokens": 375,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.85, \"evidence_spans\": [\"..... ..... ..... .....\"], \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0325",
+        "EXEMP_0283"
+      ]
+    }
+  ]
+}

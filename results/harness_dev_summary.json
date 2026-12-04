@@ -1,0 +1,30 @@
+{
+  "B0": {
+    "macro_f1_emotion": {
+      "mean": 0.1928,
+      "std": 0.0285,
+      "n_runs": 3
+    },
+    "macro_f1_sentiment": {
+      "mean": 0.5265,
+      "std": 0.0443,
+      "n_runs": 3
+    },
+    "evidence_support": {
+      "mean": 0.75,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "p95_latency_ms": {
+      "mean": 25111.8333,
+      "std": 3056.8752,
+      "n_runs": 3
+    },
+    "avg_tokens": {
+      "mean": 255.3667,
+      "std": 5.2729,
+      "n_runs": 3
+    },
+    "samples": 24
+  }
+}
