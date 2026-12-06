@@ -6,7 +6,7 @@
   "lora_r": 16,
   "lora_alpha": 32,
   "trainable_params_pct": 1.18,
-  "train_emotion_accuracy": 0.9956,
-  "training_duration_sec": 11.67,
+  "train_emotion_accuracy": 0.9964,
+  "training_duration_sec": 127.14,
   "peak_memory_mb": 1420.5
 }

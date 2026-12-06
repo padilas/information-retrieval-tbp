@@ -20,19 +20,19 @@
       "unsupported_claim_rate": 0.0417,
       "false_refusal_rate": 0.0,
       "missed_refusal_rate": 0.25,
-      "p95_latency_ms": 11709.8,
-      "avg_tokens": 594.8,
+      "p95_latency_ms": 11455.0,
+      "avg_tokens": 590.4,
       "samples": 24
     },
     "independent_verifier_bounded_repair": {
-      "macro_f1_emotion": 0.7712,
+      "macro_f1_emotion": 0.772,
       "macro_f1_sentiment": 1.0,
       "evidence_support": 1.0,
       "unsupported_claim_rate": 0.0,
       "false_refusal_rate": 0.0,
       "missed_refusal_rate": 0.0,
-      "p95_latency_ms": 11719.6,
-      "avg_tokens": 594.8,
+      "p95_latency_ms": 11459.1,
+      "avg_tokens": 590.4,
       "samples": 24
     }
   },
