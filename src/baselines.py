@@ -486,6 +486,11 @@ def run_b6(
             tool_logs.append({"tool": tc.get("tool"), "args": tc.get("args"), "result": res_tc})
 
     if use_tools and not out.get("abstain"):
+        doc_map = {}
+        for d in engine.docs:
+            doc_map.setdefault(d["doc_id"], d)
+        ret_hits = [(doc_map[did], 1.0) for did in out.get("retrieved_ids", []) if did in doc_map]
+
         t1 = execute_authorized_tool("normalize_slang", {"text": text}, budget_state)
         tool_logs.append({"tool": "normalize_slang", "result": t1})
 
@@ -493,6 +498,8 @@ def run_b6(
             "calibrated_affect_probe",
             {"text": text, "candidate_emotion": out["emotion"]},
             budget_state,
+            engine=engine,
+            hits=ret_hits,
         )
         tool_logs.append({"tool": "calibrated_affect_probe", "result": t2})
         if t2.get("status") == "ok":

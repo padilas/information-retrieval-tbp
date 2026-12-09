@@ -9,10 +9,10 @@
   },
   "variants": {
     "b6_without_tools": {
-      "macro_f1_emotion": 0.9577,
+      "macro_f1_emotion": 0.8276,
       "macro_f1_sentiment": 1.0,
       "evidence_support": 1.0,
-      "p95_latency_ms": 11453.8,
+      "p95_latency_ms": 11433.3,
       "avg_tokens": 590.4,
       "samples": 24,
       "tool_correctness": 0.0,
@@ -21,10 +21,10 @@
       "budget_overrun_rate": 0.0
     },
     "b6_with_tools": {
-      "macro_f1_emotion": 0.9577,
+      "macro_f1_emotion": 0.8276,
       "macro_f1_sentiment": 1.0,
       "evidence_support": 1.0,
-      "p95_latency_ms": 11438.1,
+      "p95_latency_ms": 11433.9,
       "avg_tokens": 590.4,
       "samples": 24,
       "tool_correctness": 1.0,

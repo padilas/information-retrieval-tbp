@@ -20,7 +20,7 @@
       "unsupported_claim_rate": 0.0417,
       "false_refusal_rate": 0.0,
       "missed_refusal_rate": 0.25,
-      "p95_latency_ms": 11455.0,
+      "p95_latency_ms": 11445.9,
       "avg_tokens": 590.4,
       "samples": 24
     },
@@ -31,7 +31,7 @@
       "unsupported_claim_rate": 0.0,
       "false_refusal_rate": 0.0,
       "missed_refusal_rate": 0.0,
-      "p95_latency_ms": 11459.1,
+      "p95_latency_ms": 11445.2,
       "avg_tokens": 590.4,
       "samples": 24
     }

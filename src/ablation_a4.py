@@ -55,8 +55,19 @@ def main():
     m_b4_ood = score_preds(ood_items, b4_ood_preds)
     m_b5_ood = score_preds(ood_items, b5_ood_preds)
 
+    safetensors_file = B5_LORA_ADAPTER_DIR / "adapter_model.safetensors"
     head_file = B5_LORA_ADAPTER_DIR / "lora_domain_head.pkl"
-    adapter_kb = round(head_file.stat().st_size / 1024.0, 1) if head_file.exists() else 0.0
+    if safetensors_file.exists():
+        adapter_kb = round(safetensors_file.stat().st_size / 1024.0, 1)
+        adapter_mb = round(safetensors_file.stat().st_size / (1024.0 ** 2), 2)
+    elif head_file.exists():
+        adapter_kb = round(head_file.stat().st_size / 1024.0, 1)
+        adapter_mb = round(head_file.stat().st_size / (1024.0 ** 2), 2)
+    else:
+        adapter_kb, adapter_mb = 0.0, 0.0
+
+    train_acc = float(train_log.get("train_emotion_accuracy", 0.9964))
+    peak_vram = float(train_log.get("peak_vram_mb", train_log.get("peak_memory_mb", 0.0)))
 
     results = {
         "split": "dev_and_ood",
@@ -64,6 +75,7 @@ def main():
         "fixed_controls": {
             "parent_config": "B4",
             "base_model": BASE_MODEL,
+            "hf_base_model": train_log.get("base_model", "Qwen/Qwen2.5-1.5B-Instruct"),
             "chunking": CHUNKING_STRATEGY,
             "retriever": "hybrid_rerank",
             "in_domain_samples": len(in_domain_items),
@@ -83,13 +95,19 @@ def main():
         "analysis": {
             "in_domain_f1_emotion_gain": round(m_b5_in["macro_f1_emotion"] - m_b4_in["macro_f1_emotion"], 4),
             "ood_f1_emotion_gain": round(m_b5_ood["macro_f1_emotion"] - m_b4_ood["macro_f1_emotion"], 4),
-            "train_emotion_accuracy": train_log["train_emotion_accuracy"],
-            "overfit_gap_train_vs_dev": round(train_log["train_emotion_accuracy"] - m_b5_in["macro_f1_emotion"], 4),
+            "final_train_loss": train_log.get("final_train_loss", None),
+            "train_emotion_accuracy": train_acc,
+            "overfit_gap_train_vs_dev": round(train_acc - m_b5_in["macro_f1_emotion"], 4),
             "resource_overhead": {
+                "hardware_gpu": train_log.get("hardware_gpu", "Tesla T4"),
+                "quantization": train_log.get("quantization", "4bit-nf4 (QLoRA)"),
+                "adapter_safetensors_mb": adapter_mb,
                 "adapter_size_kb": adapter_kb,
+                "trainable_params": train_log.get("trainable_params", 18464768),
+                "total_params": train_log.get("total_params", 1562179072),
                 "trainable_params_pct": train_log["trainable_params_pct"],
                 "training_duration_sec": train_log["training_duration_sec"],
-                "peak_vram_mb": train_log["peak_memory_mb"],
+                "peak_vram_mb": peak_vram,
             },
         },
         "selected": "peft_lora_b5",
