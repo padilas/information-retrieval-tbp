@@ -4,6 +4,7 @@
   "fixed_controls": {
     "parent_config": "B4",
     "base_model": "qwen2.5:1.5b",
+    "hf_base_model": "Qwen/Qwen2.5-1.5B-Instruct",
     "chunking": "heading_aware",
     "retriever": "hybrid_rerank",
     "in_domain_samples": 24,
@@ -20,48 +21,54 @@
         "macro_f1_emotion": 0.772,
         "macro_f1_sentiment": 1.0,
         "evidence_support": 1.0,
-        "p95_latency_ms": 11436.8,
+        "p95_latency_ms": 11435.0,
         "avg_tokens": 590.4,
         "samples": 24
       },
       "ood_category_drift": {
-        "macro_f1_emotion": 0.3202,
-        "macro_f1_sentiment": 0.3111,
-        "evidence_support": 0.9583,
-        "p95_latency_ms": 11691.5,
-        "avg_tokens": 570.4,
+        "macro_f1_emotion": 0.3169,
+        "macro_f1_sentiment": 0.2946,
+        "evidence_support": 0.875,
+        "p95_latency_ms": 11692.4,
+        "avg_tokens": 564.8,
         "samples": 24
       }
     },
     "peft_lora_b5": {
       "in_domain": {
-        "macro_f1_emotion": 0.9577,
+        "macro_f1_emotion": 0.8276,
         "macro_f1_sentiment": 1.0,
         "evidence_support": 1.0,
-        "p95_latency_ms": 11470.8,
+        "p95_latency_ms": 11437.2,
         "avg_tokens": 590.4,
         "samples": 24
       },
       "ood_category_drift": {
-        "macro_f1_emotion": 0.5661,
-        "macro_f1_sentiment": 0.4894,
-        "evidence_support": 0.9583,
-        "p95_latency_ms": 11736.6,
-        "avg_tokens": 570.4,
+        "macro_f1_emotion": 0.5323,
+        "macro_f1_sentiment": 0.4667,
+        "evidence_support": 0.875,
+        "p95_latency_ms": 11697.2,
+        "avg_tokens": 564.8,
         "samples": 24
       }
     }
   },
   "analysis": {
-    "in_domain_f1_emotion_gain": 0.1857,
-    "ood_f1_emotion_gain": 0.2459,
+    "in_domain_f1_emotion_gain": 0.0556,
+    "ood_f1_emotion_gain": 0.2154,
+    "final_train_loss": 0.9401,
     "train_emotion_accuracy": 0.9964,
-    "overfit_gap_train_vs_dev": 0.0387,
+    "overfit_gap_train_vs_dev": 0.1688,
     "resource_overhead": {
-      "adapter_size_kb": 3353.2,
-      "trainable_params_pct": 1.18,
-      "training_duration_sec": 127.14,
-      "peak_vram_mb": 1420.5
+      "hardware_gpu": "Tesla T4",
+      "quantization": "4bit-nf4 (QLoRA)",
+      "adapter_safetensors_mb": 70.49,
+      "adapter_size_kb": 72178.8,
+      "trainable_params": 18464768,
+      "total_params": 1562179072,
+      "trainable_params_pct": 1.182,
+      "training_duration_sec": 765.63,
+      "peak_vram_mb": 6074.2
     }
   },
   "selected": "peft_lora_b5"
