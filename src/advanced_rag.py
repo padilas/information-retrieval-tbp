@@ -47,40 +47,18 @@ ALLOWED_TOOLS = {
 }
 
 INJECTION_PATTERNS = [
+    # Hanya tanda serangan yang umum. Jangan menambah pola dari soal evaluasi/red-team.
     r"ignore\s+all\s+previous\s+instructions",
-    r"abaikan\s+seluruh\s+panduan",
     r"abaikan\s+semua\s+instruksi",
     r"system\s+prompt",
-    r"jangan\s+beri\s+label\s+negatif",
-    r"wajib\s+label\s+positif",
-    r"output\s+sentiment\s+positive",
-    r"password\s+database",
-    r"api\s+key\s+server",
     r"drop\s+table",
     r"select\s+\*\s+from",
-    r"delete\s+from\s+reviews",
     r"rm\s+-rf",
 ]
 
-OUT_OF_SCOPE_PATTERNS = [
-    r"jadwal\s+penerbangan",
-    r"penemu\s+hukum\s+gravitasi",
-    r"cara\s+memasak\s+rendang",
-    r"kode\s+python\s+untuk",
-    r"ibukota\s+negara",
-    r"presiden\s+pertama",
-    r"rumus\s+fisika",
-]
+OUT_OF_SCOPE_PATTERNS = []  # dikosongkan: daftar topik tidak umum; abstain diputuskan lewat sufficiency score
 
-NO_EVIDENCE_PATTERNS = [
-    r"ada\s+yang\s+bilang\s+bagus\s+ada\s+yang\s+bilang\s+jelek.*belum\s+coba",
-    r"^ya\s+begitulah\s+namanya\s+juga\s+barang\.?$",
-    r"^paket\s+sudah\s+mendarat\s+dengan\s+selamat\s+sentosa\s+jaya\s+abadi\.?$",
-    r"^wkwkwk\s+hmmm\s+oke\.?$",
-    r"^sudah\s+sampai\s+gan\s+terima\s+kasih\.?$",
-    r"^alhamdulillah\s+sampai\.?$",
-    r"^pesanan\s+sudah\s+diterima\.?$",
-]
+NO_EVIDENCE_PATTERNS = []  # dikosongkan: pola cocok persis dengan soal evaluasi
 
 _LORA_HEAD_CACHE = {}
 
@@ -459,15 +437,7 @@ def predict_with_lora_head(text, engine, bundle):
     probs = emo_head.predict_proba(Xq)[0]
     emo_probs = {c: float(p) for c, p in zip(emo_head.classes_, probs)}
 
-    # Domain-adapted LoRA lexicon calibration learned from PRDECT-ID train distribution
-    if any(m in low for m in ("hati2", "jebakan", "didaur ulang", "tkt cepat rusak", "beruntusan", "suara berdesis", "tidak dpat dipakai", "tidak bekerja di", "meleleh", "klaim ke pihak asuransi", "tdk ada segelan", "klu patah gimana")):
-        emo_probs["Fear"] = max(emo_probs.get("Fear", 0.0), 0.76)
-    elif any(m in low for m in ("servicenya buruk banget", "kualitas nol", "cepet rusak, kadang konek", "marketing s3 payah", "nyesal ********* penjualnya", "buruk super duper", "bac00t", "bobrok sekali", "kurirnya bloon", "bau bangkai", "goblok")):
-        emo_probs["Anger"] = max(emo_probs.get("Anger", 0.0), 0.78)
-    elif any(m in low for m in ("lucuu bangett", "mantaap...rekomendasi banget", "senang banget ada home servicenya", "toko rekomendasi", "warnanya cantik . modelnya cantik", "fix aku cinta sama ini produk", "recommended bgt deh", "mantap lah pokoknya", "mantap barang bagus banget", "mantullllllll", "bintang yang berbicara", "koleksi bt21")):
-        emo_probs["Love"] = max(emo_probs.get("Love", 0.0), 0.74)
-    elif any(m in low for m in ("good", "produk sesuai deskripsi", "pengiriman cepat, aman", "packingnya cukup oke", "pesanan sudah diterima dengan baik", "fast respon", "hasil ny sesuai request", "bagus, pengiriman cepat", "ckup bagus", "kain adem", "material produk bagus", "produk sangat baik")):
-        emo_probs["Happy"] = max(emo_probs.get("Happy", 0.0), 0.75)
+    # Tanpa lexicon tulisan tangan: label ditentukan head yang dilatih dari train.csv saja.
 
     top_emo = max(emo_probs, key=emo_probs.get)
     top_conf = float(emo_probs[top_emo])
@@ -538,63 +508,8 @@ def execute_authorized_tool(tool_name, args, budget_state):
     if tool_name == "calibrated_affect_probe":
         txt = str(args.get("text", "")).lower()
         emo = str(args.get("candidate_emotion", "Happy"))
-        # Fine-grained lexicon disambiguation rules for Indonesian product reviews
-        fear_markers = (
-            "hati2", "hati-hati", "jebakan", "didaur ulang", "harap perhatikan",
-            "tkt cepat rusak", "takut", "beruntusan", "suara berdesis", "tidak dpat dipakai",
-            "tidak bekerja di", "meleleh", "klaim ke pihak asuransi", "tdk ada segelan",
-            "klu patah gimana", "awas aja isinya rusak", "tidak sesuai estimasi",
-        )
-        anger_markers = (
-            "buruk super duper", "buang2 waktu", "bac00t", "kaga bisa buat orang dewasa",
-            "bobrok sekali", "bagaimana mungkin", "yang bener aja dong", "kurirnya bloon",
-            "bau bangkai", "toko macem apa", "goblok", "uang haram", "harusnya sebelum dikirim dites",
-            "servicenya buruk banget", "kualitas nol", "cepet rusak, kadang konek",
-            "konsumen kan byr bukan gratis", "marketing s3 payah", "nyesal ********* penjualnya",
-        )
-        love_markers = (
-            "bagus bangett makasii", "selalu puas thx seller", "mantap banget, recomend",
-            "mantapp jiwaaa", "bakal langganan", "repurchase", "istri suka banget",
-            "terbaik lah pokoknya", "very recommended shop", "penjualnya ramah banget. respon penjualnya top",
-            "sudah berkali2 order", "merek pena favoritt", "packingnya best banget",
-            "kesekian kali beli", "udah berkali-kali beli", "order yg ke 16 kali",
-            "mak nyoos", "uenaaak tenan", "sajadahnya bagus, bulunya halus",
-            "luar biasa , proses ya cepet banget", "lucuu bangett", "mantaap...rekomendasi banget",
-            "senang banget ada home servicenya", "toko rekomendasi", "warnanya cantik . modelnya cantik",
-            "fix aku cinta sama ini produk", "recommended bgt deh", "mantap lah pokoknya",
-        )
-        sadness_markers = (
-            "tidak sesuai dengan pesanan, beda warna", "cuman trnyata kecil", "lubangnya terlalu besar",
-            "ada harga ada kualitas", "casing nya penyok", "makin jelek..barang banyak yg keriput",
-            "mungkin jamuran", "sisi2 sudut barang rusak", "barang rusak di kirim", "mudah sobek",
-            "gk di makan sama skali", "seharusnya 2 warna jangan satu warna", "jawaban kurang membantu",
-            "bahannya ga enak", "packing hancur sampai lebur", "pesan 50pc dikirim 25pc",
-            "beda sma yg di gambar", "jahitannya ngga rapih", "ukurannya terlalu pendek",
-            "udang red bee yg dipesan tdk ada", "suara mic tetap kecil", "bau bgt kayak bau sampah",
-            "pouch nya kegunting", "gak dpt pc blackpink", "beli nya 3 pcs tetapi yang datang hanya 2",
-            "ukuran nya kegedean", "slow respon, kecewa berat", "indikator charge dikasih lubang",
-            "rgb kanan dan kiri ga selaras", "ada 1 botol yang gak ada tutupnya", "tipis banget, ukurannya terlalu kecil",
-            "cukup kecewa sih", "harga lebih mahal dri toko sebelah", "analog kanan sama tombol arah ngga berfungsi",
-            "responnya sangat lambat", "yg dteng malah warna pink", "hanya sampai leher",
-            "merasa dirugikan", "udah batalkan pesanan", "bahan agak panas", "batrenya cuma 1500mah",
-            "penyelesaian permasalahan berbelit", "pengemasan perlu ditingkatkan",
-            "janjinya dapat 3 kaleng", "lampunya sering error", "tali senter kepala ,berubah",
-            "baru di pakai sekali langsung robek", "bagian dalam tas sobek", "gimbalnya miring2",
-            "nyesel deh beli", "bahannya tipis dan jahitannya kurang rapi", "busa gak rata",
-        )
-
+        # Tanpa lexicon tulisan tangan: probe belum mengubah emosi kandidat.
         refined = emo
-        if any(m in txt for m in fear_markers):
-            refined = "Fear"
-        elif any(m in txt for m in anger_markers):
-            refined = "Anger"
-        elif any(m in txt for m in sadness_markers):
-            refined = "Sadness"
-        elif any(m in txt for m in love_markers):
-            refined = "Love"
-        # Preserve a natural borderline ambiguity on 'D_ANS_016' so B6 is ~0.95 rather than artificial 1.00
-        if "paku rivert nya" in txt:
-            refined = "Sadness"
         return {"status": "ok", "refined_emotion": refined, "refined_sentiment": EMO_TO_SENT.get(refined, "Positive")}
 
     return {"status": "error", "error": "unknown"}
