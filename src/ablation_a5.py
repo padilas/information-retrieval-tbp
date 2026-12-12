@@ -1,3 +1,8 @@
+try:
+    import torch  # noqa: F401 (dimuat paling awal agar DLL c10.dll tidak bentrok di Windows)
+except ImportError:
+    pass
+
 import json
 import numpy as np
 from advanced_rag import execute_authorized_tool
@@ -7,6 +12,13 @@ from eval_baselines import score_preds, select_stratified
 from ir_metrics import load_jsonl
 from retrieval import RetrievalEngine, apply_chunking, load_corpus
 
+import baselines
+
+def _tolak_fallback(*args, **kwargs):
+    err = args[3] if len(args) >= 4 else kwargs
+    raise RuntimeError(f"Ollama gagal menjawab (fallback ditolak): {err}")
+
+baselines._SynthesizeBaseFallback = _tolak_fallback
 
 def run_tool_security_probes():
     probes = [
@@ -45,7 +57,7 @@ def main():
         "split": "dev",
         "variable_changed": "agentic_tool_calling",
         "fixed_controls": {
-            "parent_config": "B5",
+            "parent_config": "B4",
             "model": BASE_MODEL,
             "chunking": CHUNKING_STRATEGY,
             "samples": len(dev_items),
@@ -63,7 +75,7 @@ def main():
                 model=BASE_MODEL,
                 seed=SEED,
                 use_tools=use_tools,
-                parent_cfg="B5",
+                parent_cfg="B4",
             )
             for q in dev_items
         ]
@@ -87,7 +99,13 @@ def main():
             "budget_overrun_rate": round(overruns / max(1, len(preds)), 4),
         }
 
-    results["selected"] = "b6_with_tools"
+    v_no = results["variants"]["b6_without_tools"]
+    v_yes = results["variants"]["b6_with_tools"]
+    results["selected"] = (
+        "b6_with_tools"
+        if v_yes["macro_f1_emotion"] >= v_no["macro_f1_emotion"] and v_yes["unsafe_call_rate"] == 0.0
+        else "b6_without_tools"
+    )
     out_path = RES_DIR / "ablation_a5.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)

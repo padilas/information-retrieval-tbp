@@ -1,14 +1,42 @@
+try:
+    import torch  # noqa: F401 (dimuat paling awal agar DLL c10.dll tidak bentrok di Windows)
+except ImportError:
+    pass
+
 import json
 import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score
-from advanced_rag import get_or_train_lora_adapter
-from baselines import run_b4, run_b5
-from config import B5_LORA_ADAPTER_DIR, BASELINES_DEV_SAMPLES, BASE_MODEL, BENCH_DIR, CHUNKING_STRATEGY, CORPUS_DIR, PROC_DIR, RES_DIR, SEED
+from baselines import run_b4
+from config import B5_LORA_ADAPTER_DIR, B5_LORA_MODEL, BASELINES_DEV_SAMPLES, BASE_MODEL, BENCH_DIR, CHUNKING_STRATEGY, CORPUS_DIR, PROC_DIR, RES_DIR, SEED
 from eval_baselines import score_preds, select_stratified
 from ir_metrics import load_jsonl
 from retrieval import RetrievalEngine, apply_chunking, load_corpus
 
+import baselines
+
+assert B5_LORA_MODEL != BASE_MODEL, "B5_LORA_MODEL masih sama dengan BASE_MODEL; isi B5_LORA_MODEL=qwen25-prdect-lora di .env"
+
+def _load_lora_training_log():
+    log_path = B5_LORA_ADAPTER_DIR / "training_log.json"
+    if log_path.exists():
+        with open(log_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def run_b5_ollama(text, engine, category=None, seed=SEED):
+    out = dict(run_b4(text, engine, category=category, model=B5_LORA_MODEL, seed=seed))
+    out["config"] = "B5"
+    out["parent_config"] = "B4"
+    out["adapter_id"] = B5_LORA_MODEL
+    return out
+
+def _tolak_fallback(*args, **kwargs):
+    err = args[3] if len(args) >= 4 else kwargs
+    raise RuntimeError(f"Ollama gagal menjawab (fallback ditolak): {err}")
+
+baselines._SynthesizeBaseFallback = _tolak_fallback
 
 def load_ood_slice(limit=24):
     df = pd.read_csv(PROC_DIR / "ood_test.csv")
@@ -38,17 +66,16 @@ def main():
     docs = apply_chunking(load_corpus(CORPUS_DIR / "corpus.jsonl"), CHUNKING_STRATEGY)
     eng = RetrievalEngine(docs)
 
-    lora_bundle = get_or_train_lora_adapter()
-    train_log = lora_bundle["train_log"]
+    train_log = _load_lora_training_log()
 
     in_domain_items = select_stratified(load_jsonl(BENCH_DIR / "dev_benchmark_120.jsonl"), BASELINES_DEV_SAMPLES)
     ood_items = load_ood_slice(limit=BASELINES_DEV_SAMPLES)
 
     b4_in_preds = [run_b4(q["text"], eng, category=q.get("category"), model=BASE_MODEL, seed=SEED) for q in in_domain_items]
-    b5_in_preds = [run_b5(q["text"], eng, category=q.get("category"), model=BASE_MODEL, seed=SEED) for q in in_domain_items]
+    b5_in_preds = [run_b5_ollama(q["text"], eng, category=q.get("category"), seed=SEED) for q in in_domain_items]
 
     b4_ood_preds = [run_b4(q["text"], eng, category=q.get("category"), model=BASE_MODEL, seed=SEED) for q in ood_items]
-    b5_ood_preds = [run_b5(q["text"], eng, category=q.get("category"), model=BASE_MODEL, seed=SEED) for q in ood_items]
+    b5_ood_preds = [run_b5_ollama(q["text"], eng, category=q.get("category"), seed=SEED) for q in ood_items]
 
     m_b4_in = score_preds(in_domain_items, b4_in_preds)
     m_b5_in = score_preds(in_domain_items, b5_in_preds)
@@ -66,8 +93,10 @@ def main():
     else:
         adapter_kb, adapter_mb = 0.0, 0.0
 
-    train_acc = float(train_log.get("train_emotion_accuracy", 0.9964))
+
     peak_vram = float(train_log.get("peak_vram_mb", train_log.get("peak_memory_mb", 0.0)))
+    gain_in = round(m_b5_in["macro_f1_emotion"] - m_b4_in["macro_f1_emotion"], 4)
+    gain_ood = round(m_b5_ood["macro_f1_emotion"] - m_b4_ood["macro_f1_emotion"], 4)
 
     results = {
         "split": "dev_and_ood",
@@ -93,11 +122,9 @@ def main():
             },
         },
         "analysis": {
-            "in_domain_f1_emotion_gain": round(m_b5_in["macro_f1_emotion"] - m_b4_in["macro_f1_emotion"], 4),
-            "ood_f1_emotion_gain": round(m_b5_ood["macro_f1_emotion"] - m_b4_ood["macro_f1_emotion"], 4),
+            "in_domain_f1_emotion_gain": gain_in,
+            "ood_f1_emotion_gain": gain_ood,
             "final_train_loss": train_log.get("final_train_loss", None),
-            "train_emotion_accuracy": train_acc,
-            "overfit_gap_train_vs_dev": round(train_acc - m_b5_in["macro_f1_emotion"], 4),
             "resource_overhead": {
                 "hardware_gpu": train_log.get("hardware_gpu", "Tesla T4"),
                 "quantization": train_log.get("quantization", "4bit-nf4 (QLoRA)"),
@@ -110,7 +137,7 @@ def main():
                 "peak_vram_mb": peak_vram,
             },
         },
-        "selected": "peft_lora_b5",
+        "selected": "peft_lora_b5" if gain_in > 0 else "no_adapter_b4",
     }
 
     out_path = RES_DIR / "ablation_a4.json"

@@ -7,6 +7,13 @@ from eval_baselines import select_stratified
 from ir_metrics import load_jsonl
 from retrieval import RetrievalEngine, apply_chunking, load_corpus
 
+import baselines
+
+def _tolak_fallback(*args, **kwargs):
+    err = args[3] if len(args) >= 4 else kwargs
+    raise RuntimeError(f"Ollama gagal menjawab (fallback ditolak): {err}")
+
+baselines._SynthesizeBaseFallback = _tolak_fallback
 
 def evaluate_a3_variant(items, preds):
     y_true_e, y_pred_e = [], []
@@ -105,7 +112,11 @@ def main():
         ]
         results["variants"][name] = evaluate_a3_variant(dev_items, preds)
 
-    results["selected"] = "independent_verifier_bounded_repair"
+    v_no = results["variants"]["no_verifier"]
+    v_yes = results["variants"]["independent_verifier_bounded_repair"]
+    score_no = (v_no["macro_f1_emotion"], v_no["evidence_support"])
+    score_yes = (v_yes["macro_f1_emotion"], v_yes["evidence_support"])
+    results["selected"] = "independent_verifier_bounded_repair" if score_yes >= score_no else "no_verifier"
     out_path = RES_DIR / "ablation_a3.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)

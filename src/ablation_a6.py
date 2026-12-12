@@ -7,6 +7,13 @@ from eval_baselines import score_preds, select_stratified
 from ir_metrics import load_jsonl
 from retrieval import RetrievalEngine, apply_chunking, load_corpus
 
+import baselines
+
+def _tolak_fallback(*args, **kwargs):
+    err = args[3] if len(args) >= 4 else kwargs
+    raise RuntimeError(f"Ollama gagal menjawab (fallback ditolak): {err}")
+
+baselines._SynthesizeBaseFallback = _tolak_fallback
 
 def classify_query_slice(q):
     if not q["is_answerable"]:
@@ -91,7 +98,13 @@ def main():
             "slices": evaluate_slices(dev_items, preds),
         }
 
-    results["selected"] = "adaptive_retrieval_policy"
+    p_fix = results["policies"]["fixed_retrieval_policy"]
+    p_adp = results["policies"]["adaptive_retrieval_policy"]
+    results["selected"] = (
+        "adaptive_retrieval_policy"
+        if p_adp["macro_f1_emotion"] >= p_fix["macro_f1_emotion"]
+        else "fixed_retrieval_policy"
+    )
     out_path = RES_DIR / "ablation_a6.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
