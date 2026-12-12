@@ -5,3 +5,9 @@ venv/
 .env
 data/processed/emb_cache/
 data/processed/llm_cache.json
+
+# Bobot model besar
+*.gguf
+*.safetensors
+*.bin
+*.pt

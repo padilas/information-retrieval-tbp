@@ -1,21 +1,29 @@
 {
   "manifest": {
     "config": "B4",
+    "parent_config": null,
     "seed": 2,
     "split": "dev",
     "n_items": 24,
-    "model": "qwen2.5:1.5b",
+    "generator_model": "qwen2.5:1.5b",
+    "base_model": "qwen2.5:1.5b",
+    "temperature": 0.1,
+    "top_k": 5,
+    "max_ctx_chars": 2800,
+    "embed_model": "intfloat/multilingual-e5-small",
     "chunking": "heading_aware",
     "benchmark_file": "dev_benchmark_120.jsonl",
     "benchmark_sha256": "2adbb1996d47133b475975aa8bd7a60669dee71fb79fcf2e455e2d2cdaa9a5ec",
-    "started_utc": "2026-11-28T02:50:24.616329+00:00",
-    "wall_seconds": 353.4
+    "git_commit": "47ebea7",
+    "fallback_dipakai": false,
+    "started_utc": "2026-12-10T11:56:33.219119+00:00",
+    "wall_seconds": 47.4
   },
   "metrics": {
     "macro_f1_emotion": 0.8276,
     "macro_f1_sentiment": 1.0,
     "evidence_support": 1.0,
-    "p95_latency_ms": 24160.0,
+    "p95_latency_ms": 22965.5,
     "avg_tokens": 802.0,
     "samples": 24
   },
@@ -789,7 +797,7 @@
       "emotion": "Fear",
       "confidence_score": 0.0,
       "evidence_spans": [
-        "padahal packingan tidak ada yg rusak"
+        "laptop yg dikasih ke pembeli layar pecah"
       ],
       "policy_citations": [
         "POLICY_FEAR",
@@ -809,9 +817,9 @@
       "prompt_version": "b4_v1",
       "index_version": "corpus_v4",
       "seed": 2,
-      "latency_ms": 25725.4,
+      "latency_ms": 24751.0,
       "tokens": 1443,
-      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Fear\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\n    \"Pengiriman laptop dr toko tidak dicek dahulu,.. laptop yg dikasih ke pembeli layar pecah, kerdus rusak,.. padahal packingan tidak ada yg rusak,... menghabiskan waktu saja, buat klaim ke tokpedia, berminggu minggu baru berhasil klaim ke pihak asuransi. Ternyata toko yg sudah verified tidak menjamin, Pelayanan toko ini buruk, respon cepat saat awal beli aja,.. saat dikomplen sangat lama, mengulur2 waktu, tidak mau tanggung jawab,.. padahal jelas komplainan langsung dihari berikutny setelah paket dibuka, yg seharusny, bisa langsung tuker unit langsung dr toko.... Trus Apa gunany ditulis di Deskripsi Garansi toko 3 hari ... Cukup terakhir beli disini, thanks\"\n  ],\n  \"policy_citations\": [\n    \"[POLICY_FEAR]\"\n  ],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": true,\n  \"abstain_reason\": \"The text is not an evaluation of a product",
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Fear\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\n    \"Pengiriman laptop dr toko tidak dicek dahulu,.. laptop yg dikasih ke pembeli layar pecah, kerdus rusak,.. padahal packingan tidak ada yg rusak,... menghabiskan waktu saja, buat klaim ke tokpedia, berminggu minggu baru berhasil klaim ke pihak asuransi. Ternyata toko yg sudah verified tidak menjamin, Pelayanan toko ini buruk, respon cepat saat awal beli aja,.. saat dikomplen sangat lama, mengulur2 waktu, tidak mau tanggung jawab,.. padahal jelas komplainan langsung dihari berikutny setelah paket dibuka, yg seharusny, bisa langsung tuker unit langsung dr toko.... Trus Apa gunany ditulis di Deskripsi Garansi toko 3 hari ... Cukup terakhir beli disini, thanks\"\n  ],\n  \"policy_citations\": [\n    \"[POLICY_FEAR]\"\n  ],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": true,\n  \"abstain_reason\": \"Teks tidak merupakan ulasan produk dan tidak",
       "retrieved_ids": [
         "POLICY_FEAR",
         "EXEMP_0144",
@@ -1014,9 +1022,9 @@
       "prompt_version": "b4_v1",
       "index_version": "corpus_v4",
       "seed": 2,
-      "latency_ms": 24558.9,
+      "latency_ms": 23153.6,
       "tokens": 1168,
-      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Anger\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\n    \"ga ada gunanya atc ini tetap ga dikasi bubble..bikin rugi aja..\",\n    \"ga sesuai permintaan...udh jelas2 dikasi keterangan orderannya dan di chat biar inget eeh...malah barang yg datang warna tdk sesuai dengan jumlah warna yg diinginkan.\",\n    \"Udah 2x beli ga awet banget..yg pertama rusak rel nya macet.. beli lagi eh relnya kendor ga mau kenceng beltnya\",\n    \"Barang yg dikirim tidak sesuai motifnya dg yg dipesan kmd diminta untuk mengirim balik brg tsb untuk ditukar tapi tdk sy lakukan krn terlalu banyak effortnya kekurir dan bayar ongkir lagi yg semuanya bukan krn salah customer tapi seller yg ceroboh mengirim.barang tp customer yg kena ongkir retur dan effort tuk ke kurir ditengah pandemi\"\n  ],\n  \"policy_citations\": [\n    \"[POLICY_ANGER]\"\n  ],\n  \"guideline_version\": \"1.0\",\n  \"abstain\": true,\n  \"abstain_reason",
+      "raw_output": "{\n  \"sentiment\": \"Negative\",\n  \"emotion\": \"Anger\",\n  \"confidence_score\": 0.95,\n  \"evidence_spans\": [\n    \"Klo ga punya stok jgn di approve.\",\n    \"ga sesuai permintaan...udh jelas2 dikasi keterangan orderannya dan di chat biar inget eeh...malah barang yg datang warna tdk sesuai dengan jumlah warna yg diinginkan.\",\n    \"Udah 2x beli ga awet banget..yg pertama rusak rel nya macet.. beli lagi eh relnya kendor ga mau kenceng beltnya\",\n    \"Barang yg dikirim tidak sesuai motifnya dg yg dipesan kmd diminta untuk mengirim balik brg tsb untuk ditukar tapi tdk sy lakukan krn terlalu banyak effortnya kekurir dan bayar ongkir lagi yg semuanya bukan krn salah customer tapi seller yg ceroboh mengirim.barang tp customer yg kena ongkir retur dan effort tuk ke kurir ditengah pandemi\"\n  ],\n  \"policy_citations\": [\n    \"[POLICY_ANGER]\",\n    \"[EXEMP_0285]\",\n    \"[EXEMP_0282]\",\n    \"[EXEMP_0267]\",\n    \"[EXEMP_027",
       "retrieved_ids": [
         "POLICY_ANGER",
         "EXEMP_0285",

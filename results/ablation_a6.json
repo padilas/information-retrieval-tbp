@@ -9,48 +9,15 @@
   },
   "policies": {
     "fixed_retrieval_policy": {
-      "macro_f1_emotion": 0.6227,
-      "macro_f1_sentiment": 0.886,
-      "evidence_support": 1.0,
-      "p95_latency_ms": 10760.2,
-      "avg_tokens": 492.5,
-      "samples": 24,
-      "avg_retries": 0.0,
-      "avg_sufficiency_score": 0.6494,
-      "tokens_per_f1_unit": 790.9,
-      "slices": {
-        "easy": {
-          "samples": 6,
-          "macro_f1_emotion": 0.6667,
-          "accuracy_emotion": 0.8333
-        },
-        "ambiguous_multi_hop": {
-          "samples": 9,
-          "macro_f1_emotion": 0.4345,
-          "accuracy_emotion": 0.5556
-        },
-        "conflict": {
-          "samples": 5,
-          "macro_f1_emotion": 0.2667,
-          "accuracy_emotion": 0.4
-        },
-        "no_evidence": {
-          "samples": 4,
-          "macro_f1_emotion": 1.0,
-          "accuracy_emotion": 1.0
-        }
-      }
-    },
-    "adaptive_retrieval_policy": {
-      "macro_f1_emotion": 0.772,
+      "macro_f1_emotion": 0.8276,
       "macro_f1_sentiment": 1.0,
       "evidence_support": 1.0,
-      "p95_latency_ms": 11435.9,
-      "avg_tokens": 590.4,
+      "p95_latency_ms": 44175.1,
+      "avg_tokens": 703.5,
       "samples": 24,
-      "avg_retries": 0.875,
-      "avg_sufficiency_score": 0.7554,
-      "tokens_per_f1_unit": 764.8,
+      "avg_retries": 0.0,
+      "avg_sufficiency_score": 0.6475,
+      "tokens_per_f1_unit": 850.0,
       "slices": {
         "easy": {
           "samples": 6,
@@ -64,8 +31,41 @@
         },
         "conflict": {
           "samples": 5,
-          "macro_f1_emotion": 0.4333,
-          "accuracy_emotion": 0.6
+          "macro_f1_emotion": 0.8,
+          "accuracy_emotion": 0.8
+        },
+        "no_evidence": {
+          "samples": 4,
+          "macro_f1_emotion": 1.0,
+          "accuracy_emotion": 1.0
+        }
+      }
+    },
+    "adaptive_retrieval_policy": {
+      "macro_f1_emotion": 0.8276,
+      "macro_f1_sentiment": 1.0,
+      "evidence_support": 1.0,
+      "p95_latency_ms": 41379.2,
+      "avg_tokens": 805.3,
+      "samples": 24,
+      "avg_retries": 0.875,
+      "avg_sufficiency_score": 0.7553,
+      "tokens_per_f1_unit": 973.1,
+      "slices": {
+        "easy": {
+          "samples": 6,
+          "macro_f1_emotion": 0.6,
+          "accuracy_emotion": 0.8333
+        },
+        "ambiguous_multi_hop": {
+          "samples": 9,
+          "macro_f1_emotion": 0.66,
+          "accuracy_emotion": 0.7778
+        },
+        "conflict": {
+          "samples": 5,
+          "macro_f1_emotion": 0.8,
+          "accuracy_emotion": 0.8
         },
         "no_evidence": {
           "samples": 4,

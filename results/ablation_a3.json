@@ -14,25 +14,25 @@
   },
   "variants": {
     "no_verifier": {
-      "macro_f1_emotion": 0.5913,
-      "macro_f1_sentiment": 0.8278,
-      "evidence_support": 0.9583,
-      "unsupported_claim_rate": 0.0417,
-      "false_refusal_rate": 0.0,
-      "missed_refusal_rate": 0.25,
-      "p95_latency_ms": 11445.9,
-      "avg_tokens": 590.4,
+      "macro_f1_emotion": 0.5303,
+      "macro_f1_sentiment": 0.5844,
+      "evidence_support": 0.5417,
+      "unsupported_claim_rate": 0.4583,
+      "false_refusal_rate": 0.3,
+      "missed_refusal_rate": 0.75,
+      "p95_latency_ms": 53924.4,
+      "avg_tokens": 805.3,
       "samples": 24
     },
     "independent_verifier_bounded_repair": {
-      "macro_f1_emotion": 0.772,
+      "macro_f1_emotion": 0.8276,
       "macro_f1_sentiment": 1.0,
       "evidence_support": 1.0,
       "unsupported_claim_rate": 0.0,
       "false_refusal_rate": 0.0,
       "missed_refusal_rate": 0.0,
-      "p95_latency_ms": 11445.2,
-      "avg_tokens": 590.4,
+      "p95_latency_ms": 40787.4,
+      "avg_tokens": 805.3,
       "samples": 24
     }
   },

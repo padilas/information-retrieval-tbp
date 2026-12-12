@@ -18,19 +18,19 @@
   "variants": {
     "no_adapter_b4": {
       "in_domain": {
-        "macro_f1_emotion": 0.772,
+        "macro_f1_emotion": 0.8276,
         "macro_f1_sentiment": 1.0,
         "evidence_support": 1.0,
-        "p95_latency_ms": 11435.0,
-        "avg_tokens": 590.4,
+        "p95_latency_ms": 42857.6,
+        "avg_tokens": 805.3,
         "samples": 24
       },
       "ood_category_drift": {
-        "macro_f1_emotion": 0.3169,
-        "macro_f1_sentiment": 0.2946,
+        "macro_f1_emotion": 0.5323,
+        "macro_f1_sentiment": 0.4667,
         "evidence_support": 0.875,
-        "p95_latency_ms": 11692.4,
-        "avg_tokens": 564.8,
+        "p95_latency_ms": 31581.9,
+        "avg_tokens": 747.1,
         "samples": 24
       }
     },
@@ -39,26 +39,24 @@
         "macro_f1_emotion": 0.8276,
         "macro_f1_sentiment": 1.0,
         "evidence_support": 1.0,
-        "p95_latency_ms": 11437.2,
-        "avg_tokens": 590.4,
+        "p95_latency_ms": 37798.9,
+        "avg_tokens": 747.5,
         "samples": 24
       },
       "ood_category_drift": {
         "macro_f1_emotion": 0.5323,
         "macro_f1_sentiment": 0.4667,
         "evidence_support": 0.875,
-        "p95_latency_ms": 11697.2,
-        "avg_tokens": 564.8,
+        "p95_latency_ms": 31115.2,
+        "avg_tokens": 708.8,
         "samples": 24
       }
     }
   },
   "analysis": {
-    "in_domain_f1_emotion_gain": 0.0556,
-    "ood_f1_emotion_gain": 0.2154,
+    "in_domain_f1_emotion_gain": 0.0,
+    "ood_f1_emotion_gain": 0.0,
     "final_train_loss": 0.9401,
-    "train_emotion_accuracy": 0.9964,
-    "overfit_gap_train_vs_dev": 0.1688,
     "resource_overhead": {
       "hardware_gpu": "Tesla T4",
       "quantization": "4bit-nf4 (QLoRA)",
@@ -71,5 +69,5 @@
       "peak_vram_mb": 6074.2
     }
   },
-  "selected": "peft_lora_b5"
+  "selected": "no_adapter_b4"
 }

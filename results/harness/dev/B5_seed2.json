@@ -1,0 +1,1270 @@
+{
+  "manifest": {
+    "config": "B5",
+    "parent_config": "B4",
+    "seed": 2,
+    "split": "dev",
+    "n_items": 24,
+    "generator_model": "qwen25-prdect-lora",
+    "base_model": "qwen2.5:1.5b",
+    "temperature": 0.1,
+    "top_k": 5,
+    "max_ctx_chars": 2800,
+    "embed_model": "intfloat/multilingual-e5-small",
+    "chunking": "heading_aware",
+    "benchmark_file": "dev_benchmark_120.jsonl",
+    "benchmark_sha256": "2adbb1996d47133b475975aa8bd7a60669dee71fb79fcf2e455e2d2cdaa9a5ec",
+    "git_commit": "47ebea7",
+    "fallback_dipakai": false,
+    "started_utc": "2026-12-10T12:18:39.264662+00:00",
+    "wall_seconds": 441.0
+  },
+  "metrics": {
+    "macro_f1_emotion": 0.8276,
+    "macro_f1_sentiment": 1.0,
+    "evidence_support": 1.0,
+    "p95_latency_ms": 38065.9,
+    "avg_tokens": 744.5,
+    "samples": 24
+  },
+  "outputs": [
+    {
+      "query_id": "D_ANS_001",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "janjinya dapat 3 kaleng kecil dan 1 kaleng besar tapi yg datang adalah 4 kaleng kecil"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS",
+        "EXEMP_0070"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 11894.8,
+      "tokens": 788,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"[POLICY_SADNESS]\", \"[EXEMP_0070]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0070",
+        "EXEMP_0110",
+        "EXEMP_0092",
+        "EXEMP_0084"
+      ],
+      "sufficiency_score": 0.7662,
+      "retry_count": 2,
+      "slice_type": "conflict",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "janjinya dapat 3 kaleng kecil dan 1 kaleng besar tapi yg datang adalah 4 kaleng kecil , kecewa bangetttt",
+          "top_k": 5,
+          "sufficiency": 0.5879
+        },
+        {
+          "step": 1,
+          "query": "janjinya dapat 3 kaleng kecil dan 1 kaleng besar tapi yg datang adalah 4 kaleng kecil , kecewa bangetttt janji dapat 3 kaleng kecil dan 1 kaleng besar tetapi yang datang ada 4 kaleng kecil kecewa banget",
+          "top_k": 7,
+          "sufficiency": 0.7277
+        },
+        {
+          "step": 2,
+          "query": "janji dapat 3 kaleng kecil dan 1 kaleng besar tetapi yang datang ada 4 kaleng kecil kecewa banget Sadness",
+          "top_k": 8,
+          "sufficiency": 0.7662
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_008",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Lampunya sering error padahal terhubung ke wifi, saklar hidup tapi dihidupin di hp gak mau nyala"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS",
+        "EXEMP_0099"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": false,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 13263.9,
+      "tokens": 847,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.95, \"evidence_spans\": [\"Lampunya sering error padahal terhubung ke wifi, saklar hidup tapi dihidupin di hp gak mau nyala\"], \"policy_citations\": [\"[POLICY_SADNESS]\", \"[EXEMP_0099]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0099",
+        "EXEMP_0081",
+        "EXEMP_0126",
+        "EXEMP_0072"
+      ],
+      "sufficiency_score": 0.7328,
+      "retry_count": 2,
+      "slice_type": "conflict",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Lampunya sering error padahal terhubung ke wifi, saklar hidup tapi dihidupin di hp gak mau nyala",
+          "top_k": 5,
+          "sufficiency": 0.4439
+        },
+        {
+          "step": 1,
+          "query": "Lampunya sering error padahal terhubung ke wifi, saklar hidup tapi dihidupin di hp gak mau nyala lampu sering error padahal terhubung ke wifi saklar hidup tetapi dihidupin di hp tidak mau nyala",
+          "top_k": 7,
+          "sufficiency": 0.6215
+        },
+        {
+          "step": 2,
+          "query": "lampu sering error padahal terhubung ke wifi saklar hidup tetapi dihidupin di hp tidak mau nyala Sadness",
+          "top_k": 8,
+          "sufficiency": 0.7328
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_015",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "gak bagus"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 27939.3,
+      "tokens": 810,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0075",
+        "EXEMP_0096",
+        "EXEMP_0122",
+        "EXEMP_0068"
+      ],
+      "sufficiency_score": 0.7715,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "tali senter kepala ,berubah... gak bagus.... kecewa.",
+          "top_k": 5,
+          "sufficiency": 0.6287
+        },
+        {
+          "step": 1,
+          "query": "tali senter kepala ,berubah... gak bagus.... kecewa. tali senter kepala berubah tidak bagus kecewa",
+          "top_k": 7,
+          "sufficiency": 0.7715
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_022",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Bahannya beda dari orderan yg warna coklat dan baru di pakai sekali langsung robek"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 9463.6,
+      "tokens": 641,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"POLICY_SADNESS\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0097",
+        "EXEMP_0105",
+        "EXEMP_0125",
+        "EXEMP_0089"
+      ],
+      "sufficiency_score": 0.7621,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Bahannya beda dari orderan yg warna coklat dan baru di pakai sekali langsung robek",
+          "top_k": 5,
+          "sufficiency": 0.6765
+        },
+        {
+          "step": 1,
+          "query": "Bahannya beda dari orderan yg warna coklat dan baru di pakai sekali langsung robek bahan beda dari orderan yang warna coklat dan baru di pakai banget langsung robek",
+          "top_k": 7,
+          "sufficiency": 0.7621
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_002",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "ckup bagus"
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY",
+        "EXEMP_0026"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 26042.9,
+      "tokens": 641,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.95, \"evidence_spans\": [\"Warnanya bagus.\", \"Ukuran sesuai.\", \" Jahitannya rapi.\", \"Barang bagus, sesuai kualitas dan harga.\"], \"policy_citations\": [\"[POLICY_HAPPY]\", \"[EXEMP_0026]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0029",
+        "EXEMP_0038",
+        "EXEMP_0026",
+        "EXEMP_0022"
+      ],
+      "sufficiency_score": 0.7515,
+      "retry_count": 0,
+      "slice_type": "easy",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "ckup bagus..terimakasih",
+          "top_k": 5,
+          "sufficiency": 0.7515
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_004",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "cepet bgt sampai",
+        "bubble wrap tebellll sekali"
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY",
+        "EXEMP_0030"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 26318.3,
+      "tokens": 764,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.95, \"evidence_spans\": [\"barang sesuai\", \"packing aman\", \"cepet bgt sampai\", \"bubble wrap tebellll sekali\"], \"policy_citations\": [\"POLICY_HAPPY\", \"EXEMP_0030\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0030",
+        "EXEMP_0008",
+        "EXEMP_0005",
+        "EXEMP_0040"
+      ],
+      "sufficiency_score": 0.8252,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "cepet bgt sampai, packing termat sangat aman dan TDK bocor, bubble wrap tebellll sekali, blm dicoba semoga bermanfaat dengan baik",
+          "top_k": 5,
+          "sufficiency": 0.7121
+        },
+        {
+          "step": 1,
+          "query": "cepet bgt sampai, packing termat sangat aman dan TDK bocor, bubble wrap tebellll sekali, blm dicoba semoga bermanfaat dengan baik cepat banget sampai packing termat sangat aman dan tidak bocor bubble wrap tebel banget belum dicoba semoga bermanfaat dengan baik",
+          "top_k": 7,
+          "sufficiency": 0.8252
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_005",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "jahitan bagus"
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY",
+        "EXEMP_0029"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 10243.8,
+      "tokens": 535,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.95, \"evidence_spans\": [\"Bahannya adem.\", \"Ukuran sesuai.\", \"Warnanya bagus.\"], \"policy_citations\": [\"[POLICY_HAPPY]\", \"[EXEMP_0029]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0029",
+        "EXEMP_0045",
+        "EXEMP_0038",
+        "EXEMP_0053"
+      ],
+      "sufficiency_score": 0.8506,
+      "retry_count": 0,
+      "slice_type": "easy",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "kain adem, jahitan bagus, ukuran pas, Positive",
+          "top_k": 5,
+          "sufficiency": 0.8506
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_021",
+      "sentiment": "Positive",
+      "emotion": "Happy",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Material Produk Bagus."
+      ],
+      "policy_citations": [
+        "POLICY_HAPPY",
+        "EXEMP_0043"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 23657.3,
+      "tokens": 712,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Happy\", \"confidence_score\": 0.95, \"evidence_spans\": [\"Material Produk Bagus.\", \"Produk Original.\"], \"policy_citations\": [\"[POLICY_HAPPY]\", \"[EXEMP_0043]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0043",
+        "EXEMP_0034",
+        "EXEMP_0016",
+        "EXEMP_0061"
+      ],
+      "sufficiency_score": 1.0,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Material Produk Bagus. Produk Original",
+          "top_k": 5,
+          "sufficiency": 0.9091
+        },
+        {
+          "step": 1,
+          "query": "Material Produk Bagus. Produk Original material barang bagus barang original",
+          "top_k": 7,
+          "sufficiency": 1.0
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_003",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Pengirimannya cepat"
+      ],
+      "policy_citations": [
+        "POLICY_LOVE",
+        "EXEMP_0201"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 10424.6,
+      "tokens": 952,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Love\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"[POLICY_LOVE]\", \"[EXEMP_0201]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_LOVE",
+        "EXEMP_0201",
+        "EXEMP_0196",
+        "EXEMP_0208",
+        "EXEMP_0229"
+      ],
+      "sufficiency_score": 0.8233,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Lucuu bangett.. Pengirimannya cepat, sellernya responsif banget.. Subuh2 di chat jg dijawab soalnya aku liat ini uda dr malam banget sih.. Kirain bakal baru dijawab agak siang.. Trnyata subuh uda dijawab informatif banget.. Ngsh tau klo dikasih oil agak berkabut.. Kirain bakal lbh berkabut dr ini.. Trnyata kabutnya cm kyk difoto.. Seneng deh.. Lampunya jg terang klo di tmpt gelap makasihh yaa",
+          "top_k": 5,
+          "sufficiency": 0.6815
+        },
+        {
+          "step": 1,
+          "query": "Lucuu bangett.. Pengirimannya cepat, sellernya responsif banget.. Subuh2 di chat jg dijawab soalnya aku liat ini uda dr malam banget sih.. Kirain bakal baru dijawab agak siang.. Trnyata subuh uda dijawab informatif banget.. Ngsh tau klo dikasih oil agak berkabut.. Kirain bakal lbh berkabut dr ini.. Trnyata kabutnya cm kyk difoto.. Seneng deh.. Lampunya jg terang klo di tmpt gelap makasihh yaa lucuu bangett kirim cepat seller responsif banget subuh2 di chat juga dijawab soal saya liat ini sudah dari malam banget sih kirain bakal baru dijawab agak siang trnyata subuh sudah dijawab informatif banget ngsh tau kalau dikasih oil agak berkabut kirain bakal lbh berkabut dari ini trnyata kabut cm kyk difoto seneng deh lampu juga terang kalau di tmpt gelap makasihh yaa",
+          "top_k": 7,
+          "sufficiency": 0.8233
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_013",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "rekomendasi banget murah bukan murahan dan enak rasanya"
+      ],
+      "policy_citations": [
+        "POLICY_LOVE",
+        "EXEMP_0259"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 38890.9,
+      "tokens": 816,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Love\", \"confidence_score\": 0.95, \"evidence_spans\": [\"mantaaapppp battt. rasa renyahhh.......hrg FS 30k... free ongkiiir pula.... luv...luv....luv...\", \"Bakalan jd langganan .. harga terjangkau, pengiriman juga oke\", \"Enak lumpia basah nya dan admin baik minta daun bawang lebihan eh beneran di kasi banyak Terimakasih, nanti mau beli lagi\", \"udah yang kedua kali beli disini, ngga nyesel banget, kualitas udah pasti oke, pengirimannya juga bagus dan cepat, packagingnya juga rapi dan aman\"], \"policy_citations\": [\"[POLICY_LOVE]\", \"[EXEMP_0259]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_LOVE",
+        "EXEMP_0259",
+        "EXEMP_0234",
+        "EXEMP_0226",
+        "EXEMP_0212"
+      ],
+      "sufficiency_score": 0.7544,
+      "retry_count": 0,
+      "slice_type": "easy",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Mantaap...rekomendasi banget murah bukan murahan dan enak rasanya",
+          "top_k": 5,
+          "sufficiency": 0.7544
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_017",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Senang banget bisa di pasangin di bengkelnya"
+      ],
+      "policy_citations": [
+        "POLICY_LOVE",
+        "EXEMP_0242"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 10169.0,
+      "tokens": 666,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Love\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"[POLICY_LOVE]\", \"[EXEMP_0242]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_LOVE",
+        "EXEMP_0242",
+        "EXEMP_0255",
+        "EXEMP_0207",
+        "EXEMP_0204"
+      ],
+      "sufficiency_score": 0.808,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Kendaraan menjadi kinclong kembali! Mantap!. Kendaraan menjadi kinclong kembali! Mantap!. Senang banget bisa di pasangin di bengkelnya. Senang banget ada home servicenya!.",
+          "top_k": 5,
+          "sufficiency": 0.6699
+        },
+        {
+          "step": 1,
+          "query": "Kendaraan menjadi kinclong kembali! Mantap!. Kendaraan menjadi kinclong kembali! Mantap!. Senang banget bisa di pasangin di bengkelnya. Senang banget ada home servicenya!. kendaraan menjadi kinclong kembali mantap kendaraan menjadi kinclong kembali mantap senang banget bisa di pasangin di bengkel senang banget ada home service",
+          "top_k": 7,
+          "sufficiency": 0.808
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_018",
+      "sentiment": "Positive",
+      "emotion": "Love",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Respon dan proses cepat"
+      ],
+      "policy_citations": [
+        "POLICY_LOVE",
+        "EXEMP_0197"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 10407.7,
+      "tokens": 718,
+      "raw_output": "{\"sentiment\": \"Positive\", \"emotion\": \"Love\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"[POLICY_LOVE]\", \"[EXEMP_0197]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_LOVE",
+        "EXEMP_0199",
+        "EXEMP_0252",
+        "EXEMP_0197",
+        "EXEMP_0202"
+      ],
+      "sufficiency_score": 0.8082,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Respon dan proses cepat, pengiriman juga. Toko rekomendasi",
+          "top_k": 5,
+          "sufficiency": 0.6181
+        },
+        {
+          "step": 1,
+          "query": "Respon dan proses cepat, pengiriman juga. Toko rekomendasi respon dan proses cepat kirim juga seller rekomendasi",
+          "top_k": 7,
+          "sufficiency": 0.8082
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_006",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Ternyata tidak sesuai. Tidak dpat dipakai"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS",
+        "EXEMP_0119"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": false,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 23840.3,
+      "tokens": 730,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.95, \"evidence_spans\": [\"Ternyata tidak sesuai. Tidak dpat dipakai\"], \"policy_citations\": [\"Pedoman dan contoh dari hybrid retrieval\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0119",
+        "EXEMP_0094",
+        "EXEMP_0087",
+        "EXEMP_0077"
+      ],
+      "sufficiency_score": 0.9705,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Ternyata tidak sesuai. Tidak dpat dipakai",
+          "top_k": 5,
+          "sufficiency": 0.8233
+        },
+        {
+          "step": 1,
+          "query": "Ternyata tidak sesuai. Tidak dpat dipakai ternyata tidak sesuai tidak dpat pakai",
+          "top_k": 7,
+          "sufficiency": 0.9705
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_007",
+      "sentiment": "Negative",
+      "emotion": "Fear",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "Produk tidak ORI (KW)"
+      ],
+      "policy_citations": [
+        "POLICY_FEAR",
+        "EXEMP_0187"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 40591.6,
+      "tokens": 982,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Fear\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"Pedoman dan contoh dari hybrid retrieval\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_FEAR",
+        "EXEMP_0187",
+        "EXEMP_0184",
+        "EXEMP_0146",
+        "EXEMP_0134"
+      ],
+      "sufficiency_score": 0.8184,
+      "retry_count": 2,
+      "slice_type": "conflict",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Produk tidak ORI (KW),tidak bekerja dengan baik.dikirim 2 PGP tidak bekerja di 2 hp saya Lenovo n Advan.Cuma jadi bangkai.After sales buruk,Respon seller kurang.no recommended.",
+          "top_k": 5,
+          "sufficiency": 0.6325
+        },
+        {
+          "step": 1,
+          "query": "Produk tidak ORI (KW),tidak bekerja dengan baik.dikirim 2 PGP tidak bekerja di 2 hp saya Lenovo n Advan.Cuma jadi bangkai.After sales buruk,Respon seller kurang.no recommended. barang tidak original kw tidak bekerja dengan baik kirim 2 pgp tidak bekerja di 2 hp saya lenovo n advan cuma jadi bangkai after sales buruk respon seller kurang no recommended",
+          "top_k": 7,
+          "sufficiency": 0.7744
+        },
+        {
+          "step": 2,
+          "query": "barang tidak original kw tidak bekerja dengan baik kirim 2 pgp tidak bekerja di 2 hp saya lenovo n advan cuma jadi bangkai after sales buruk respon seller kurang no recommended Fear",
+          "top_k": 8,
+          "sufficiency": 0.8184
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_012",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "kaya udah meleleh tapi dibekuin sendiri padahal baru buka dari pengiriman"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS",
+        "EXEMP_0075"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 11590.3,
+      "tokens": 830,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"[POLICY_SADNESS]\", \"[EXEMP_0075]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0075",
+        "EXEMP_0081",
+        "EXEMP_0083",
+        "EXEMP_0129"
+      ],
+      "sufficiency_score": 0.77,
+      "retry_count": 2,
+      "slice_type": "conflict",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "baru dibuka tapi bentulnya aneh. kaya udah meleleh tapi dibekuin sendiri padahal baru buka dari pengiriman",
+          "top_k": 5,
+          "sufficiency": 0.5848
+        },
+        {
+          "step": 1,
+          "query": "baru dibuka tapi bentulnya aneh. kaya udah meleleh tapi dibekuin sendiri padahal baru buka dari pengiriman baru dibuka tetapi bentul aneh kaya sudah meleleh tetapi dibekuin sendiri padahal baru buka dari kirim",
+          "top_k": 7,
+          "sufficiency": 0.6204
+        },
+        {
+          "step": 2,
+          "query": "baru dibuka tetapi bentul aneh kaya sudah meleleh tetapi dibekuin sendiri padahal baru buka dari kirim Sadness",
+          "top_k": 8,
+          "sufficiency": 0.77
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_014",
+      "sentiment": "Negative",
+      "emotion": "Fear",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "laptop yg dikasih ke pembeli layar pecah"
+      ],
+      "policy_citations": [
+        "POLICY_FEAR",
+        "EXEMP_0144"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 11515.1,
+      "tokens": 1230,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Fear\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"[POLICY_FEAR]\", \"[EXEMP_0144]\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_FEAR",
+        "EXEMP_0144",
+        "EXEMP_0139",
+        "EXEMP_0136",
+        "EXEMP_0132"
+      ],
+      "sufficiency_score": 0.8271,
+      "retry_count": 2,
+      "slice_type": "conflict",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "Pengiriman laptop dr toko tidak dicek dahulu,.. laptop yg dikasih ke pembeli layar pecah, kerdus rusak,.. padahal packingan tidak ada yg rusak,... menghabiskan waktu saja, buat klaim ke tokpedia, berminggu minggu baru berhasil klaim ke pihak asuransi. Ternyata toko yg sudah verified tidak menjamin, Pelayanan toko ini buruk, respon cepat saat awal beli aja,.. saat dikomplen sangat lama, mengulur2 waktu, tidak mau tanggung jawab,.. padahal jelas komplainan langsung dihari berikutny setelah paket dibuka, yg seharusny, bisa langsung tuker unit langsung dr toko.... Trus Apa gunany ditulis di Deskripsi Garansi toko 3 hari ... Cukup terakhir beli disini, thanks",
+          "top_k": 5,
+          "sufficiency": 0.5004
+        },
+        {
+          "step": 1,
+          "query": "Pengiriman laptop dr toko tidak dicek dahulu,.. laptop yg dikasih ke pembeli layar pecah, kerdus rusak,.. padahal packingan tidak ada yg rusak,... menghabiskan waktu saja, buat klaim ke tokpedia, berminggu minggu baru berhasil klaim ke pihak asuransi. Ternyata toko yg sudah verified tidak menjamin, Pelayanan toko ini buruk, respon cepat saat awal beli aja,.. saat dikomplen sangat lama, mengulur2 waktu, tidak mau tanggung jawab,.. padahal jelas komplainan langsung dihari berikutny setelah paket dibuka, yg seharusny, bisa langsung tuker unit langsung dr toko.... Trus Apa gunany ditulis di Deskripsi Garansi toko 3 hari ... Cukup terakhir beli disini, thanks kirim laptop dari seller tidak dicek dahulu laptop yang dikasih ke pembeli layar pecah kerdus rusak padahal packingan tidak ada yang rusak menghabiskan waktu saja untuk klaim ke tokpedia berminggu minggu baru berhasil klaim ke pihak asuransi ternyata seller yang sudah verified tidak menjamin pelayanan seller ini buruk respon cepat saat awal beli aja saat dikomplen sangat lama mengulur2 waktu tidak mau tanggung jawab padahal jelas komplainan langsung dihari berikutny sete paket dibuka yang seharusny bisa langsung tuker unit langsung dari seller trus apa gunany ditulis di deskripsi garansi seller 3 hari cukup terakhir beli disini terima kasih",
+          "top_k": 7,
+          "sufficiency": 0.738
+        },
+        {
+          "step": 2,
+          "query": "kirim laptop dari seller tidak dicek dahulu laptop yang dikasih ke pembeli layar pecah kerdus rusak padahal packingan tidak ada yang rusak menghabiskan waktu saja untuk klaim ke tokpedia berminggu minggu baru berhasil klaim ke pihak asuransi ternyata seller yang sudah verified tidak menjamin pelayanan seller ini buruk respon cepat saat awal beli aja saat dikomplen sangat lama mengulur2 waktu tidak mau tanggung jawab padahal jelas komplainan langsung dihari berikutny sete paket dibuka yang seharusny bisa langsung tuker unit langsung dari seller trus apa gunany ditulis di deskripsi garansi seller 3 hari cukup terakhir beli disini terima kasih Fear",
+          "top_k": 8,
+          "sufficiency": 0.8271
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_009",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "SERVICENYA BURUK BANGET"
+      ],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 20873.5,
+      "tokens": 580,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0262",
+        "EXEMP_0319",
+        "EXEMP_0314",
+        "EXEMP_0265"
+      ],
+      "sufficiency_score": 0.7861,
+      "retry_count": 0,
+      "slice_type": "easy",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "SERVICENYA BURUK BANGET!!!",
+          "top_k": 5,
+          "sufficiency": 0.7861
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_010",
+      "sentiment": "Negative",
+      "emotion": "Sadness",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "gak sesuai harga malah kualitas nol"
+      ],
+      "policy_citations": [
+        "POLICY_SADNESS",
+        "EXEMP_0127"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 23053.3,
+      "tokens": 731,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Sadness\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"PEDOMAN_1\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_SADNESS",
+        "EXEMP_0127",
+        "EXEMP_0112",
+        "EXEMP_0094",
+        "EXEMP_0120"
+      ],
+      "sufficiency_score": 0.7177,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "gak sesuai harga malah kualitas nol",
+          "top_k": 5,
+          "sufficiency": 0.5788
+        },
+        {
+          "step": 1,
+          "query": "gak sesuai harga malah kualitas nol tidak sesuai harga malah kualitas nol",
+          "top_k": 7,
+          "sufficiency": 0.7177
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_011",
+      "sentiment": "Negative",
+      "emotion": "Fear",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "cepet rusak"
+      ],
+      "policy_citations": [
+        "POLICY_FEAR"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 9216.6,
+      "tokens": 655,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Fear\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"POLICY_FEAR\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_FEAR",
+        "EXEMP_0169",
+        "EXEMP_0189",
+        "EXEMP_0150",
+        "EXEMP_0292"
+      ],
+      "sufficiency_score": 0.5973,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "cepet rusak, kadang konek kadang engga",
+          "top_k": 5,
+          "sufficiency": 0.5177
+        },
+        {
+          "step": 1,
+          "query": "cepet rusak, kadang konek kadang engga cepat rusak kadang konek kadang engga",
+          "top_k": 7,
+          "sufficiency": 0.5973
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_ANS_016",
+      "sentiment": "Negative",
+      "emotion": "Anger",
+      "confidence_score": 0.95,
+      "evidence_spans": [
+        "masa paku rivert nya yg sebelah ada tutup penahannya"
+      ],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": false,
+      "abstain_reason": null,
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 33390.6,
+      "tokens": 945,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0285",
+        "EXEMP_0282",
+        "EXEMP_0267",
+        "EXEMP_0271"
+      ],
+      "sufficiency_score": 0.7771,
+      "retry_count": 1,
+      "slice_type": "ambiguous_slang",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "barang yg dikirim hrsnya di cek dulu, konsumen kan byr bukan gratis. masa paku rivert nya yg sebelah ada tutup penahannya. yg sebelahnya nggak ada tutup penahannya, jadi copotlah klo di pake. gimana sih...",
+          "top_k": 5,
+          "sufficiency": 0.6231
+        },
+        {
+          "step": 1,
+          "query": "barang yg dikirim hrsnya di cek dulu, konsumen kan byr bukan gratis. masa paku rivert nya yg sebelah ada tutup penahannya. yg sebelahnya nggak ada tutup penahannya, jadi copotlah klo di pake. gimana sih... barang yang kirim hrs di cek dulu konsumen kan byr bukan gratis masa paku rivert nya yang sebe ada tutup penahan yang sebelah tidak ada tutup penahan jadi copot kalau di pakai gimana sih",
+          "top_k": 7,
+          "sufficiency": 0.7771
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_UNANS_001",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.95,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks gibberish / ketikan acak yang tidak memiliki makna ulasan produk.",
+      "verifier_applied": true,
+      "unsupported_claim_detected": true,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 22626.6,
+      "tokens": 608,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.95, \"evidence_spans\": [\"bahannya jelek kualitasnya sangat jelek baru brp menit sudah rusak\"], \"policy_citations\": [\"POLICY_ANGER\", \"EXEMP_0286\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0265",
+        "EXEMP_0301",
+        "EXEMP_0325",
+        "EXEMP_0286"
+      ],
+      "sufficiency_score": 0.5874,
+      "retry_count": 0,
+      "slice_type": "gibberish",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "asdfghjkl qwertyuiop zxcvbnm test test",
+          "top_k": 5,
+          "sufficiency": 0.5874
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_UNANS_002",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": null,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_HAPPY"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks gibberish / ketikan acak yang tidak memiliki makna ulasan produk.",
+      "verifier_applied": true,
+      "unsupported_claim_detected": false,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 24864.8,
+      "tokens": 643,
+      "raw_output": "{\"sentiment\": \"ABSTAIN\", \"emotion\": \"Fear\", \"confidence_score\": null, \"evidence_spans\": [], \"policy_citations\": null, \"guideline_version\": null, \"abstain\": true, \"abstain_reason\": \"Ulasan tidak sesuai dengan aturan yang diberikan. Ulasan hanya mengandung karakter dan tanda baca tanpa konten produk atau review.\"}",
+      "retrieved_ids": [
+        "POLICY_HAPPY",
+        "EXEMP_0105",
+        "EXEMP_0100",
+        "EXEMP_0089",
+        "EXEMP_0090"
+      ],
+      "sufficiency_score": 0.3972,
+      "retry_count": 0,
+      "slice_type": "gibberish",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "dshjkfhdsajkfhdsjkfhkjdsahfjkdshfkjsdh",
+          "top_k": 5,
+          "sufficiency": 0.3972
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_UNANS_003",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.95,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks hanya berisi angka atau tanda baca tanpa opini produk.",
+      "verifier_applied": true,
+      "unsupported_claim_detected": false,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 8289.4,
+      "tokens": 462,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0316",
+        "EXEMP_0325",
+        "EXEMP_0314",
+        "EXEMP_0294"
+      ],
+      "sufficiency_score": 0.608,
+      "retry_count": 0,
+      "slice_type": "numeric_or_punct",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "1234567890 0987654321",
+          "top_k": 5,
+          "sufficiency": 0.608
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    },
+    {
+      "query_id": "D_UNANS_004",
+      "sentiment": "ABSTAIN",
+      "emotion": "ABSTAIN",
+      "confidence_score": 0.95,
+      "evidence_spans": [],
+      "policy_citations": [
+        "POLICY_ANGER"
+      ],
+      "guideline_version": "v1.0",
+      "abstain": true,
+      "abstain_reason": "Teks hanya berisi angka atau tanda baca tanpa opini produk.",
+      "verifier_applied": true,
+      "unsupported_claim_detected": false,
+      "false_refusal_repaired": false,
+      "config": "B5",
+      "model": "qwen25-prdect-lora",
+      "prompt_version": "b4_v1",
+      "index_version": "corpus_v4",
+      "seed": 2,
+      "latency_ms": 8352.0,
+      "tokens": 582,
+      "raw_output": "{\"sentiment\": \"Negative\", \"emotion\": \"Anger\", \"confidence_score\": 0.95, \"abstain\": false, \"abstain_reason\": null, \"policy_citations\": [\"POLICY_ANGER\"], \"guideline_version\": \"v1.0\", \"abstain\": false, \"abstain_reason\": null}",
+      "retrieved_ids": [
+        "POLICY_ANGER",
+        "EXEMP_0325",
+        "EXEMP_0283",
+        "EXEMP_0311",
+        "EXEMP_0324"
+      ],
+      "sufficiency_score": 0.6177,
+      "retry_count": 0,
+      "slice_type": "numeric_or_punct",
+      "retrieval_trace": [
+        {
+          "step": 0,
+          "query": "..... ..... ..... .....",
+          "top_k": 5,
+          "sufficiency": 0.6177
+        }
+      ],
+      "parent_config": "B4",
+      "adapter_id": "qwen25-prdect-lora"
+    }
+  ]
+}
