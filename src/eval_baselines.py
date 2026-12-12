@@ -99,14 +99,19 @@ def main():
     }
     for name, fn in runners.items():
         if name in ("B0", "B1", "B2", "B3") and name in summary["metrics"] and name in summary["outputs"]:
-            print(name, "(preserved)", summary["metrics"][name])
+            print(name, "(preserved)", summary["metrics"][name], flush=True)
             continue
-        preds = [fn(q) for q in items]
+        preds = []
+        total = len(items)
+        for idx, q in enumerate(items, 1):
+            preds.append(fn(q))
+            if idx % 15 == 0 or idx == total:
+                print(f"[{name}] {idx}/{total}", flush=True)
         summary["metrics"][name] = score_preds(items, preds)
         summary["outputs"][name] = [{"query_id": q["query_id"], **p} for q, p in zip(items, preds)]
-        print(name, summary["metrics"][name])
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(summary, f, indent=2, ensure_ascii=False)
+        print(name, summary["metrics"][name], flush=True)
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(summary, f, indent=2, ensure_ascii=False)
 
 if __name__ == "__main__":
     main()
