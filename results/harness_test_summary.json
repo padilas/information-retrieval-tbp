@@ -1,0 +1,198 @@
+{
+  "B0": {
+    "macro_f1_emotion": {
+      "mean": 0.1773,
+      "std": 0.0184,
+      "n_runs": 3
+    },
+    "macro_f1_sentiment": {
+      "mean": 0.4326,
+      "std": 0.0417,
+      "n_runs": 3
+    },
+    "evidence_support": {
+      "mean": 0.7667,
+      "std": 0.0144,
+      "n_runs": 3
+    },
+    "p95_latency_ms": {
+      "mean": 21049.2333,
+      "std": 2547.2356,
+      "n_runs": 3
+    },
+    "avg_tokens": {
+      "mean": 245.9333,
+      "std": 1.0116,
+      "n_runs": 3
+    },
+    "samples": 120
+  },
+  "B1": {
+    "macro_f1_emotion": {
+      "mean": 0.4657,
+      "std": 0.0158,
+      "n_runs": 3
+    },
+    "macro_f1_sentiment": {
+      "mean": 0.8703,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "evidence_support": {
+      "mean": 0.9167,
+      "std": 0.0084,
+      "n_runs": 3
+    },
+    "p95_latency_ms": {
+      "mean": 17548.0667,
+      "std": 785.9861,
+      "n_runs": 3
+    },
+    "avg_tokens": {
+      "mean": 530.9,
+      "std": 0.2646,
+      "n_runs": 3
+    },
+    "samples": 120
+  },
+  "B2": {
+    "macro_f1_emotion": {
+      "mean": 0.4028,
+      "std": 0.008,
+      "n_runs": 3
+    },
+    "macro_f1_sentiment": {
+      "mean": 0.7118,
+      "std": 0.0154,
+      "n_runs": 3
+    },
+    "evidence_support": {
+      "mean": 0.3222,
+      "std": 0.0127,
+      "n_runs": 3
+    },
+    "p95_latency_ms": {
+      "mean": 25069.8,
+      "std": 10522.008,
+      "n_runs": 3
+    },
+    "avg_tokens": {
+      "mean": 528.2,
+      "std": 1.4731,
+      "n_runs": 3
+    },
+    "samples": 120
+  },
+  "B3": {
+    "macro_f1_emotion": {
+      "mean": 0.4829,
+      "std": 0.0101,
+      "n_runs": 3
+    },
+    "macro_f1_sentiment": {
+      "mean": 0.636,
+      "std": 0.0033,
+      "n_runs": 3
+    },
+    "evidence_support": {
+      "mean": 0.5583,
+      "std": 0.0084,
+      "n_runs": 3
+    },
+    "p95_latency_ms": {
+      "mean": 23251.8667,
+      "std": 3231.8846,
+      "n_runs": 3
+    },
+    "avg_tokens": {
+      "mean": 697.0333,
+      "std": 1.193,
+      "n_runs": 3
+    },
+    "samples": 120
+  },
+  "B4": {
+    "macro_f1_emotion": {
+      "mean": 0.6283,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "macro_f1_sentiment": {
+      "mean": 0.882,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "evidence_support": {
+      "mean": 0.925,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "p95_latency_ms": {
+      "mean": 23966.7667,
+      "std": 2682.7,
+      "n_runs": 3
+    },
+    "avg_tokens": {
+      "mean": 794.0333,
+      "std": 2.1733,
+      "n_runs": 3
+    },
+    "samples": 120
+  },
+  "B5": {
+    "macro_f1_emotion": {
+      "mean": 0.6293,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "macro_f1_sentiment": {
+      "mean": 0.8893,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "evidence_support": {
+      "mean": 0.925,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "p95_latency_ms": {
+      "mean": 31288.1,
+      "std": 1854.1441,
+      "n_runs": 3
+    },
+    "avg_tokens": {
+      "mean": 731.2333,
+      "std": 1.7616,
+      "n_runs": 3
+    },
+    "samples": 120
+  },
+  "B6": {
+    "macro_f1_emotion": {
+      "mean": 0.6194,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "macro_f1_sentiment": {
+      "mean": 0.8748,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "evidence_support": {
+      "mean": 0.925,
+      "std": 0.0,
+      "n_runs": 3
+    },
+    "p95_latency_ms": {
+      "mean": 25006.5,
+      "std": 3107.3331,
+      "n_runs": 3
+    },
+    "avg_tokens": {
+      "mean": 793.1,
+      "std": 1.9157,
+      "n_runs": 3
+    },
+    "samples": 120
+  }
+}

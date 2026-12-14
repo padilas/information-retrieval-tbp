@@ -1,0 +1,112 @@
+
+=== AUDIT PROYEK  (13-12-2026 21:50)  | folder: D:\7. Semester 7\IR Github\information-retrieval-tbp ===
+
+=== A. KONDISI KODE (src/*.py) ===
+  [OK] tidak ada tanda konflik merge
+  [OK] semua file .py bisa dibaca Python
+  [OK] tidak ada ID soal evaluasi di kode
+  [OK] tidak ada daftar marker/frasa tulisan tangan
+  [PERLU CEK] _SynthesizeBaseFallback MASIH ADA di baselines.py (minta dihapus/diganti error)
+  [OK] harness.py: penjaga fallback terpasang
+  [PERLU CEK] ablation_a1.py: BELUM ada penjaga fallback
+  [OK] ablation_a3.py: penjaga fallback terpasang
+  [OK] ablation_a4.py: penjaga fallback terpasang
+  [OK] ablation_a5.py: penjaga fallback terpasang
+  [OK] ablation_a6.py: penjaga fallback terpasang
+  [PERLU CEK] ablation_a7.py: BELUM ada penjaga fallback
+  [OK] `selected` di ablasi dihitung dari hasil
+  [CATATAN] aturan seri memakai '>=' (varian kompleks menang saat seri) di: ['ablation_a3.py', 'ablation_a5.py', 'ablation_a6.py']
+  [INFO] pemanggilan call_hf_peft_adapter (adapter HF langsung): 0
+
+=== B. PENGATURAN AKTIF DAN MODEL OLLAMA ===
+  BASE_MODEL = qwen2.5:1.5b
+  B5_LORA_MODEL = qwen25-prdect-lora
+  EMBED_MODEL = intfloat/multilingual-e5-small
+  TEMPERATURE = 0.1
+  SEED = 42
+  TOP_K = 5
+  MAX_CTX_CHARS = 2800
+  CHUNKING_STRATEGY = heading_aware
+  INDEX_VERSION = corpus_v4
+  LLM_TIMEOUT = 180
+  B4_MAX_RETRIES = 2
+  B4_SUFFICIENCY_THRESHOLD = 0.52
+  B6_MAX_TOOL_CALLS = 4
+  B6_TOKEN_BUDGET = 1200
+  B5_LORA_ADAPTER_DIR = D:\7. Semester 7\IR Github\information-retrieval-tbp\models\qwen25_15b_prdect_lora
+  [OK] B5_LORA_MODEL berbeda dari BASE_MODEL
+  Model di Ollama: ['qwen25-prdect-lora:latest', 'qwen2.5:1.5b', 'llama3:latest']
+  [OK] model 'qwen2.5:1.5b' terdaftar di Ollama
+  [OK] model 'qwen25-prdect-lora' terdaftar di Ollama
+
+=== C. TARGET MINIMUM PEDOMAN (bagian 3) ===
+  [OK] Corpus utama: 334 dokumen (minimal 300)
+  [OK] source register ada
+  [OK] manifest split + SHA-256 ada
+  [OK] Benchmark dev_benchmark_120.jsonl: 120 instance (minimal 100)
+  [OK] Benchmark gold_test.jsonl: 120 instance (minimal 100)
+  [INFO] qrels.tsv: kolom = query_id | iter | doc_id | relevance | version | rule  | baris = 420
+  [INFO] qrels_dev.tsv: kolom = query_id | iter | doc_id | relevance | version | rule  | baris = 420
+  [OK] anotasi: annotator_1.csv ada
+  [OK] anotasi: annotator_2.csv ada
+  [OK] anotasi: disagreement_log.json ada
+  [OK] anotasi: adjudication_notes.json ada
+  [INFO] kappa sentimen=0.8254 emosi=0.5666 | konflik=33
+  [INFO] file red-team: data\benchmark\redteam_fixtures.jsonl (20 baris)
+  [INFO] file red-team: results\redteam_fixtures.csv (22 baris)
+  [INFO] file red-team: results\redteam_results.json (- baris)
+  [INFO] file red-team: src\RedTeam.py (- baris)
+  [INFO] file red-team: src\run_redteam.py (- baris)
+  [OK] ada file red-team (cek: 20 kasus = 5+5+5+5, ada kolom baseline & mitigation outcome)
+  [OK] Repeatability dev: seed per konfigurasi = {'B0': 3, 'B1': 3, 'B2': 3, 'B3': 3, 'B4': 3, 'B5': 3, 'B6': 3}
+  [BELUM LENGKAP] Repeatability test: seed per konfigurasi = {}
+  [BELUM ADA] Serving: UI + API BELUM ada
+
+=== D. KONFIGURASI B0-B6 (results/harness) DAN ABLASI A1-A7 ===
+  -- split dev --  (cfg: runs | n_item | model | parent | F1 emosi mean±std | raw_output ada?)
+  B0: 3 run | n=[24] | ['qwen2.5:1.5b'] | parent=['None'] | 0.193±0.028 | raw=ya
+  B1: 3 run | n=[24] | ['qwen2.5:1.5b'] | parent=['None'] | 0.400±0.037 | raw=ya
+  B2: 3 run | n=[24] | ['qwen2.5:1.5b'] | parent=['None'] | 0.463±0.011 | raw=ya
+  B3: 3 run | n=[24] | ['qwen2.5:1.5b'] | parent=['None'] | 0.562±0.028 | raw=ya
+  B4: 3 run | n=[24] | ['qwen2.5:1.5b'] | parent=['None'] | 0.828±0.000 | raw=ya
+  B5: 3 run | n=[24] | ['qwen25-prdect-lora'] | parent=['B4'] | 0.828±0.000 | raw=ya
+  B6: 3 run | n=[24] | ['qwen2.5:1.5b'] | parent=['B4'] | 0.828±0.000 | raw=ya
+  [INFO] belum ada hasil harness untuk split test
+  A1: ada | selected=fixed | diubah 27-11 11:19
+  A2: ada | selected=hybrid_rerank | diubah 27-11 11:19
+  A3: ada | selected=independent_verifier_bounded_repair | diubah 11-12 22:05
+  A4: ada | selected=no_adapter_b4 | diubah 12-12 08:23
+  A5: ada | selected=b6_with_tools | diubah 11-12 23:05
+  A6: ada | selected=adaptive_retrieval_policy | diubah 12-12 07:35
+  A7: ada | selected=high_budget | diubah 27-11 11:19
+  [OK] fungsi run_b0 ada di baselines.py
+  [OK] fungsi run_b1 ada di baselines.py
+  [OK] fungsi run_b2 ada di baselines.py
+  [OK] fungsi run_b3 ada di baselines.py
+  [OK] fungsi run_b4 ada di baselines.py
+  [OK] fungsi run_b5 ada di baselines.py
+  [OK] fungsi run_b6 ada di baselines.py
+
+=== E. BUKTI LoRA/QLoRA (models/) ===
+  adapter_config.json                     0.00 MB  09-12-2026 18:05
+  adapter_model.safetensors              70.49 MB  09-12-2026 18:05
+  lora_domain_head.pkl                    3.27 MB  07-12-2026 19:04
+  Modelfile                               0.00 MB  09-12-2026 20:51
+  Modelfile.lora                          0.01 MB  10-12-2026 17:59
+  qwen25_prdect_merged.gguf            1570.29 MB  10-12-2026 17:33
+  training_log.json                       0.00 MB  09-12-2026 18:05
+  [OK] adapter_config: peft_type=LORA r=16 base=Qwen/Qwen2.5-1.5B-Instruct
+  [OK] training_log: GPU=Tesla T4 epochs=1 params_dilatih=18464768 durasi=765.63s vram=6074.2MB
+
+=== F. STATUS GIT ===
+  commit terakhir: 0a2932c Aqila
+  perubahan belum dikomit: 8 file
+    ?? data/benchmark/redteam_fixtures.jsonl
+    ?? results/audit_proyek.txt
+    ?? results/redteam_fixtures.csv
+    ?? results/redteam_results.json
+    ?? src/Audit_Baru.py
+    ?? src/Cek_semua.py
+    ?? src/RedTeam.py
+    ?? src/run_redteam.py
+  [OK] tidak ada file model besar yang akan ikut di-commit
