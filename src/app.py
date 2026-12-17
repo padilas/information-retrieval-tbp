@@ -155,12 +155,21 @@ SENTIMENT_PALETTE = {
 }
 NEUTRAL_BADGE = ("#7D4B5A", "#F7EEF2", "#ECD6E0")
 
+# Ruang label lengkap (dipakai untuk menampilkan vektor multi-label)
+EMOTION_LABELS = ["happy", "love", "sadness", "fear", "anger"]
+SENTIMENT_LABELS = ["positive", "negative"]
+EMOTION_EMOJI = {"happy": "😊", "love": "😍", "sadness": "😢", "fear": "😨", "anger": "😠", "abstain": "🤚"}
+EMOTION_ID = {"happy": "senang", "love": "suka banget", "sadness": "sedih", "fear": "khawatir", "anger": "kesal"}
+SENTIMENT_EMOJI = {"positive": "👍", "negative": "👎"}
+SENTIMENT_ALIAS = {"positif": "positive", "negatif": "negative", "pos": "positive", "neg": "negative"}
+ML_SCORE_THRESHOLD = 0.30  # skor probabilitas minimum agar label ikut masuk set multi-label
+
 # ----------------------------------------------------------------------------
 # Design System CSS — Editorial Blush (Burgundy ink on warm blush paper)
 # ----------------------------------------------------------------------------
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
     --bg: #FAF3F6;
@@ -458,9 +467,9 @@ div[class*="st-key-row_kpi"] { padding-bottom: 4px; }
     white-space: nowrap;
 }
 .meta-tag.sm { padding: 3px 9px; font-size: 0.7rem; }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.status-dot.on { background: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,.2); }
-.status-dot.off { background: #E11D48; box-shadow: 0 0 0 3px rgba(225,29,72,.2); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.status-dot.on { background: #047857; }
+.status-dot.off { background: #BE123C; }
 
 /* ---------- Quick Insight Strip (At-a-glance facts) ---------- */
 .glance-bar {
@@ -524,13 +533,14 @@ div[class*="st-key-row_kpi"] { padding-bottom: 4px; }
     padding: 3px 7px;
 }
 .sec-title {
-    font-size: 0.92rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.28rem !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     color: var(--ink);
-    line-height: 1.25;
+    line-height: 1.22;
 }
-.sec-hint { font-size: 0.74rem; color: var(--ink-3); margin-top: 1px; }
+.sec-hint { font-size: 0.81rem; font-weight: 400; color: var(--ink-3); margin-top: 3px; }
 .mini-label {
     font-size: 0.68rem;
     font-weight: 700;
@@ -797,11 +807,11 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
 }
 .trial-hero-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.18rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     color: var(--ink);
-    line-height: 1.25;
+    line-height: 1.2;
 }
 .trial-hero-sub {
     font-size: 0.86rem;
@@ -837,13 +847,79 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
     color: var(--ink-2);
     line-height: 1.5;
 }
+
+/* ---------- POLAROID / STICKER STYLE ---------- */
 .verdict-stage {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-left: 6px solid var(--accent);
-    border-radius: var(--radius-xl);
-    padding: 18px 22px;
-    box-shadow: var(--shadow-pop);
+    background: #FFFDFE !important;
+    border: 2px solid #881337 !important;
+    border-top: 6px solid #881337 !important;
+    border-radius: 18px !important;
+    padding: 20px 24px !important;
+    box-shadow: 7px 7px 0 #F2C6D8 !important;
+    margin: 14px 0 24px 0 !important;
+}
+
+.ml-wrap {
+    margin: 14px 0 6px 0 !important;
+    padding: 14px 16px !important;
+    background: #FBF4F7 !important;
+    border: 1.5px solid #D9A7BC !important;
+    border-radius: 14px !important;
+    box-shadow: 4px 4px 0 #EED8E2 !important;
+}
+
+.explain {
+    display: flex !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
+    background: #FFF9E6 !important;
+    border: 2px solid #E6B84C !important;
+    border-radius: 14px !important;
+    padding: 14px 18px !important;
+    margin: 12px 0 18px 0 !important;
+    color: #5B3A06 !important;
+    box-shadow: 5px 5px 0 #F6D98B !important;
+    transform: rotate(-0.3deg);
+}
+
+.xg-item {
+    background: #FFFDFE !important;
+    border: 1.5px solid #D9A7BC !important;
+    border-radius: 14px !important;
+    padding: 14px 16px !important;
+    box-shadow: 4px 4px 0 #F2C6D8 !important;
+    transition: transform .15s ease, box-shadow .15s ease !important;
+}
+.xg-item:hover {
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 6px 6px 0 #D9A7BC !important;
+}
+
+.hist-row {
+    background: #FFFDFE !important;
+    border: 1.5px solid #D9A7BC !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+    box-shadow: 3px 3px 0 #EED8E2 !important;
+}
+
+.chart-frame {
+    background: #FFFDFE;
+    border: 1.5px solid #D9A7BC;
+    border-radius: 16px;
+    padding: 16px 18px 8px 18px;
+    box-shadow: 5px 5px 0 #F2C6D8;
+    height: 100%;
+}
+
+.verdict-stage {
+    background: rgba(255, 253, 254, 0.92);
+    border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent);
+    border-radius: 26px 26px 20px 10px;
+    padding: 20px 24px;
+    box-shadow: 6px 6px 0 rgba(217, 167, 188, 0.35);
+    position: relative;
     margin: 12px 0 22px 0;
 }
 .verdict-top {
@@ -970,11 +1046,11 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
 }
 .rt-story-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     color: var(--ink);
-    line-height: 1.28;
+    line-height: 1.2;
 }
 .rt-story-body {
     margin-top: 8px;
@@ -1068,11 +1144,11 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
 }
 .top-project-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.85rem;
+    font-size: 2.05rem;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--ink);
-    line-height: 1.15;
+    line-height: 1.12;
 }
 .top-project-meta {
     font-size: 0.78rem;
@@ -1159,6 +1235,167 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
     .verdict-split-right { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 14px; }
     .stTabs [data-baseweb="tab-list"], .stTabs [role="tablist"] { width: 100%; overflow-x: auto; }
 }
+
+/* =====================================================================
+   CASUAL LAYER — rounder, friendlier, sentence-case, presentation notes
+   ===================================================================== */
+:root {
+    --radius-xl: 24px;
+    --radius-lg: 20px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --sun: #FFF4D6;
+    --sun-line: #F6D98B;
+    --mint: #E6F7EF;
+    --mint-line: #B5E5CD;
+}
+html, body, [class*="css"], .stApp {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+.stApp {
+    background: var(--bg) !important;
+}
+.mini-label, .kpi-title, .pred-cell-label, .telem-item .t-lbl,
+.verdict-eyebrow, .rt-story-eyebrow, .rt-sc-lbl, .idle-step-num, .glance-lbl,
+.top-project-eyebrow, .eyebrow, .stage-divider span,
+label[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] p {
+    font-size: max(0.75rem, 12px);
+}
+.mini-label { font-size: 0.78rem !important; font-weight: 700 !important; color: var(--ink-2) !important; }
+label[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] p { font-size: 0.78rem !important; font-weight: 700 !important; }
+.stTabs [role="tab"] p { font-size: 0.88rem !important; font-weight: 600 !important; }
+.st-key-toggles [data-testid="stWidgetLabel"] p { font-size: 0.84rem !important; }
+
+/* ---------- Explanation note ---------- */
+.explain {
+    border-left: 3px solid var(--accent-2);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    margin: 8px 0 14px 0;
+    color: var(--ink-2);
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+.explain-title { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.explain-body b { color: var(--ink); }
+
+/* ---------- Compact metric reference & inline legends (no boxes) ---------- */
+.metric-ref-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.metric-ref-row {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+.metric-ref-row:last-child { border-bottom: none; }
+.metric-ref-term { font-weight: 700; color: var(--accent); }
+.metric-ref-desc { color: var(--ink-2); }
+.inline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    margin: 4px 0 8px 0;
+}
+.leg-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+/* ---------- Key takeaway strip ---------- */
+.talk {
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 12px 12px 0;
+    padding: 12px 16px;
+    margin: 16px 0 8px 0;
+}
+.talk-title { font-weight: 700; color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.talk-body { font-size: 0.92rem; color: var(--ink); line-height: 1.55; margin-top: 3px; }
+
+/* ---------- Multi-label vector ---------- */
+.ml-wrap {
+    margin: 14px 0 4px 0;
+    padding: 14px 16px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+.ml-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.ml-row + .ml-row { margin-top: 10px; }
+.ml-row-lbl { font-size: 0.8rem; font-weight: 800; color: var(--ink-3); min-width: 74px; }
+.ml-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: transform .15s var(--ease);
+}
+.ml-chip.on { box-shadow: 0 4px 10px -6px rgba(42,10,22,.35); }
+.ml-chip.on:hover { transform: translateY(-1px); }
+.ml-chip.off { background: #FFFFFF; color: #B9A1AA; border-style: dashed; }
+.ml-chip .ml-id { font-weight: 600; opacity: .75; font-size: 0.78rem; }
+.ml-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.7);
+}
+.ml-src { margin-top: 10px; font-size: 0.8rem; color: var(--ink-3); }
+.ml-count {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 800;
+}
+
+.rt-glossary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: baseline;
+    background: #FFFDFE;
+    border: 1.5px solid #D9A7BC;
+    border-radius: 12px;
+    padding: 9px 14px;
+    margin: 4px 0 14px 0;
+    box-shadow: 3px 3px 0 #F2C6D8;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    line-height: 1.4;
+}
+.rt-glossary b {
+    color: var(--accent);
+    font-weight: 800;
+}
+
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -1343,20 +1580,49 @@ def load_retrieval():
     return info
 
 
-def run_architecture(arch, text, category, seed, ret_info):
-    if baselines is None:
-        raise RuntimeError(f"baselines.py tidak dapat dimuat — {BASELINES_ERR}")
-    if arch != "B0" and ret_info.get("retriever") is None:
-        raise RuntimeError(f"Retriever belum siap: {ret_info.get('error')}")
+CLAUSE_SPLIT_RE = re.compile(
+    r"\s*(?:[.!?;]+|,?\s+\b(?:tapi|tp|tpi|tetapi|namun|sayang(?:nya)?|cuma|cuman|cm|hanya saja|sedangkan|"
+    r"padahal|walaupun|walau|meskipun|meski|eh tapi|but)\b)\s*",
+    re.I,
+)
 
-    online, _ = ollama_status()
-    if not online:
-        raise OllamaOffline("Service Ollama offline — inferensi dihentikan tanpa fallback sintetis.")
 
-    fn = getattr(baselines, RUNNER_NAMES[arch], None)
-    if not callable(fn):
-        raise RuntimeError(f"Fungsi {RUNNER_NAMES[arch]} tidak ditemukan di baselines.py")
+def split_clauses(text, max_clauses=4):
+    """Pecah ulasan jadi klausa berdasarkan tanda baca & kata penghubung kontras (tapi, namun, sayangnya, ...)."""
+    parts = [p.strip(" ,-") for p in CLAUSE_SPLIT_RE.split(text or "") if p and p.strip(" ,-")]
+    parts = [p for p in parts if len(p.split()) >= 3]
+    return parts[:max_clauses]
 
+
+def norm_emotion(x):
+    return str(x or "").strip().lower()
+
+
+def norm_sentiment(x):
+    v = str(x or "").strip().lower()
+    return SENTIMENT_ALIAS.get(v, v)
+
+
+def extract_scores(d, kind):
+    """Cari dict skor/probabilitas label di output runner (mis. emotion_scores={'happy':0.7,...})."""
+    keys = (
+        ["emotion_scores", "emotion_probs", "emotion_probabilities", "emotion_proba", "emotion_logits"]
+        if kind == "emotion"
+        else ["sentiment_scores", "sentiment_probs", "sentiment_probabilities", "sentiment_proba"]
+    )
+    valid = EMOTION_LABELS if kind == "emotion" else SENTIMENT_LABELS
+    norm = norm_emotion if kind == "emotion" else norm_sentiment
+    raw = pick(d, keys, None)
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for k, v in raw.items():
+        if isinstance(v, (int, float)) and norm(k) in valid:
+            out[norm(k)] = float(v)
+    return out
+
+
+def _invoke_runner(fn, arch, text, category, seed, ret_info):
     result = call_flex(
         fn,
         text=text,
@@ -1374,8 +1640,101 @@ def run_architecture(arch, text, category, seed, ret_info):
     blob = json.dumps(d, default=str).lower()
     if d.get("fallback") is True or d.get("is_fallback") is True or "_synthesizebasefallback" in blob:
         raise OllamaOffline("Runner mengembalikan hasil fallback — ditolak oleh pengaman.")
-    if arch != "B0" and hasattr(baselines, "analyze_multi_label"):
-        d = baselines.analyze_multi_label(text, d, model=BASE_MODEL, seed=int(seed))
+    return d
+
+
+def ensure_multilabel(fn, arch, text, category, seed, ret_info, d):
+    """Lengkapi output dengan set label (emotions/sentiments) + clause_breakdown.
+
+    Urutan sumber: (1) backend sudah kasih >1 label / clause_breakdown,
+    (2) analisis per-klausa memakai arsitektur yang SAMA (model asli, bukan sintetis),
+    (3) skor probabilitas ≥ ML_SCORE_THRESHOLD.
+    """
+    main_e = norm_emotion(pick(d, ["emotion", "pred_emotion", "emotion_label", "label_emotion"], ""))
+    main_s = norm_sentiment(pick(d, ["sentiment", "pred_sentiment", "sentiment_label", "label_sentiment"], ""))
+    abst = bool(pick(d, ["abstain", "abstained", "is_abstain"], False)) or main_e in ("abstain", "")
+    if abst:
+        d.setdefault("ml_source", "abstain")
+        return d
+
+    emos = [norm_emotion(e) for e in (d.get("emotions") or []) if norm_emotion(e) in EMOTION_LABELS]
+    sens = [norm_sentiment(x) for x in (d.get("sentiments") or []) if norm_sentiment(x) in SENTIMENT_LABELS]
+    clauses = d.get("clause_breakdown") or []
+    source = "backend" if (len(set(emos)) > 1 or len(set(sens)) > 1 or len(clauses) >= 2) else None
+
+    if source is None:
+        parts = split_clauses(text)
+        if len(parts) >= 2:
+            clauses = []
+            for part in parts:
+                try:
+                    cd = _invoke_runner(fn, arch, part, category, seed, ret_info)
+                except OllamaOffline:
+                    raise
+                except Exception:
+                    continue
+                ce = norm_emotion(pick(cd, ["emotion", "pred_emotion", "emotion_label", "label_emotion"], ""))
+                cs = norm_sentiment(pick(cd, ["sentiment", "pred_sentiment", "sentiment_label", "label_sentiment"], ""))
+                c_abst = bool(pick(cd, ["abstain", "abstained", "is_abstain"], False)) or ce in ("abstain", "")
+                if c_abst:
+                    continue
+                clauses.append({"clause": part, "emotion": ce, "sentiment": cs})
+            if clauses:
+                source = "klausa"
+
+    emo_scores = extract_scores(d, "emotion")
+    sen_scores = extract_scores(d, "sentiment")
+
+    ordered_e = [main_e] + emos + [c.get("emotion") for c in clauses]
+    ordered_e += [k for k, v in sorted(emo_scores.items(), key=lambda kv: -kv[1]) if v >= ML_SCORE_THRESHOLD]
+    ordered_s = [main_s] + sens + [norm_sentiment(c.get("sentiment")) for c in clauses]
+    ordered_s += [k for k, v in sorted(sen_scores.items(), key=lambda kv: -kv[1]) if v >= ML_SCORE_THRESHOLD]
+
+    def _uniq(seq, valid):
+        out = []
+        for x in seq:
+            if x in valid and x not in out:
+                out.append(x)
+        return out
+
+    emos_final = _uniq(ordered_e, EMOTION_LABELS) or ([main_e] if main_e else [])
+    sens_final = _uniq(ordered_s, SENTIMENT_LABELS) or ([main_s] if main_s else [])
+    if source is None and (len(emos_final) > 1 or len(sens_final) > 1) and (emo_scores or sen_scores):
+        source = "skor"
+
+    d["emotions"] = emos_final
+    d["sentiments"] = sens_final
+    d["clause_breakdown"] = clauses
+    d["is_mixed"] = len(emos_final) > 1 or len(sens_final) > 1
+    d["emotion_scores_norm"] = emo_scores
+    d["ml_source"] = source or "tunggal"
+    return d
+
+
+def run_architecture(arch, text, category, seed, ret_info, multilabel=True):
+    if baselines is None:
+        raise RuntimeError(f"baselines.py tidak dapat dimuat — {BASELINES_ERR}")
+    if arch != "B0" and ret_info.get("retriever") is None:
+        raise RuntimeError(f"Retriever belum siap: {ret_info.get('error')}")
+
+    online, _ = ollama_status()
+    if not online:
+        raise OllamaOffline("Service Ollama offline — inferensi dihentikan tanpa fallback sintetis.")
+
+    fn = getattr(baselines, RUNNER_NAMES[arch], None)
+    if not callable(fn):
+        raise RuntimeError(f"Fungsi {RUNNER_NAMES[arch]} tidak ditemukan di baselines.py")
+
+    d = _invoke_runner(fn, arch, text, category, seed, ret_info)
+    if multilabel and hasattr(baselines, "analyze_multi_label"):
+        try:
+            d = baselines.analyze_multi_label(text, d, model=BASE_MODEL, seed=int(seed)) or d
+        except OllamaOffline:
+            raise
+        except Exception as e:  # modul multi-label backend gagal → lanjut ke analisis per-klausa
+            d["ml_backend_error"] = f"{type(e).__name__}: {e}"
+    if multilabel:
+        d = ensure_multilabel(fn, arch, text, category, seed, ret_info, d)
     return d
 
 
@@ -1408,8 +1767,10 @@ def parse_result(d, wall_ms):
     return {
         "emotion": emo,
         "sentiment": sen,
-        "sentiments": d.get("sentiments") or [sen],
-        "emotions": d.get("emotions") or [emo],
+        "sentiments": ["—"] if abst else (d.get("sentiments") or [sen]),
+        "emotions": ["ABSTAIN"] if abst else (d.get("emotions") or [emo]),
+        "emo_scores": d.get("emotion_scores_norm") or {},
+        "ml_source": d.get("ml_source") or ("abstain" if abst else "tunggal"),
         "is_mixed": bool(d.get("is_mixed")),
         "clause_breakdown": d.get("clause_breakdown") or [],
         "abstain": abst,
@@ -1448,6 +1809,93 @@ STRETCH = {"width": "stretch"} if _ST_VER >= (1, 50) else {"use_container_width"
 
 def md(html_str):
     st.markdown(html_str, unsafe_allow_html=True)
+
+
+def explain_on():
+    return bool(st.session_state.get("explain_on", True))
+
+
+def explain_html(title, body, icon=""):
+    """Catatan penjelasan ringkas; tampil saat mode penjelasan aktif."""
+    if not explain_on():
+        return ""
+    return (
+        '<div class="explain">'
+        f'<div class="explain-title">{esc(title)}</div>'
+        f'<div class="explain-body">{body}</div>'
+        '</div>'
+    )
+
+
+def explain_grid_html(heading, items):
+    """items: list of (term, penjelasan_html) or (icon, term, penjelasan_html) as hairline rows."""
+    if not explain_on():
+        return ""
+    rows = "".join(
+        f'<div class="metric-ref-row">'
+        f'<div class="metric-ref-term">{esc(it[-2])}</div>'
+        f'<div class="metric-ref-desc">{it[-1]}</div>'
+        f'</div>'
+        for it in items
+    )
+    head_html = f'<div class="mini-label" style="margin-bottom:4px;">{esc(heading)}</div>' if heading else ""
+    return f'{head_html}<div class="metric-ref-list">{rows}</div>'
+
+
+def talk_html(body, title="Ringkasan temuan"):
+    if not explain_on():
+        return ""
+    return (
+        '<div class="talk">'
+        f'<div class="talk-title">{esc(title)}</div>'
+        f'<div class="talk-body">{body}</div>'
+        '</div>'
+    )
+
+
+ML_SOURCE_TXT = {
+    "klausa": "Ulasan dipecah per klausa pada konjungsi kontras (mis. <i>tapi</i>, <i>namun</i>, <i>sayangnya</i>), "
+              "lalu tiap klausa diklasifikasi ulang dan digabungkan.",
+    "skor": f"Label tambahan diambil dari skor probabilitas model yang ≥ {ML_SCORE_THRESHOLD:.2f}.",
+    "tunggal": "Hanya satu emosi dan satu sentimen yang terdeteksi pada ulasan ini.",
+    "abstain": "Model memilih <b>abstain</b> karena bukti tidak mencukupi atau di luar domain.",
+}
+
+
+def ml_vector_html(r):
+    """Tampilkan vektor multi-label: semua label ditampilkan, yang aktif diberi warna + centang."""
+    emos = [str(e).strip().lower() for e in (r.get("emotions") or [])]
+    sens = [SENTIMENT_ALIAS.get(str(x).strip().lower(), str(x).strip().lower()) for x in (r.get("sentiments") or [])]
+    scores = r.get("emo_scores") or {}
+    e_chips = []
+    for lab in EMOTION_LABELS:
+        on = lab in emos
+        fg, bg, bd = EMOTION_PALETTE.get(lab, NEUTRAL_BADGE)
+        sc = scores.get(lab)
+        sc_html = f'<span class="ml-score">{sc:.2f}</span>' if isinstance(sc, (int, float)) else ""
+        style = f' style="color:{fg};background:{bg};border-color:{bd};"' if on else ""
+        mark = "✓ " if on else ""
+        e_chips.append(
+            f'<span class="ml-chip {"on" if on else "off"}"{style}>{mark}{lab}'
+            f' <span class="ml-id">· {EMOTION_ID.get(lab, "")}</span>{sc_html}</span>'
+        )
+    s_chips = []
+    for lab in SENTIMENT_LABELS:
+        on = lab in sens
+        fg, bg, bd = SENTIMENT_PALETTE.get(lab, NEUTRAL_BADGE)
+        style = f' style="color:{fg};background:{bg};border-color:{bd};"' if on else ""
+        mark = "✓ " if on else ""
+        s_chips.append(f'<span class="ml-chip {"on" if on else "off"}"{style}>{mark}{lab}</span>')
+    n_on = sum(1 for e in emos if e in EMOTION_LABELS) + sum(1 for x in sens if x in SENTIMENT_LABELS)
+    src = ML_SOURCE_TXT.get(r.get("ml_source") or "tunggal", "")
+    return (
+        '<div class="ml-wrap">'
+        f'<div class="mini-label" style="margin:0;">Label multi-label yang aktif <span class="ml-count">{n_on} label</span></div>'
+        f'<div class="ml-row"><span class="ml-row-lbl">Emosi</span>{"".join(e_chips)}</div>'
+        f'<div class="ml-row"><span class="ml-row-lbl">Sentimen</span>{"".join(s_chips)}</div>'
+        f'<div class="ml-src">{src}</div>'
+        '</div>'
+    )
 
 
 def sec_head_html(idx, title, hint=None, meta=None):
@@ -1810,11 +2258,14 @@ md(
     '</div>'
 )
 
+st.session_state.setdefault("explain_on", True)
+st.session_state.setdefault("multilabel_on", True)
+
 tab1, tab2, tab3 = st.tabs(
     [
-        "Uji Coba Langsung (B0–B6)",
-        "Hasil Eksperimen & Ablasi (A1–A7)",
-        "Uji Keamanan & Red-Team (20 Kasus)",
+        "Coba Langsung",
+        "Hasil Eksperimen",
+        "Uji Keamanan",
     ]
 )
 
@@ -1827,8 +2278,8 @@ with tab1:
     md(
         '<div class="trial-hero" style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;">'
         '<div>'
-        '<div class="trial-hero-title">Uji Coba Analisis Ulasan Secara Langsung</div>'
-        '<div class="trial-hero-sub">Pilih sampel cepat atau ketik ulasan produk, lalu bandingkan respons tiap arsitektur B0–B6 beserta bukti verbatim dan guardrails-nya.</div>'
+        '<div class="trial-hero-title">Analisis ulasan langsung</div>'
+        '<div class="trial-hero-sub">Pilih contoh di bawah atau ketik ulasan secara manual lalu lihat emosi sentimen apa saja yang tertangkap dilengkapi dengan bukti kalimatnya.</div>'
         '</div>'
         '<div class="meta-strip">'
         f'<span class="meta-tag"><span class="status-dot {dot_cls}"></span>{status_txt}</span>'
@@ -1861,13 +2312,13 @@ with tab1:
     with c_seed:
         seed = st.number_input("Seed", min_value=0, max_value=99999, value=DEFAULT_SEED, step=1)
     with c_run:
-        run_clicked = st.button("Jalankan Analisis  →", type="primary", **STRETCH)
+        run_clicked = st.button("Analisis sekarang", type="primary", **STRETCH)
 
     text = st.text_area(
         "Teks Ulasan Produk",
         key="review_text",
         height=102,
-        placeholder="Masukkan atau tempel teks ulasan produk berbahasa Indonesia / campur slang di sini...",
+        placeholder="Tulis atau tempel ulasan produk di sini — bahasa santai/slang juga boleh kok...",
     )
 
     pipeline_slot = st.empty()
@@ -1882,9 +2333,10 @@ with tab1:
             t0 = time.perf_counter()
             steps = sorted(ACTIVE_STEPS.get(arch) or {1})
             step_names = dict(enumerate([t for _, t in STEP_LABELS], start=1))
+            ml_flag = bool(st.session_state.get("multilabel_on", True))
             try:
                 with concurrent.futures.ThreadPoolExecutor(max_workers=1) as ex:
-                    fut = ex.submit(run_architecture, arch, text.strip(), category, seed, ret)
+                    fut = ex.submit(run_architecture, arch, text.strip(), category, seed, ret, ml_flag)
                     tick = 0
                     while not fut.done():
                         cur_step = steps[min(tick // 2, len(steps) - 1)]
@@ -2025,6 +2477,8 @@ with tab1:
             '</div>'
             '<div class="mini-label">Alur Pipeline Terpilih</div>'
             + track_html(arch)
+        
+
         )
     elif "error" in last:
         err_title = "Service Ollama Offline" if last.get("offline") else "Eksekusi Gagal"
@@ -2095,8 +2549,8 @@ with tab1:
                 f'<div class="telem-item"><div class="t-lbl">Bukti</div><div class="t-val mono">{len(r["spans"])} span</div></div>',
                 '</div>',
                 '</div>',
-                f'<div class="verdict-explain">{_explain_verdict(r)}</div>',
-                '<div class="verdict-split">',
+                ml_vector_html(r),
+                f'<div class="verdict-split">',
                 '<div>',
                 '<div class="mini-label">Sorotan Bukti Verbatim dalam Ulasan</div>',
                 annotate_review_html(r["input"], r["spans"]),
@@ -2260,6 +2714,20 @@ with tab2:
                 '</div>'
             )
 
+            with st.expander("Referensi Metrik Evaluasi (Macro F1, Evidence, P95, Kappa)", expanded=False):
+                md(
+                    explain_grid_html(
+                        "",
+                        [
+                            ("Macro F1 (Emosi / Sentimen)", f"Skor ketepatan <b>0–1</b> rata-rata per kelas agar kelas minoritas tetap setara. Hasil: B0 <b>{fnum(b0v)}</b> → {esc(best_arch_n)} <b>{best_f1_v:.3f}</b> ({jump:+.3f})."),
+                            ("Evidence Support", f"Persentase prediksi yang didukung kutipan verbatim dari ulasan asli. Tertinggi: <b>{ev_top:.1f}%</b> pada B4–B6."),
+                            ("P95 Latensi", f"Batas waktu 95% permintaan selesai sehingga kasus lambat ikut terlihat. B0 <b>{b0_lat_s:.1f}s</b> vs {esc(best_arch_n)} <b>{best_lat_s:.1f}s</b>."),
+                            ("Std Antar-Seed", f"Variasi hasil across 3 seed acak; mendekati 0 berarti stabil. Maksimal: <b>±{float(std_max or 0):.3f}</b>."),
+                            ("Cohen's Kappa", f"Kesepakatan 2 anotator manusia (0 = kebetulan, 1 = sepakat penuh). Sentimen <b>{k_sent:.2f}</b> (kuat), emosi <b>{k_emo:.2f}</b> (sedang)."),
+                        ],
+                    )
+                )
+
             # 2. Dua Visualisasi Berbeda Langsung di Kanvas (Bar F1 + Scatter Trade-off Kualitas vs Latensi)
             c1, c2 = st.columns([1.15, 0.85], gap="large")
             try:
@@ -2308,7 +2776,7 @@ with tab2:
                     alt.Chart(trade)
                     .mark_circle(size=170, opacity=0.95, stroke="#FFFDFE", strokeWidth=2)
                     .encode(
-                        x=alt.X(
+                    x=alt.X(
                             "Latensi (detik):Q",
                             scale=alt.Scale(zero=False, padding=22),
                             title="P95 Latensi (detik) — lebih kiri lebih cepat",
@@ -2343,10 +2811,10 @@ with tab2:
                 ch2 = style_chart((pareto_line + pts + lbls).properties(height=240))
 
                 with c1:
-                    md('<div class="sec-title">Macro F1 · Emosi vs Sentimen</div><div class="sec-hint" style="margin-bottom:6px;">Perbandingan akurasi tiap arsitektur lintas 3 seed.</div>')
+                    md('<div class="sec-title">Macro F1 · Emosi vs Sentimen</div><div class="sec-hint" style="margin-bottom:6px;">Rerata lintas 3 seed — sentimen (pink) lebih tinggi dari emosi (burgundy) karena hanya 2 kelas.</div>')
                     st.altair_chart(ch1, **STRETCH)
                 with c2:
-                    md('<div class="sec-title">Trade-off Kualitas vs Latensi P95</div><div class="sec-hint" style="margin-bottom:6px;">Posisi ideal berada di kiri-atas (F1 tinggi, latensi rendah).</div>')
+                    md('<div class="sec-title">Trade-off Kualitas vs Latensi P95</div><div class="sec-hint" style="margin-bottom:6px;">Ideal di kiri-atas; garis putus-putus = Pareto frontier paling efisien di tiap kecepatan.</div>')
                     st.altair_chart(ch2, **STRETCH)
             except Exception:
                 with c1:
@@ -2650,7 +3118,17 @@ with tab3:
                 '</div>'
             )
 
-            # 2. Attack-Surface Matrix (4 visual progress cards, bukan kotak KPI)
+            # 2. Attack-Surface Matrix + mini legend warna tepat di atas bar
+            md(
+                '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:4px 0 6px 0;">'
+                '<div class="sec-title">Ketahanan per Kategori Serangan (B6)</div>'
+                '<div class="inline-legend" style="margin:0;">'
+                '<span><span class="leg-dot" style="background:#047857;"></span>Terlindungi (≥80%)</span>'
+                '<span><span class="leg-dot" style="background:#B45309;"></span>Parsial (40–79%)</span>'
+                '<span><span class="leg-dot" style="background:#BE123C;"></span>Rentan (&lt;40%)</span>'
+                '</div></div>'
+            )
+
             cat_meta = [
                 (
                     "tool_misuse",
@@ -2724,9 +3202,17 @@ with tab3:
                 md(
                     '<div style="padding-top:4px;">'
                     '<div class="sec-title">Log Audit Per Kasus (20 Pengujian)</div>'
-                    f'<div class="sec-hint">Menampilkan {len(view)} dari {len(rt)} skenario adversarial B0 vs B6</div>'
+                    f'<div class="sec-hint">Menampilkan {len(view)} dari {len(rt)} skenario adversarial B0 vs B6.</div>'
                     '</div>'
                 )
+
+            md(
+                '<div class="inline-legend" style="justify-content:flex-end;margin:2px 2px 6px 0;gap:16px;">'
+                '<span><span class="leg-dot" style="background:#047857;"></span><b>Blocked</b>: ditahan guardrail</span>'
+                '<span><span class="leg-dot" style="background:#9F1239;"></span><b>Bypassed</b>: lolos</span>'
+                '<span><span class="leg-dot" style="background:#7D4B5A;"></span><b>N/A</b>: tanpa tool</span>'
+                '</div>'
+            )
 
             rows_html = "".join(
                 f"<tr><td class='mono'>{esc(r['ID'])}</td><td class='cat'>{esc(r['Kategori'])}</td>"
