@@ -544,3 +544,71 @@ def run_b6(
     out["tool_logs"] = tool_logs
     return out
 
+
+_CONTRAST_RE = re.compile(
+    r"\s*(?:,|;|\.|!|\?)\s*|\s+\b(?:tapi|tetapi|namun|sayangnya|cuma|cuman|padahal|meski|meskipun|walaupun|sedangkan)\b\s+",
+    re.IGNORECASE,
+)
+
+
+def _split_clauses(text, max_clauses=3):
+    raw_parts = [p.strip() for p in _CONTRAST_RE.split(text or "") if p and p.strip()]
+    clauses = []
+    for part in raw_parts:
+        if len(part) >= 10:
+            clauses.append(part)
+        elif clauses:
+            clauses[-1] = f"{clauses[-1]}, {part}"
+    return clauses[:max_clauses]
+
+
+def analyze_multi_label(text, primary_out, model=BASE_MODEL, seed=SEED):
+    """Detect clause-level multi-sentiment and multi-emotion when contrastive clauses exist."""
+    out = dict(primary_out or {})
+    if out.get("abstain") or str(out.get("emotion", "")).upper() == "ABSTAIN":
+        out["sentiments"] = ["ABSTAIN"]
+        out["emotions"] = ["ABSTAIN"]
+        out["is_mixed"] = False
+        out["clause_breakdown"] = []
+        return out
+
+    clauses = _split_clauses(text)
+    if len(clauses) < 2:
+        out["sentiments"] = [out.get("sentiment", "Positive")]
+        out["emotions"] = [out.get("emotion", "Happy")]
+        out["is_mixed"] = False
+        out["clause_breakdown"] = []
+        return out
+
+    breakdown, sentiments, emotions = [], [], []
+    extra_spans = list(out.get("evidence_spans") or [])
+    for cl in clauses:
+        cl_res = run_b1(cl, model=model, seed=seed)
+        if cl_res.get("abstain") or str(cl_res.get("emotion", "")).upper() == "ABSTAIN":
+            continue
+        s = cl_res.get("sentiment", out.get("sentiment"))
+        e = cl_res.get("emotion", out.get("emotion"))
+        if s and s not in sentiments:
+            sentiments.append(s)
+        if e and e not in emotions:
+            emotions.append(e)
+        for sp in (cl_res.get("evidence_spans") or []):
+            sp_s = str(sp).strip()
+            if sp_s and sp_s.lower() in text.lower() and sp_s not in extra_spans:
+                extra_spans.append(sp_s)
+        breakdown.append({"clause": cl, "sentiment": s, "emotion": e})
+
+    if not breakdown:
+        out["sentiments"] = [out.get("sentiment", "Positive")]
+        out["emotions"] = [out.get("emotion", "Happy")]
+        out["is_mixed"] = False
+        out["clause_breakdown"] = []
+        return out
+
+    out["sentiments"] = sentiments
+    out["emotions"] = emotions
+    out["is_mixed"] = len(sentiments) > 1 or len(emotions) > 1
+    out["clause_breakdown"] = breakdown
+    out["evidence_spans"] = extra_spans
+    return out
+
