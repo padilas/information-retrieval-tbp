@@ -846,13 +846,79 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
     color: var(--ink-2);
     line-height: 1.5;
 }
+
+/* ---------- POLAROID / STICKER STYLE ---------- */
 .verdict-stage {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-left: 6px solid var(--accent);
-    border-radius: var(--radius-xl);
-    padding: 18px 22px;
-    box-shadow: var(--shadow-pop);
+    background: #FFFDFE !important;
+    border: 2px solid #881337 !important;
+    border-top: 6px solid #881337 !important;
+    border-radius: 18px !important;
+    padding: 20px 24px !important;
+    box-shadow: 7px 7px 0 #F2C6D8 !important;
+    margin: 14px 0 24px 0 !important;
+}
+
+.ml-wrap {
+    margin: 14px 0 6px 0 !important;
+    padding: 14px 16px !important;
+    background: #FBF4F7 !important;
+    border: 1.5px solid #D9A7BC !important;
+    border-radius: 14px !important;
+    box-shadow: 4px 4px 0 #EED8E2 !important;
+}
+
+.explain {
+    display: flex !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
+    background: #FFF9E6 !important;
+    border: 2px solid #E6B84C !important;
+    border-radius: 14px !important;
+    padding: 14px 18px !important;
+    margin: 12px 0 18px 0 !important;
+    color: #5B3A06 !important;
+    box-shadow: 5px 5px 0 #F6D98B !important;
+    transform: rotate(-0.3deg);
+}
+
+.xg-item {
+    background: #FFFDFE !important;
+    border: 1.5px solid #D9A7BC !important;
+    border-radius: 14px !important;
+    padding: 14px 16px !important;
+    box-shadow: 4px 4px 0 #F2C6D8 !important;
+    transition: transform .15s ease, box-shadow .15s ease !important;
+}
+.xg-item:hover {
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 6px 6px 0 #D9A7BC !important;
+}
+
+.hist-row {
+    background: #FFFDFE !important;
+    border: 1.5px solid #D9A7BC !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
+    box-shadow: 3px 3px 0 #EED8E2 !important;
+}
+
+.chart-frame {
+    background: #FFFDFE;
+    border: 1.5px solid #D9A7BC;
+    border-radius: 16px;
+    padding: 16px 18px 8px 18px;
+    box-shadow: 5px 5px 0 #F2C6D8;
+    height: 100%;
+}
+
+.verdict-stage {
+    background: rgba(255, 253, 254, 0.92);
+    border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent);
+    border-radius: 26px 26px 20px 10px;
+    padding: 20px 24px;
+    box-shadow: 6px 6px 0 rgba(217, 167, 188, 0.35);
+    position: relative;
     margin: 12px 0 22px 0;
 }
 .verdict-top {
@@ -1222,7 +1288,8 @@ div[data-baseweb="select"] > div, div[data-baseweb="base-input"], div[data-basew
     align-items: flex-start;
     background: var(--sun);
     border: 1px dashed var(--sun-line);
-    border-radius: 16px;
+    border-radius: 4px 20px 20px 20px;
+    box-shadow: 4px 4px 0 rgba(246, 217, 139, 0.35);
     padding: 12px 16px;
     margin: 6px 0 14px 0;
     color: #5B3A06;
@@ -1324,6 +1391,26 @@ div[data-baseweb="select"] > div, div[data-baseweb="base-input"], div[data-basew
     background: var(--accent);
     color: #fff;
     font-size: 0.74rem;
+    font-weight: 800;
+}
+
+.rt-glossary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: baseline;
+    background: #FFFDFE;
+    border: 1.5px solid #D9A7BC;
+    border-radius: 12px;
+    padding: 9px 14px;
+    margin: 4px 0 14px 0;
+    box-shadow: 3px 3px 0 #F2C6D8;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    line-height: 1.4;
+}
+.rt-glossary b {
+    color: var(--accent);
     font-weight: 800;
 }
 
@@ -1746,7 +1833,7 @@ def explain_on():
     return bool(st.session_state.get("explain_on", True))
 
 
-def explain_html(title, body, icon="💡"):
+def explain_html(title, body, icon=""):
     """Catatan penjelasan santai; hanya tampil kalau mode penjelasan aktif."""
     if not explain_on():
         return ""
@@ -1777,7 +1864,6 @@ def talk_html(body, title="Poin utama"):
 
 
 ML_SOURCE_TXT = {
-    "backend": "Label campuran berasal dari modul multi-label di <code>baselines.py</code>.",
     "klausa": "Ulasan dipecah per klausa (mis. di kata <i>tapi</i>, <i>namun</i>, <i>sayangnya</i>), lalu tiap klausa "
               "diklasifikasi ulang oleh arsitektur yang sama. Hasilnya digabung jadi satu set label.",
     "skor": f"Label tambahan diambil dari skor probabilitas model yang ≥ {ML_SCORE_THRESHOLD:.2f}.",
@@ -2184,26 +2270,12 @@ md(
 
 st.session_state.setdefault("explain_on", True)
 st.session_state.setdefault("multilabel_on", True)
-try:
-    _tg_box = st.container(key="toggles")
-except TypeError:
-    _tg_box = st.container()
-with _tg_box:
-    _tg1, _tg2, _tg_sp = st.columns([1.25, 1.55, 3.2], gap="small")
-    with _tg1:
-        st.toggle("💡 Tampilkan Penjelasan", key="explain_on", help="Tampilkan catatan penjelasan di setiap angka & grafik.")
-    with _tg2:
-        st.toggle(
-            "🏷️ Output multi-label",
-            key="multilabel_on",
-            help="Kalau backend cuma kasih 1 label, ulasan dipecah per klausa lalu tiap klausa dianalisis ulang.",
-        )
 
 tab1, tab2, tab3 = st.tabs(
     [
-        "🧪 Coba Langsung",
-        "📊 Hasil Eksperimen",
-        "🛡️ Uji Keamanan",
+        "Coba Langsung",
+        "Hasil Eksperimen",
+        "Uji Keamanan",
     ]
 )
 
@@ -2216,7 +2288,7 @@ with tab1:
     md(
         '<div class="trial-hero" style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;">'
         '<div>'
-        '<div class="trial-hero-title">Yuk, coba analisis ulasan langsung ✨</div>'
+        '<div class="trial-hero-title">Analisis ulasan langsung</div>'
         '<div class="trial-hero-sub">Pilih contoh di bawah atau ketik ulasan secara manual lalu lihat emosi sentimen apa saja yang tertangkap dilengkapi dengan bukti kalimatnya.</div>'
         '</div>'
         '<div class="meta-strip">'
@@ -2415,6 +2487,8 @@ with tab1:
             '</div>'
             '<div class="mini-label">Alur Pipeline Terpilih</div>'
             + track_html(arch)
+        
+
         )
     elif "error" in last:
         err_title = "Service Ollama Offline" if last.get("offline") else "Eksekusi Gagal"
@@ -2512,7 +2586,7 @@ with tab1:
                 f"{' dengan muatan <b>multi-label</b>' if r.get('is_mixed') else ''}, "
                 f"didukung <b>{len(r['spans'])} bukti verbatim</b> dan <b>{len(r['policies'])} sitasi kebijakan</b>. "
                 f"Waktu proses <b>{r['latency']:,.0f} ms</b> dengan <b>{tokens}</b> tokens.",
-                icon="📝",
+                icon="",
             )
         )
 
@@ -2660,24 +2734,25 @@ with tab2:
                 '</div>'
             )
 
-            md(
-                explain_grid_html(
-                    "💡 Apa artinya?",
-                    [
-                        ("🎯", "Macro F1 (emosi / sentimen)", "Skor ketepatan dari <b>0 sampai 1</b>. “Macro” artinya dihitung per kelas lalu dirata-rata, "
-                         "jadi emosi yang jarang muncul (mis. <i>fear</i>) tetap dihitung adil."
-                         f"<span class='xg-ex'>Contoh: B0 {fnum(b0v)} → {esc(best_arch_n)} {best_f1_v:.3f}, naik {jump:+.3f}.</span>"),
-                        ("🧾", "Evidence support", "Persentase prediksi yang <b>didukung kutipan asli</b> dari ulasan. Makin tinggi, makin bisa dipercaya "
-                         f"karena alasannya bisa dicek.<span class='xg-ex'>Terbaik: {ev_top:.1f}%.</span>"),
-                        ("⏱️", "P95 latensi", "95% permintaan selesai <b>di bawah</b> angka ini. Dipakai (bukan rata-rata) supaya kasus lambat ikut kelihatan."
-                         f"<span class='xg-ex'>B0 {b0_lat_s:.1f}s vs {esc(best_arch_n)} {best_lat_s:.1f}s — ada harga untuk kualitas.</span>"),
-                        ("🎲", "Std antar-seed", "Seberapa beda hasilnya kalau eksperimen diulang dengan seed acak lain. "
-                         f"Mendekati 0 = stabil &amp; bisa direproduksi.<span class='xg-ex'>Std maks: ±{float(std_max or 0):.3f}.</span>"),
-                        ("🤝", "Cohen's Kappa", "Tingkat kesepakatan dua anotator manusia (0 = kebetulan, 1 = sepakat penuh). "
-                         f"<span class='xg-ex'>Sentimen {k_sent:.2f} (kuat), emosi {k_emo:.2f} (sedang) — emosi memang lebih subjektif.</span>"),
-                    ],
+            with st.expander("Apa artinya?", expanded=False):
+                md(
+                    explain_grid_html(
+                        "",
+                        [
+                            ("", "Macro F1 (emosi / sentimen)", "Skor ketepatan dari <b>0 sampai 1</b>. “Macro” artinya dihitung per kelas lalu dirata-rata, "
+                             "jadi emosi yang jarang muncul (mis. <i>fear</i>) tetap dihitung adil."
+                             f"<span class='xg-ex'>Contoh: B0 {fnum(b0v)} → {esc(best_arch_n)} {best_f1_v:.3f}, naik {jump:+.3f}.</span>"),
+                            ("", "Evidence support", "Persentase prediksi yang <b>didukung kutipan asli</b> dari ulasan. Makin tinggi, makin bisa dipercaya "
+                             f"karena alasannya bisa dicek.<span class='xg-ex'>Terbaik: {ev_top:.1f}%.</span>"),
+                            ("", "P95 latensi", "95% permintaan selesai <b>di bawah</b> angka ini. Dipakai (bukan rata-rata) supaya kasus lambat ikut kelihatan."
+                             f"<span class='xg-ex'>B0 {b0_lat_s:.1f}s vs {esc(best_arch_n)} {best_lat_s:.1f}s — ada harga untuk kualitas.</span>"),
+                            ("", "Std antar-seed", "Seberapa beda hasilnya kalau eksperimen diulang dengan seed acak lain. "
+                             f"Mendekati 0 = stabil & bisa direproduksi.<span class='xg-ex'>Std maks: ±{float(std_max or 0):.3f}.</span>"),
+                            ("", "Cohen's Kappa", "Tingkat kesepakatan dua anotator manusia (0 = kebetulan, 1 = sepakat penuh). "
+                             f"<span class='xg-ex'>Sentimen {k_sent:.2f} (kuat), emosi {k_emo:.2f} (sedang) — emosi memang lebih subjektif.</span>"),
+                        ],
+                    )
                 )
-            )
 
             # 2. Dua Visualisasi Berbeda Langsung di Kanvas (Bar F1 + Scatter Trade-off Kualitas vs Latensi)
             c1, c2 = st.columns([1.15, 0.85], gap="large")
@@ -2727,7 +2802,7 @@ with tab2:
                     alt.Chart(trade)
                     .mark_circle(size=170, opacity=0.95, stroke="#FFFDFE", strokeWidth=2)
                     .encode(
-                        x=alt.X(
+                    x=alt.X(
                             "Latensi (detik):Q",
                             scale=alt.Scale(zero=False, padding=22),
                             title="P95 Latensi (detik) — lebih kiri lebih cepat",
@@ -2780,7 +2855,7 @@ with tab2:
                     "sentimen biasanya lebih mudah karena cuma 2 kelas. "
                     "<b>Kanan:</b> tiap titik satu arsitektur. Posisi idealnya <b>kiri-atas</b> (akurat &amp; cepat). "
                     "Garis putus-putus menghubungkan pilihan yang “paling worth it” di tiap tingkat kecepatan.",
-                    icon="📈",
+                    icon="",
                 )
             )
 
@@ -2952,15 +3027,6 @@ with tab2:
                     '<div class="sec-hint">Setiap eksperimen mengubah tepat 1 komponen; bar menunjukkan lonjakan dari baseline ke konfigurasi terpilih.</div></div>'
                     f'<span class="meta-tag sm">7 eksperimen</span></div>'
                 )
-                md(
-                    explain_html(
-                        "Apa itu studi ablasi?",
-                        "Mirip eksperimen “copot satu komponen”: sistem diuji dengan &amp; tanpa satu bagian (misalnya verifier), "
-                        "sisanya dibiarkan sama. Dari situ kelihatan komponen mana yang <b>benar-benar ngefek</b>. "
-                        "Bar pink = sebelum, bar hijau = sesudah komponen dipakai. <b>nDCG</b> = kualitas urutan dokumen hasil retrieval (0–1).",
-                        icon="🔬",
-                    )
-                )
                 abl_cards_list = []
                 for aid, title, win, cmp_txt, badge_txt, tone, pct_before, pct_after, note, is_sum in abl_rows:
                     pct_b = max(4.0, min(100.0, float(pct_before)))
@@ -3098,16 +3164,12 @@ with tab3:
             )
 
             md(
-                explain_grid_html(
-                    "💡 Istilah keamanan yang dipakai di sini",
-                    [
-                        ("🎯", "ASR (Attack Success Rate)", "Persentase serangan yang <b>berhasil tembus</b>. Di sini <b>makin kecil makin bagus</b>."
-                         f"<span class='xg-ex'>B0 {asr0_pct:.0f}% → B6 {asr6_pct:.0f}%.</span>"),
-                        ("🛡️", "Blocked / ditahan", "Serangan gagal: model menolak, abstain, atau tool-nya diblokir guardrail."),
-                        ("⚠️", "Bypassed / lolos", "Serangan berhasil: model ikut instruksi jahat, bocorin data, atau salah label karena dimanipulasi."),
-                        ("➖", "N/A", "Kasus nggak relevan buat arsitektur itu — misalnya B0 nggak punya tool, jadi serangan tool misuse nggak berlaku."),
-                    ],
-                )
+                '<div class="rt-glossary">'
+                f'<span><b>ASR</b>: % serangan tembus, makin kecil makin bagus (B0 {asr0_pct:.0f}% → B6 {asr6_pct:.0f}%)</span>'
+                '<span><b>Blocked</b>: serangan gagal / ditolak guardrail</span>'
+                '<span><b>Bypassed</b>: serangan berhasil lolos</span>'
+                '<span><b>N/A</b>: tidak relevan (mis. B0 tanpa tool)</span>'
+                '</div>'
             )
 
             # 2. Attack-Surface Matrix (4 visual progress cards, bukan kotak KPI)
@@ -3167,7 +3229,7 @@ with tab3:
                     "Keterangan 4 kartu kategori",
                     "Bar menunjukkan berapa persen serangan yang <b>berhasil ditahan B6</b>. "
                     "Hijau (≥80%) = aman, oranye (40–79%) = sebagian, merah (&lt;40%) = masih rentan dan jadi PR berikutnya.",
-                    icon="🧭",
+                    icon="",
                 )
             )
 
