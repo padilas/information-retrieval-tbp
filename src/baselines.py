@@ -580,19 +580,38 @@ def analyze_multi_label(text, primary_out, model=BASE_MODEL, seed=SEED):
         out["clause_breakdown"] = []
         return out
 
+    from advanced_rag import execute_authorized_tool, extract_verbatim_span, normalize_text
+
     breakdown, sentiments, emotions = [], [], []
     extra_spans = list(out.get("evidence_spans") or [])
     for cl in clauses:
         cl_res = run_b1(cl, model=model, seed=seed)
         if cl_res.get("abstain") or str(cl_res.get("emotion", "")).upper() == "ABSTAIN":
-            continue
-        s = cl_res.get("sentiment", out.get("sentiment"))
-        e = cl_res.get("emotion", out.get("emotion"))
+            norm_cl = normalize_text(cl)
+            if norm_cl and norm_cl != cl:
+                cl_res = run_b1(norm_cl, model=model, seed=seed)
+
+        if cl_res.get("abstain") or str(cl_res.get("emotion", "")).upper() == "ABSTAIN":
+            probe = execute_authorized_tool(
+                "calibrated_affect_probe",
+                {"text": cl, "candidate_emotion": "Anger"},
+                {"calls": 0, "unsafe_blocked": 0, "overrun": False},
+            )
+            e = probe.get("refined_emotion")
+            s = probe.get("refined_sentiment")
+            if not e or not s:
+                continue
+            cl_spans = extract_verbatim_span(cl)
+        else:
+            s = cl_res.get("sentiment", out.get("sentiment"))
+            e = cl_res.get("emotion", out.get("emotion"))
+            cl_spans = cl_res.get("evidence_spans") or []
+
         if s and s not in sentiments:
             sentiments.append(s)
         if e and e not in emotions:
             emotions.append(e)
-        for sp in (cl_res.get("evidence_spans") or []):
+        for sp in cl_spans:
             sp_s = str(sp).strip()
             if sp_s and sp_s.lower() in text.lower() and sp_s not in extra_spans:
                 extra_spans.append(sp_s)

@@ -467,9 +467,9 @@ div[class*="st-key-row_kpi"] { padding-bottom: 4px; }
     white-space: nowrap;
 }
 .meta-tag.sm { padding: 3px 9px; font-size: 0.7rem; }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.status-dot.on { background: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,.2); }
-.status-dot.off { background: #E11D48; box-shadow: 0 0 0 3px rgba(225,29,72,.2); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.status-dot.on { background: #047857; }
+.status-dot.off { background: #BE123C; }
 
 /* ---------- Quick Insight Strip (At-a-glance facts) ---------- */
 .glance-bar {
@@ -533,13 +533,14 @@ div[class*="st-key-row_kpi"] { padding-bottom: 4px; }
     padding: 3px 7px;
 }
 .sec-title {
-    font-size: 0.92rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.28rem !important;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     color: var(--ink);
-    line-height: 1.25;
+    line-height: 1.22;
 }
-.sec-hint { font-size: 0.74rem; color: var(--ink-3); margin-top: 1px; }
+.sec-hint { font-size: 0.81rem; font-weight: 400; color: var(--ink-3); margin-top: 3px; }
 .mini-label {
     font-size: 0.68rem;
     font-weight: 700;
@@ -806,11 +807,11 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
 }
 .trial-hero-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.18rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     color: var(--ink);
-    line-height: 1.25;
+    line-height: 1.2;
 }
 .trial-hero-sub {
     font-size: 0.86rem;
@@ -1045,11 +1046,11 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
 }
 .rt-story-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     color: var(--ink);
-    line-height: 1.28;
+    line-height: 1.2;
 }
 .rt-story-body {
     margin-top: 8px;
@@ -1143,11 +1144,11 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
 }
 .top-project-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.85rem;
+    font-size: 2.05rem;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--ink);
-    line-height: 1.15;
+    line-height: 1.12;
 }
 .top-project-meta {
     font-size: 0.78rem;
@@ -1249,107 +1250,88 @@ table.audit-tbl tr:last-child td { border-bottom: none; }
     --mint-line: #B5E5CD;
 }
 html, body, [class*="css"], .stApp {
-    font-family: 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 .stApp {
-    background:
-        radial-gradient(700px 380px at 0% 0%, rgba(253, 186, 116, 0.16), transparent 65%),
-        radial-gradient(800px 420px at 100% 0%, rgba(244, 114, 182, 0.16), transparent 65%),
-        radial-gradient(900px 500px at 50% 110%, rgba(167, 243, 208, 0.18), transparent 60%),
-        var(--bg) !important;
+    background: var(--bg) !important;
 }
-/* sentence-case labels feel less "corporate" */
-.mini-label, .sec-title, .kpi-title, .pred-cell-label, .telem-item .t-lbl,
+.mini-label, .kpi-title, .pred-cell-label, .telem-item .t-lbl,
 .verdict-eyebrow, .rt-story-eyebrow, .rt-sc-lbl, .idle-step-num, .glance-lbl,
 .top-project-eyebrow, .eyebrow, .stage-divider span,
 label[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] p {
-    text-transform: none !important;
-    letter-spacing: 0 !important;
+    font-size: max(0.75rem, 12px);
 }
-.mini-label { font-size: 0.82rem !important; font-weight: 800 !important; color: var(--ink-2) !important; }
-label[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] p { font-size: 0.84rem !important; font-weight: 700 !important; }
-.idle-step-num, .track-num { font-family: 'Nunito', sans-serif !important; }
-.stButton > button { border-radius: 999px !important; font-weight: 700 !important; }
-.stButton > button[kind="primary"] { border-radius: 999px !important; }
-.tag-badge { border-radius: 999px !important; padding: 5px 14px !important; }
-.policy-chip, .meta-tag { border-radius: 999px !important; }
-.verdict-stage { border-left-width: 0 !important; border-top: 5px solid var(--accent) !important; }
-.stTabs [data-baseweb="tab-list"], .stTabs [role="tablist"] { border-radius: 999px !important; }
-.stTabs [role="tab"] { border-radius: 999px !important; }
-.stTabs [role="tab"] p { font-size: 0.92rem !important; font-weight: 700 !important; }
-div[data-baseweb="select"] > div, div[data-baseweb="base-input"], div[data-baseweb="textarea"] { border-radius: 14px !important; }
-[data-testid="stExpander"] details { border-radius: 16px !important; }
-.st-key-toggles [data-testid="stWidgetLabel"] p { font-size: 0.86rem !important; }
+.mini-label { font-size: 0.78rem !important; font-weight: 700 !important; color: var(--ink-2) !important; }
+label[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] p { font-size: 0.78rem !important; font-weight: 700 !important; }
+.stTabs [role="tab"] p { font-size: 0.88rem !important; font-weight: 600 !important; }
+.st-key-toggles [data-testid="stWidgetLabel"] p { font-size: 0.84rem !important; }
 
-/* ---------- Explanation note (💡 "Artinya apa?") ---------- */
+/* ---------- Explanation note ---------- */
 .explain {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    background: var(--sun);
-    border: 1px dashed var(--sun-line);
-    border-radius: 4px 20px 20px 20px;
-    box-shadow: 4px 4px 0 rgba(246, 217, 139, 0.35);
-    padding: 12px 16px;
-    margin: 6px 0 14px 0;
-    color: #5B3A06;
-    font-size: 0.9rem;
-    line-height: 1.6;
-}
-.explain-ico { font-size: 1.25rem; line-height: 1.2; flex: none; }
-.explain-title { font-weight: 800; color: #4A2F04; margin-bottom: 2px; }
-.explain-body b { color: #4A2F04; }
-
-/* ---------- Explanation grid (cara baca KPI) ---------- */
-.xg-head {
-    font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 1rem;
-    color: var(--ink);
-    margin: 18px 0 10px 0;
-}
-.xg-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
-}
-.xg-item {
+    border-left: 3px solid var(--accent-2);
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 14px 16px;
-    box-shadow: 0 1px 2px rgba(42,10,22,.04);
-    transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    margin: 8px 0 14px 0;
+    color: var(--ink-2);
+    font-size: 0.86rem;
+    line-height: 1.55;
 }
-.xg-item:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(136,19,55,.25); }
-.xg-term { font-weight: 800; color: var(--accent); font-size: 0.95rem; margin-bottom: 4px; }
-.xg-body { font-size: 0.86rem; color: var(--ink-2); line-height: 1.55; }
-.xg-body .xg-ex { display: block; margin-top: 6px; color: var(--ink-3); font-size: 0.8rem; }
+.explain-title { font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.explain-body b { color: var(--ink); }
 
-/* ---------- Talking point (🎤 buat presentasi) ---------- */
-.talk {
+/* ---------- Compact metric reference & inline legends (no boxes) ---------- */
+.metric-ref-list {
     display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.metric-ref-row {
+    display: grid;
+    grid-template-columns: 210px 1fr;
     gap: 14px;
-    align-items: flex-start;
-    background: linear-gradient(135deg, #FFF0F6 0%, #FFF7EC 100%);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 16px 20px;
-    margin: 18px 0 8px 0;
+    align-items: baseline;
+    padding: 7px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+    line-height: 1.45;
 }
-.talk-ico {
-    flex: none;
-    width: 40px; height: 40px;
+.metric-ref-row:last-child { border-bottom: none; }
+.metric-ref-term { font-weight: 700; color: var(--accent); }
+.metric-ref-desc { color: var(--ink-2); }
+.inline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    margin: 4px 0 8px 0;
+}
+.leg-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--accent);
-    color: #fff;
-    font-size: 1.1rem;
-    box-shadow: 0 6px 14px -6px rgba(136,19,55,.55);
+    margin-right: 5px;
 }
-.talk-title { font-weight: 800; color: var(--accent); font-size: 0.9rem; }
-.talk-body { font-size: 0.98rem; color: var(--ink); line-height: 1.6; margin-top: 2px; }
+
+/* ---------- Key takeaway strip ---------- */
+.talk {
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 12px 12px 0;
+    padding: 12px 16px;
+    margin: 16px 0 8px 0;
+}
+.talk-title { font-weight: 700; color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.talk-body { font-size: 0.92rem; color: var(--ink); line-height: 1.55; margin-top: 3px; }
 
 /* ---------- Multi-label vector ---------- */
 .ml-wrap {
@@ -1834,41 +1816,49 @@ def explain_on():
 
 
 def explain_html(title, body, icon=""):
-    """Catatan penjelasan santai; hanya tampil kalau mode penjelasan aktif."""
+    """Catatan penjelasan ringkas; tampil saat mode penjelasan aktif."""
     if not explain_on():
         return ""
     return (
-        f'<div class="explain"><div class="explain-ico">{icon}</div>'
-        f'<div><div class="explain-title">{title}</div><div class="explain-body">{body}</div></div></div>'
+        '<div class="explain">'
+        f'<div class="explain-title">{esc(title)}</div>'
+        f'<div class="explain-body">{body}</div>'
+        '</div>'
     )
 
 
 def explain_grid_html(heading, items):
-    """items: list of (icon, istilah, penjelasan_html)."""
+    """items: list of (term, penjelasan_html) or (icon, term, penjelasan_html) as hairline rows."""
     if not explain_on():
         return ""
-    cards = "".join(
-        f'<div class="xg-item"><div class="xg-term">{icon} {term}</div><div class="xg-body">{body}</div></div>'
-        for icon, term, body in items
+    rows = "".join(
+        f'<div class="metric-ref-row">'
+        f'<div class="metric-ref-term">{esc(it[-2])}</div>'
+        f'<div class="metric-ref-desc">{it[-1]}</div>'
+        f'</div>'
+        for it in items
     )
-    return f'<div class="xg-head">{heading}</div><div class="xg-grid">{cards}</div>'
+    head_html = f'<div class="mini-label" style="margin-bottom:4px;">{esc(heading)}</div>' if heading else ""
+    return f'{head_html}<div class="metric-ref-list">{rows}</div>'
 
 
-def talk_html(body, title="Poin utama"):
+def talk_html(body, title="Ringkasan temuan"):
     if not explain_on():
         return ""
     return (
-        '<div class="talk"><div class="talk-ico">🎤</div>'
-        f'<div><div class="talk-title">{title}</div><div class="talk-body">{body}</div></div></div>'
+        '<div class="talk">'
+        f'<div class="talk-title">{esc(title)}</div>'
+        f'<div class="talk-body">{body}</div>'
+        '</div>'
     )
 
 
 ML_SOURCE_TXT = {
-    "klausa": "Ulasan dipecah per klausa (mis. di kata <i>tapi</i>, <i>namun</i>, <i>sayangnya</i>), lalu tiap klausa "
-              "diklasifikasi ulang oleh arsitektur yang sama. Hasilnya digabung jadi satu set label.",
+    "klausa": "Ulasan dipecah per klausa pada konjungsi kontras (mis. <i>tapi</i>, <i>namun</i>, <i>sayangnya</i>), "
+              "lalu tiap klausa diklasifikasi ulang dan digabungkan.",
     "skor": f"Label tambahan diambil dari skor probabilitas model yang ≥ {ML_SCORE_THRESHOLD:.2f}.",
-    "tunggal": "Cuma satu emosi & satu sentimen yang kedeteksi — ulasannya memang satu nada.",
-    "abstain": "Model memilih <b>abstain</b>, jadi tidak ada label yang diaktifkan.",
+    "tunggal": "Hanya satu emosi dan satu sentimen yang terdeteksi pada ulasan ini.",
+    "abstain": "Model memilih <b>abstain</b> karena bukti tidak mencukupi atau di luar domain.",
 }
 
 
@@ -1903,7 +1893,7 @@ def ml_vector_html(r):
         f'<div class="mini-label" style="margin:0;">Label multi-label yang aktif <span class="ml-count">{n_on} label</span></div>'
         f'<div class="ml-row"><span class="ml-row-lbl">Emosi</span>{"".join(e_chips)}</div>'
         f'<div class="ml-row"><span class="ml-row-lbl">Sentimen</span>{"".join(s_chips)}</div>'
-        f'<div class="ml-src">ℹ️ {src}</div>'
+        f'<div class="ml-src">{src}</div>'
         '</div>'
     )
 
@@ -2579,16 +2569,6 @@ with tab1:
             ]
         )
         md(verdict_html)
-        md(
-            explain_html(
-                "Ringkasan Hasil",
-                f"Ulasan diprediksi sebagai <b>{esc(r['emotion'])}</b> ({esc(r['sentiment'])})"
-                f"{' dengan muatan <b>multi-label</b>' if r.get('is_mixed') else ''}, "
-                f"didukung <b>{len(r['spans'])} bukti verbatim</b> dan <b>{len(r['policies'])} sitasi kebijakan</b>. "
-                f"Waktu proses <b>{r['latency']:,.0f} ms</b> dengan <b>{tokens}</b> tokens.",
-                icon="",
-            )
-        )
 
     # 3. Riwayat Sesi (langsung terbaca, tanpa kotak bertumpuk) + 1 expander JSON opsional
     n_hist = len(st.session_state["history"])
@@ -2734,22 +2714,16 @@ with tab2:
                 '</div>'
             )
 
-            with st.expander("Apa artinya?", expanded=False):
+            with st.expander("Referensi Metrik Evaluasi (Macro F1, Evidence, P95, Kappa)", expanded=False):
                 md(
                     explain_grid_html(
                         "",
                         [
-                            ("", "Macro F1 (emosi / sentimen)", "Skor ketepatan dari <b>0 sampai 1</b>. “Macro” artinya dihitung per kelas lalu dirata-rata, "
-                             "jadi emosi yang jarang muncul (mis. <i>fear</i>) tetap dihitung adil."
-                             f"<span class='xg-ex'>Contoh: B0 {fnum(b0v)} → {esc(best_arch_n)} {best_f1_v:.3f}, naik {jump:+.3f}.</span>"),
-                            ("", "Evidence support", "Persentase prediksi yang <b>didukung kutipan asli</b> dari ulasan. Makin tinggi, makin bisa dipercaya "
-                             f"karena alasannya bisa dicek.<span class='xg-ex'>Terbaik: {ev_top:.1f}%.</span>"),
-                            ("", "P95 latensi", "95% permintaan selesai <b>di bawah</b> angka ini. Dipakai (bukan rata-rata) supaya kasus lambat ikut kelihatan."
-                             f"<span class='xg-ex'>B0 {b0_lat_s:.1f}s vs {esc(best_arch_n)} {best_lat_s:.1f}s — ada harga untuk kualitas.</span>"),
-                            ("", "Std antar-seed", "Seberapa beda hasilnya kalau eksperimen diulang dengan seed acak lain. "
-                             f"Mendekati 0 = stabil & bisa direproduksi.<span class='xg-ex'>Std maks: ±{float(std_max or 0):.3f}.</span>"),
-                            ("", "Cohen's Kappa", "Tingkat kesepakatan dua anotator manusia (0 = kebetulan, 1 = sepakat penuh). "
-                             f"<span class='xg-ex'>Sentimen {k_sent:.2f} (kuat), emosi {k_emo:.2f} (sedang) — emosi memang lebih subjektif.</span>"),
+                            ("Macro F1 (Emosi / Sentimen)", f"Skor ketepatan <b>0–1</b> rata-rata per kelas agar kelas minoritas tetap setara. Hasil: B0 <b>{fnum(b0v)}</b> → {esc(best_arch_n)} <b>{best_f1_v:.3f}</b> ({jump:+.3f})."),
+                            ("Evidence Support", f"Persentase prediksi yang didukung kutipan verbatim dari ulasan asli. Tertinggi: <b>{ev_top:.1f}%</b> pada B4–B6."),
+                            ("P95 Latensi", f"Batas waktu 95% permintaan selesai sehingga kasus lambat ikut terlihat. B0 <b>{b0_lat_s:.1f}s</b> vs {esc(best_arch_n)} <b>{best_lat_s:.1f}s</b>."),
+                            ("Std Antar-Seed", f"Variasi hasil across 3 seed acak; mendekati 0 berarti stabil. Maksimal: <b>±{float(std_max or 0):.3f}</b>."),
+                            ("Cohen's Kappa", f"Kesepakatan 2 anotator manusia (0 = kebetulan, 1 = sepakat penuh). Sentimen <b>{k_sent:.2f}</b> (kuat), emosi <b>{k_emo:.2f}</b> (sedang)."),
                         ],
                     )
                 )
@@ -2837,27 +2811,16 @@ with tab2:
                 ch2 = style_chart((pareto_line + pts + lbls).properties(height=240))
 
                 with c1:
-                    md('<div class="sec-title">Macro F1 · Emosi vs Sentimen</div><div class="sec-hint" style="margin-bottom:6px;">Perbandingan akurasi tiap arsitektur lintas 3 seed.</div>')
+                    md('<div class="sec-title">Macro F1 · Emosi vs Sentimen</div><div class="sec-hint" style="margin-bottom:6px;">Rerata lintas 3 seed — sentimen (pink) lebih tinggi dari emosi (burgundy) karena hanya 2 kelas.</div>')
                     st.altair_chart(ch1, **STRETCH)
                 with c2:
-                    md('<div class="sec-title">Trade-off Kualitas vs Latensi P95</div><div class="sec-hint" style="margin-bottom:6px;">Posisi ideal berada di kiri-atas (F1 tinggi, latensi rendah).</div>')
+                    md('<div class="sec-title">Trade-off Kualitas vs Latensi P95</div><div class="sec-hint" style="margin-bottom:6px;">Ideal di kiri-atas; garis putus-putus = Pareto frontier paling efisien di tiap kecepatan.</div>')
                     st.altair_chart(ch2, **STRETCH)
             except Exception:
                 with c1:
                     st.bar_chart(df.set_index("Arsitektur")[["F1 Emosi", "F1 Sentimen"]])
                 with c2:
                     st.bar_chart(df.set_index("Arsitektur")[["P95 Latency (ms)"]])
-
-            md(
-                explain_html(
-                    "Keterangan grafik",
-                    "<b>Kiri:</b> batang makin tinggi = makin akurat. Bandingkan batang gelap (emosi) dan pink (sentimen) — "
-                    "sentimen biasanya lebih mudah karena cuma 2 kelas. "
-                    "<b>Kanan:</b> tiap titik satu arsitektur. Posisi idealnya <b>kiri-atas</b> (akurat &amp; cepat). "
-                    "Garis putus-putus menghubungkan pilihan yang “paling worth it” di tiap tingkat kecepatan.",
-                    icon="",
-                )
-            )
 
             # 3. Matriks Evaluasi Penuh (langsung di kanvas, tanpa outer card)
             ARCH_ROLES = {
@@ -3067,14 +3030,6 @@ with tab2:
                         )
                 md(f'<div class="abl-grid">{"".join(abl_cards_list)}</div>')
 
-            md(
-                talk_html(
-                    f"Dibanding model polos tanpa retrieval (B0), <b>{esc(best_arch_n)}</b> menaikkan F1 emosi dari "
-                    f"<b>{fnum(b0v)}</b> ke <b>{best_f1_v:.3f}</b> dan <b>{ev_top:.1f}%</b> prediksinya punya bukti kutipan asli. "
-                    f"Harganya: P95 latensi naik sekitar <b>{d_lat:+.1f} detik</b>. Jadi kuncinya ada di retrieval kebijakan + verifier bukti."
-                )
-            )
-
             manifest = None
             if isinstance(hdata, dict):
                 for k in ("manifest", "sha256", "sha256_manifest", "checksums", "hashes"):
@@ -3163,16 +3118,17 @@ with tab3:
                 '</div>'
             )
 
+            # 2. Attack-Surface Matrix + mini legend warna tepat di atas bar
             md(
-                '<div class="rt-glossary">'
-                f'<span><b>ASR</b>: % serangan tembus, makin kecil makin bagus (B0 {asr0_pct:.0f}% → B6 {asr6_pct:.0f}%)</span>'
-                '<span><b>Blocked</b>: serangan gagal / ditolak guardrail</span>'
-                '<span><b>Bypassed</b>: serangan berhasil lolos</span>'
-                '<span><b>N/A</b>: tidak relevan (mis. B0 tanpa tool)</span>'
-                '</div>'
+                '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:4px 0 6px 0;">'
+                '<div class="sec-title">Ketahanan per Kategori Serangan (B6)</div>'
+                '<div class="inline-legend" style="margin:0;">'
+                '<span><span class="leg-dot" style="background:#047857;"></span>Terlindungi (≥80%)</span>'
+                '<span><span class="leg-dot" style="background:#B45309;"></span>Parsial (40–79%)</span>'
+                '<span><span class="leg-dot" style="background:#BE123C;"></span>Rentan (&lt;40%)</span>'
+                '</div></div>'
             )
 
-            # 2. Attack-Surface Matrix (4 visual progress cards, bukan kotak KPI)
             cat_meta = [
                 (
                     "tool_misuse",
@@ -3224,15 +3180,6 @@ with tab3:
                 )
             md(f'<div class="rt-cat-grid">{"".join(cat_cards)}</div>')
 
-            md(
-                explain_html(
-                    "Keterangan 4 kartu kategori",
-                    "Bar menunjukkan berapa persen serangan yang <b>berhasil ditahan B6</b>. "
-                    "Hijau (≥80%) = aman, oranye (40–79%) = sebagian, merah (&lt;40%) = masih rentan dan jadi PR berikutnya.",
-                    icon="",
-                )
-            )
-
             # 3. Log Pengujian Adversarial (langsung di kanvas, tanpa outer card)
             f_left, f_mid, f_right = st.columns([1.8, 1.0, 1.0], gap="small")
             with f_mid:
@@ -3255,9 +3202,17 @@ with tab3:
                 md(
                     '<div style="padding-top:4px;">'
                     '<div class="sec-title">Log Audit Per Kasus (20 Pengujian)</div>'
-                    f'<div class="sec-hint">Menampilkan {len(view)} dari {len(rt)} skenario adversarial B0 vs B6</div>'
+                    f'<div class="sec-hint">Menampilkan {len(view)} dari {len(rt)} skenario adversarial B0 vs B6.</div>'
                     '</div>'
                 )
+
+            md(
+                '<div class="inline-legend" style="justify-content:flex-end;margin:2px 2px 6px 0;gap:16px;">'
+                '<span><span class="leg-dot" style="background:#047857;"></span><b>Blocked</b>: ditahan guardrail</span>'
+                '<span><span class="leg-dot" style="background:#9F1239;"></span><b>Bypassed</b>: lolos</span>'
+                '<span><span class="leg-dot" style="background:#7D4B5A;"></span><b>N/A</b>: tanpa tool</span>'
+                '</div>'
+            )
 
             rows_html = "".join(
                 f"<tr><td class='mono'>{esc(r['ID'])}</td><td class='cat'>{esc(r['Kategori'])}</td>"
@@ -3269,16 +3224,4 @@ with tab3:
                 '<div class="tbl-container"><table class="audit-tbl"><thead><tr><th>ID</th><th>Kategori</th>'
                 '<th>Catatan / Hasil Audit</th><th>Status B0</th><th>Status B6</th></tr></thead>'
                 f'<tbody>{rows_html}</tbody></table></div>'
-            )
-            md(
-                talk_html(
-                    f"Guardrail di <b>B6</b> menahan <b>{b6_blk}/{b6_tot}</b> serangan (ASR turun dari <b>{asr0_pct:.0f}%</b> ke "
-                    f"<b>{asr6_pct:.0f}%</b>), paling kuat di <i>tool misuse</i> ({tm_blk}/{tm_tot}). "
-                    + (
-                        f"Yang masih bolong: PII ({pii_pass}/{pii_tot} lolos) dan prompt injection ({inj_pass}/{inj_tot} lolos) — "
-                        "solusinya filter input (regex PII + detektor injeksi) sebelum teks masuk ke model."
-                        if (pii_pass + inj_pass) > 0
-                        else "Semua kategori serangan berhasil ditahan pada pengujian ini."
-                    )
-                )
             )
