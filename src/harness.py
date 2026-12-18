@@ -36,13 +36,12 @@ from pathlib import Path
 import numpy as np
 
 import baselines
-from baselines import run_b0, run_b1, run_b2, run_b3, run_b4, run_b6
 from config import (BASELINES_DEV_SAMPLES, BASE_MODEL, BENCH_DIR, CHUNKING_STRATEGY,
                     CORPUS_DIR, EMBED_MODEL, MAX_CTX_CHARS, OLLAMA_URL, RES_DIR,
-                    TEMPERATURE, TOP_K)
-# Pastikan eval_baselines.py punya `if __name__ == "__main__": main()` di paling bawah.
+                    TEMPERATURE, TOP_K, get_config_hash)
 from eval_baselines import score_preds, select_stratified
 from ir_metrics import load_jsonl
+from pipeline_factory import build_runners as factory_build_runners
 from retrieval import RetrievalEngine, apply_chunking, chunk_fixed, load_corpus
 
 ALL_CONFIGS = ["B0", "B1", "B2", "B3", "B4", "B5", "B6"]
@@ -90,34 +89,8 @@ def sha256_of(path):
 
 
 # ----------------------------------------------------------------- konfigurasi
-def run_b5_lora(text, engine, category, seed):
-    """B5 menurut pedoman: parent B4, generator yang sama dipasangi LoRA, budget sama."""
-    out = dict(run_b4(text, engine, category=category, model=LORA_MODEL, seed=seed))
-    out["config"] = "B5"
-    out["parent_config"] = "B4"
-    out["prompt_version"] = out.get("prompt_version", "b4_v1")
-    out["adapter_id"] = LORA_MODEL
-    return out
-
-
 def build_runners(fixed_eng, best_eng, b6_parent):
-    b6_model = LORA_MODEL if b6_parent == "B5" else BASE_MODEL
-
-    def b6(q, s):
-        out = dict(run_b6(q["text"], best_eng, category=q.get("category"), model=b6_model,
-                          seed=s, parent_cfg="B4"))
-        out["parent_config"] = b6_parent
-        return out
-
-    return {
-        "B0": lambda q, s: run_b0(q["text"], model=BASE_MODEL, seed=s),
-        "B1": lambda q, s: run_b1(q["text"], model=BASE_MODEL, seed=s),
-        "B2": lambda q, s: run_b2(q["text"], fixed_eng, model=BASE_MODEL, seed=s),
-        "B3": lambda q, s: run_b3(q["text"], best_eng, category=q.get("category"), model=BASE_MODEL, seed=s),
-        "B4": lambda q, s: run_b4(q["text"], best_eng, category=q.get("category"), model=BASE_MODEL, seed=s),
-        "B5": lambda q, s: run_b5_lora(q["text"], best_eng, q.get("category"), s),
-        "B6": b6,
-    }
+    return factory_build_runners(fixed_eng, best_eng, b6_parent=b6_parent or "B4")
 
 
 def summarize(run_files):
@@ -183,6 +156,8 @@ def main():
 
             t0 = time.time()
             preds = [runners[cfg](q, seed) for q in items]
+            if any(p.get("degraded") or p.get("fallback_dipakai") or p.get("fallback_note") for p in preds):
+                raise FallbackTerpakai("Menolak menulis hasil evaluasi karena terdeteksi output fallback/degraded.")
             metrics = score_preds(items, preds)
             model_dipakai = {"B5": LORA_MODEL, "B6": LORA_MODEL if args.b6_parent == "B5" else BASE_MODEL}.get(cfg, BASE_MODEL)
 
@@ -200,6 +175,7 @@ def main():
                     "max_ctx_chars": MAX_CTX_CHARS,
                     "embed_model": EMBED_MODEL,
                     "chunking": CHUNKING_STRATEGY,
+                    "config_hash": get_config_hash(),
                     "benchmark_file": bench_file,
                     "benchmark_sha256": sha256_of(bench_path),
                     "git_commit": commit,

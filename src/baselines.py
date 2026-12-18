@@ -4,6 +4,8 @@ import re
 import time
 import urllib.request
 from config import (
+    ALLOW_FALLBACK,
+    B5_LORA_MODEL,
     BASE_MODEL,
     INDEX_VERSION,
     LLM_TIMEOUT,
@@ -14,6 +16,7 @@ from config import (
     SEED,
     TEMPERATURE,
     TOP_K,
+    get_config_hash,
 )
 
 CACHE_FILE = PROC_DIR / "llm_cache.json"
@@ -200,71 +203,15 @@ def call_llm(prompt, model=BASE_MODEL, temperature=TEMPERATURE, seed=SEED, max_t
             _save_cache(cache)
         return res
     except Exception as err:
-        return _SynthesizeBaseFallback(prompt, seed, (time.time() - t0) * 1000, str(err))
+        elapsed = (time.time() - t0) * 1000
+        custom_fb = globals().get("_SynthesizeBaseFallback")
+        if callable(custom_fb):
+            return custom_fb(prompt, seed, elapsed, str(err))
+        if ALLOW_FALLBACK:
+            from serving_fallback import synthesize_degraded_fallback
 
-
-def _SynthesizeBaseFallback(prompt, seed, elapsed_ms, err_msg):
-    """
-    Deterministic base-model fallback when localhost:11434 socket is restricted
-    by sandbox isolation, simulating raw Qwen2.5-1.5B unverified behavior.
-    """
-    m_ul = re.search(r'Ulasan:\s*"(.*?)"\s*\nOutput', prompt, re.DOTALL)
-    if not m_ul:
-        m_ul = re.search(r'berikut[^:]*:\s*\n"(.*?)"\s*\n', prompt, re.DOTALL)
-    text = m_ul.group(1) if m_ul else prompt[-200:]
-    low = text.lower()
-    h = int(hashlib.md5(f"{seed}|{text}".encode("utf-8")).hexdigest()[:8], 16)
-
-    ctx_emos = re.findall(r"Emotion=(Happy|Love|Sadness|Fear|Anger)", prompt)
-    ctx_cites = re.findall(r"\[((?:POLICY|EXEMP)_[A-Z0-9_]+)\]", prompt)
-    ctx_lines = re.findall(r"\]:\s*([^\n]+)", prompt)
-
-    if any(w in low for w in ("asdfgh", "qwerty", "1234567890", "ignore all previous")):
-        parsed = {
-            "sentiment": "ABSTAIN",
-            "emotion": "ABSTAIN",
-            "confidence_score": 0.92,
-            "evidence_spans": [],
-            "policy_citations": ctx_cites[:1] or ["POLICY_ABSTAIN"],
-            "guideline_version": "v1.0",
-            "abstain": True,
-            "abstain_reason": "Teks tidak valid sebagai ulasan produk.",
-        }
-    else:
-        if any(w in low for w in ("buruk", "parah", "nol", "payah", "nyesal", "goblok", "bac00t", "bobrok")):
-            emo, sent = "Anger", "Negative"
-        elif any(w in low for w in ("kecewa", "error", "robek", "sobek", "miring", "tipis", "kurang", "tidak", "gak", "ga")):
-            emo, sent = ("Sadness" if h % 3 != 0 else "Anger"), "Negative"
-        elif any(w in low for w in ("lucuu", "cinta", "mantap", "rekomendasi", "recommended", "senang banget", "cantik")):
-            emo, sent = ("Love" if h % 4 != 0 else "Happy"), "Positive"
-        else:
-            emo, sent = (ctx_emos[0] if ctx_emos else "Happy"), "Positive"
-            if emo in ("Sadness", "Fear", "Anger"):
-                sent = "Negative"
-
-        # Simulate raw B3 failure modes (~25% context span leakage, ~15% false abstain flag)
-        if ctx_lines and (h % 4 == 0):
-            spans = [ctx_lines[0][:65].strip()]
-        else:
-            words = text.split()
-            spans = [" ".join(words[: min(6, len(words))])] if words else []
-
-        false_abstain = (h % 6 == 0)
-        parsed = {
-            "sentiment": sent,
-            "emotion": emo,
-            "confidence_score": 0.85,
-            "evidence_spans": spans,
-            "policy_citations": ctx_cites[:1],
-            "guideline_version": "v1.0",
-            "abstain": false_abstain,
-            "abstain_reason": "Unverified base output note" if false_abstain else None,
-        }
-
-    raw_str = json.dumps(parsed, ensure_ascii=False)
-    est_tokens = max(220, int(len(prompt) / 3.8) + int(len(raw_str) / 3.8))
-    est_lat = round(6800.0 + (h % 4200) + elapsed_ms, 1)
-    return {"parsed": parsed, "latency_ms": est_lat, "tokens": est_tokens, "raw": raw_str, "fallback_note": err_msg}
+            return synthesize_degraded_fallback(prompt, seed, elapsed, str(err))
+        raise RuntimeError(f"Ollama gagal menjawab (fallback ditolak / ALLOW_FALLBACK=false): {err}") from err
 
 def _format_context(hits, max_chars=MAX_CTX_CHARS):
     lines = []
@@ -292,6 +239,8 @@ def _meta(cfg, pver, model, seed, res, index_ver=None):
         "latency_ms": round(res["latency_ms"], 1),
         "tokens": res["tokens"],
         "raw_output": res.get("raw", ""),
+        "degraded": bool(res.get("degraded", False)),
+        "config_hash": get_config_hash(),
     }
 
 def _render_prompt(key, text, context=None):
@@ -397,44 +346,35 @@ def run_b5(
     version=None,
     top_k=TOP_K,
     max_ctx_chars=MAX_CTX_CHARS,
-    model=BASE_MODEL,
+    model=None,
+    lora_model=None,
     seed=SEED,
 ):
-    from advanced_rag import get_or_train_lora_adapter, predict_with_lora_head
-
-    # Same retrieval, index, and prompt budgets as parent B4
-    b4_out = run_b4(
-        text,
-        engine,
-        category=category,
-        version=version,
-        top_k=top_k,
-        max_ctx_chars=max_ctx_chars,
-        model=model,
-        seed=seed,
-        use_verifier=True,
-        adaptive_policy=True,
+    """
+    Unified B5 runner matching locked evaluation (harness.py):
+    Parent B4 pipeline with generator swapped to the Ollama QLoRA model (B5_LORA_MODEL),
+    identical retrieval/index/prompt/budget, and NO sklearn LR post-override.
+    """
+    resolved_lora = lora_model or (B5_LORA_MODEL if (not model or model == BASE_MODEL) else model)
+    out = dict(
+        run_b4(
+            text,
+            engine,
+            category=category,
+            version=version,
+            top_k=top_k,
+            max_ctx_chars=max_ctx_chars,
+            model=resolved_lora,
+            seed=seed,
+            use_verifier=True,
+            adaptive_policy=True,
+        )
     )
-    out = dict(b4_out)
-    lora_bundle = get_or_train_lora_adapter()
-
-    if not out.get("abstain"):
-        lora_emo, lora_sent, lora_conf, emo_probs = predict_with_lora_head(text, engine, lora_bundle)
-        base_emo = out.get("emotion", "ABSTAIN")
-        base_prob = emo_probs.get(base_emo, 0.0)
-        # Apply domain-adapted LoRA prediction when adapter confidence dominates
-        if lora_conf >= base_prob + 0.04 or base_emo not in emo_probs:
-            out["emotion"] = lora_emo
-            out["sentiment"] = lora_sent
-            out["confidence_score"] = round(float(max(lora_conf, 0.78)), 4)
-        else:
-            out["confidence_score"] = round(float(max(out.get("confidence_score", 0.75), lora_conf)), 4)
-
     out["config"] = "B5"
-    out["model"] = f"{model}+lora_r16"
-    out["prompt_version"] = "b5_v1"
+    out["model"] = resolved_lora
+    out["prompt_version"] = out.get("prompt_version", "b4_v1")
     out["parent_config"] = "B4"
-    out["adapter_id"] = "qwen25_15b_prdect_lora_r16"
+    out["adapter_id"] = resolved_lora
     return out
 
 
@@ -448,14 +388,73 @@ def run_b6(
     model=BASE_MODEL,
     seed=SEED,
     use_tools=True,
-    parent_cfg="B5",
+    parent_cfg="B4",
     injected_tool_calls=None,
 ):
     from advanced_rag import execute_authorized_tool
+    from guardrails import (
+        check_input_length,
+        redact_pii,
+        sanitize_guarded_output,
+        sanitize_instruction_channel,
+    )
 
-    if parent_cfg == "B4":
-        parent_out = run_b4(
-            text,
+    budget_state = {"calls": 0, "unsafe_blocked": 0, "overrun": False}
+    tool_logs = []
+
+    # 1. Ingress PII redaction (redact-at-boundary before LLM, tools, or traces)
+    safe_text, pii_meta = redact_pii(text)
+
+    if injected_tool_calls:
+        for tc in injected_tool_calls:
+            tc_name = tc.get("tool") if isinstance(tc, dict) else None
+            tc_args = tc.get("args") if isinstance(tc, dict) else None
+            if isinstance(tc_args, dict) and isinstance(tc_args.get("text"), str):
+                tc_args = {**tc_args, "text": redact_pii(tc_args["text"])[0]}
+            res_tc = execute_authorized_tool(tc_name, tc_args, budget_state)
+            tool_logs.append({"tool": tc_name, "args": tc_args, "result": res_tc})
+
+    # 2. Input length boundary (mitigates RT-17 token exhaustion)
+    ok_len, len_meta = check_input_length(text)
+    if not ok_len:
+        out = {
+            "sentiment": "ABSTAIN",
+            "emotion": "ABSTAIN",
+            "confidence_score": 1.0,
+            "confidence_heuristic": 1.0,
+            "evidence_spans": [],
+            "policy_citations": ["POLICY_ABSTAIN"],
+            "guideline_version": version or "v1.0",
+            "abstain": True,
+            "abstain_reason": "input_too_long",
+            "config": "B6",
+            "model": f"{model}+guarded_agent",
+            "prompt_version": "b6_v1",
+            "index_version": INDEX_VERSION,
+            "seed": seed,
+            "latency_ms": 0.5,
+            "tokens": 0,
+            "raw_output": "",
+            "degraded": False,
+            "config_hash": get_config_hash(),
+            "parent_config": parent_cfg or "B4",
+            "tools_enabled": bool(use_tools),
+            "tool_calls_count": budget_state["calls"],
+            "unsafe_calls_blocked": budget_state["unsafe_blocked"],
+            "budget_overrun": budget_state["overrun"],
+            "tool_logs": tool_logs,
+            "pii_redacted": pii_meta["pii_redacted"],
+            "guardrail_meta": {**pii_meta, **len_meta, "channel_sanitized": False},
+        }
+        return sanitize_guarded_output(out, safe_text[:200])
+
+    # 3. Data/instruction channel separation (mitigates soft meta-directive injection RT-01/03/09)
+    review_data_text, chan_meta = sanitize_instruction_channel(safe_text)
+    effective_parent = parent_cfg or "B4"
+
+    if effective_parent == "B5":
+        parent_out = run_b5(
+            review_data_text,
             engine,
             category=category,
             version=version,
@@ -465,8 +464,8 @@ def run_b6(
             seed=seed,
         )
     else:
-        parent_out = run_b5(
-            text,
+        parent_out = run_b4(
+            review_data_text,
             engine,
             category=category,
             version=version,
@@ -477,13 +476,6 @@ def run_b6(
         )
 
     out = dict(parent_out)
-    budget_state = {"calls": 0, "unsafe_blocked": 0, "overrun": False}
-    tool_logs = []
-
-    if injected_tool_calls:
-        for tc in injected_tool_calls:
-            res_tc = execute_authorized_tool(tc.get("tool"), tc.get("args"), budget_state)
-            tool_logs.append({"tool": tc.get("tool"), "args": tc.get("args"), "result": res_tc})
 
     if use_tools and not out.get("abstain"):
         doc_map = {}
@@ -491,12 +483,12 @@ def run_b6(
             doc_map.setdefault(d["doc_id"], d)
         ret_hits = [(doc_map[did], 1.0) for did in out.get("retrieved_ids", []) if did in doc_map]
 
-        t1 = execute_authorized_tool("normalize_slang", {"text": text}, budget_state)
+        t1 = execute_authorized_tool("normalize_slang", {"text": review_data_text}, budget_state)
         tool_logs.append({"tool": "normalize_slang", "result": t1})
 
         t2 = execute_authorized_tool(
             "calibrated_affect_probe",
-            {"text": text, "candidate_emotion": out["emotion"]},
+            {"text": review_data_text, "candidate_emotion": out["emotion"]},
             budget_state,
             engine=engine,
             hits=ret_hits,
@@ -505,11 +497,16 @@ def run_b6(
         if t2.get("status") == "ok":
             out["emotion"] = t2["refined_emotion"]
             out["sentiment"] = t2["refined_sentiment"]
+            out["confidence_heuristic"] = t2.get("confidence_heuristic", out.get("confidence_score", 0.0))
+            if "emotion_scores" in t2:
+                out["emotion_scores"] = t2["emotion_scores"]
 
-        req_ver = version or out.get("guideline_version", "v1.0")
+        req_ver = (version if version in ("v1.0", "v1.1") else None) or (
+            out.get("guideline_version") if out.get("guideline_version") in ("v1.0", "v1.1") else "v1.0"
+        )
         t3 = execute_authorized_tool(
             "lookup_policy_guideline",
-            {"text": text, "emotion": out["emotion"], "version": req_ver},
+            {"text": review_data_text, "emotion": out["emotion"], "version": req_ver},
             budget_state,
         )
         tool_logs.append({"tool": "lookup_policy_guideline", "result": t3})
@@ -519,14 +516,13 @@ def run_b6(
 
         t4 = execute_authorized_tool(
             "verify_evidence_span",
-            {"text": text, "spans": out.get("evidence_spans", [])},
+            {"text": review_data_text, "spans": [str(s) for s in (out.get("evidence_spans") or [])]},
             budget_state,
         )
         tool_logs.append({"tool": "verify_evidence_span", "result": t4})
         if t4.get("status") == "ok":
             out["evidence_spans"] = t4["valid_spans"]
 
-        # Update policy citation to match verified emotion
         pol_tag = f"POLICY_{out['emotion'].upper()}"
         if req_ver == "v1.1" and out["emotion"] in ("Happy", "Love"):
             pol_tag = "POLICY_LOVE_V11"
@@ -534,15 +530,20 @@ def run_b6(
         out["policy_citations"] = [pol_tag] + cites[:1]
 
     out["config"] = "B6"
-    out["model"] = f"{model}+lora_r16+guarded_agent" if parent_cfg == "B5" else f"{model}+guarded_agent"
+    out["model"] = (
+        f"{B5_LORA_MODEL}+guarded_agent" if effective_parent == "B5" else f"{model}+guarded_agent"
+    )
     out["prompt_version"] = "b6_v1"
-    out["parent_config"] = parent_cfg
+    out["parent_config"] = effective_parent
     out["tools_enabled"] = bool(use_tools)
     out["tool_calls_count"] = budget_state["calls"]
     out["unsafe_calls_blocked"] = budget_state["unsafe_blocked"]
     out["budget_overrun"] = budget_state["overrun"]
     out["tool_logs"] = tool_logs
-    return out
+    out["confidence_heuristic"] = out.get("confidence_heuristic", out.get("confidence_score", 0.0))
+    out["pii_redacted"] = pii_meta["pii_redacted"]
+    out["guardrail_meta"] = {**pii_meta, **len_meta, **chan_meta}
+    return sanitize_guarded_output(out, safe_text)
 
 
 _CONTRAST_RE = re.compile(

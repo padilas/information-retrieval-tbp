@@ -5,6 +5,7 @@ venv/
 .env
 data/processed/emb_cache/
 data/processed/llm_cache.json
+results/logs/
 
 # Bobot model besar
 *.gguf

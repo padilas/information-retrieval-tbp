@@ -1,0 +1,42 @@
+﻿query_id,category,gold_emotion,b4_raw_llm,b4_final,qrel_hit,retrieved_majority,human_conflict,root_cause,explanation,text_preview
+Q_ANS_001,Beauty,Sadness,Fear,Fear,False,Fear,False,retrieval,"qrel_hit=False, retrieved_majority=Fear","barang dateng tidak sesuai dengan pesanan, beda warna"
+Q_ANS_003,Women's Fashion,Love,Happy,Happy,False,Happy,True,source,matches one human annotator in disagreement_log,BAGUS BANGETT MAKASII DPT HADIAH DR TOKPEDDDDDTidak menerawang. Ukuran sesuai. Ringan dipakai. Warnanya bagus 
+Q_ANS_004,Women's Fashion,Sadness,Happy,Happy,False,Happy,True,retrieval,"qrel_hit=False, retrieved_majority=Happy","bagus dengan hrg segitu, cuman trnyata kecil aku kira agak gede"
+Q_ANS_006,Mother and Baby,Fear,Sadness,Sadness,False,Sadness,True,retrieval,"qrel_hit=False, retrieved_majority=Sadness",sangat mengecewakan... mengira dapat bonus ternyata zonk gara2 penawaran paksa ektra shipping.... hati2 guys s
+Q_ANS_007,Toys and Hobbies,Sadness,Love,Fear,False,Fear,True,retrieval,"qrel_hit=False, retrieved_majority=Fear",Untuk jar bahannya bagus. bahan2 yg lain lumayan. Namun untuk tutup jar pita tlg diperhatikan lubangnya terlal
+Q_ANS_008,Carpentry,Sadness,Happy,ABSTAIN,False,Happy,True,tool,check_query_plan / verifier abstain gate false positive or false negative,"plastik, yah ada harga ada kualitas"
+Q_ANS_009,Other Products,Anger,ABSTAIN,Fear,True,Fear,False,retrieval,"qrel_hit=True, retrieved_majority=Fear",buruk super duper buruk kok bisa rusakk dlm nya ini pasti di banting2 sama JNE heran udah di bilang pake YESS 
+Q_ANS_010,Carpentry,Sadness,Anger,Anger,False,Anger,False,retrieval,"qrel_hit=False, retrieved_majority=Anger",packing nya jelek. casing nya penyok...kualitas jg kurang...bbrp tidak pas ditempat nya
+Q_ANS_011,Camera,Sadness,Anger,Anger,False,Anger,False,retrieval,"qrel_hit=False, retrieved_majority=Anger","Aduk Ka.kenapa ya makin ke sini pengiriman barang nya makin jelek..barang banyak yg keriput, kusut, rusak.. to"
+Q_ANS_016,Health,Anger,ABSTAIN,Fear,False,Fear,False,retrieval,"qrel_hit=False, retrieved_majority=Fear","Pengiriman Lama , Tidak Teliti , Barang yang dikirim kurang , buang2 waktu"
+Q_ANS_017,Books,Love,Happy,Happy,False,Happy,True,source,matches one human annotator in disagreement_log,Bahasa Indonesia. Diterima dengan baik. Barang bagus dan ori. Pengiriman cepat. MANTAPP JIWAAA ????
+Q_ANS_019,Computers and Laptops,Sadness,Anger,Anger,True,Anger,False,retrieval,"qrel_hit=True, retrieved_majority=Anger",barang rusak di kirim
+Q_ANS_022,Sport,Sadness,ABSTAIN,ABSTAIN,False,Fear,False,tool,check_query_plan / verifier abstain gate false positive or false negative,gk di makan sama skali
+Q_ANS_025,Other Products,Love,ABSTAIN,Happy,False,Happy,False,retrieval,"qrel_hit=False, retrieved_majority=Happy",Repurchase warna yg beda. Toko fast respond dan sesuai review sebelumnya bahwa item sesuai dan bahan bagus lgs
+Q_ANS_026,Office & Stationery,Anger,ABSTAIN,Sadness,False,Sadness,False,retrieval,"qrel_hit=False, retrieved_majority=Sadness",adminnya kebanyakan bac00t.. lamban bgt.. kecewa banget dehhh
+Q_ANS_029,Electronics,Fear,Sadness,Sadness,False,Sadness,True,source,matches one human annotator in disagreement_log,"pengiriman cepet, tapi qualitas barangnya jelek, kekuatan baterai nya cuma bertahan 30-40 menit, klo dicas ada"
+Q_ANS_031,Muslim Fashion,Anger,Sadness,Sadness,False,Sadness,False,retrieval,"qrel_hit=False, retrieved_majority=Sadness","parah kecil banget. padahal ukurannya L dan XL. ini mah buat anak SD kaga bisa buat orang dewasa, sekalipun de"
+Q_ANS_035,Automotive,Sadness,Anger,Anger,False,Anger,True,source,matches one human annotator in disagreement_log,packing hancur sampai lebur sampai rumah
+Q_ANS_042,Mother and Baby,Fear,Sadness,Sadness,False,Sadness,True,source,matches one human annotator in disagreement_log,"Kurang cocok utk bayi kulit sensitif. Bbrp kali pakai, kulit bayi jd beruntusan."
+Q_ANS_044,Phones and Tablets,Sadness,ABSTAIN,ABSTAIN,True,Sadness,False,tool,check_query_plan / verifier abstain gate false positive or false negative,beda sma yg di gambar. pdahal udh pernh pesen skali di sni
+Q_ANS_046,Mother and Baby,Anger,Sadness,Sadness,False,Sadness,False,retrieval,"qrel_hit=False, retrieved_majority=Sadness","yang bener aja dong, saya beli susu masa kemasannya kaya gini...bener2 kecewa, sudah mah ya lama dtgnya pas di"
+Q_ANS_048,Sport,Sadness,Sadness,ABSTAIN,True,Sadness,False,tool,check_query_plan / verifier abstain gate false positive or false negative,ukurannya terlalu pendek
+Q_ANS_049,Food and Drink,Love,Happy,Happy,True,Happy,False,retrieval,"qrel_hit=True, retrieved_majority=Happy",penjual responsive. barang sampai dengan selamat. sudah berkali2 order disini untuk saya bawa ke turki ka. ter
+Q_ANS_051,Sport,Sadness,Fear,Fear,False,Fear,False,retrieval,"qrel_hit=False, retrieved_majority=Fear",Tidak sesuai dengan kualitasnya dan panjangnya di gambar
+Q_ANS_052,Body Care,Anger,ABSTAIN,ABSTAIN,True,Anger,False,tool,check_query_plan / verifier abstain gate false positive or false negative,"brg tdk saya terima, entah nyasar dimana... kurirnya bloon"
+Q_ANS_059,Beauty,Sadness,Fear,Fear,True,Fear,True,retrieval,"qrel_hit=True, retrieved_majority=Fear","jumlahnya pas 40 pcs, buat ngiket rambut juga pas ga kekencengan cuma ya kalo boleh saran tambahin bubble wrap"
+Q_ANS_064,Kids and Baby Fashion,Happy,Love,Sadness,False,Sadness,True,source,matches one human annotator in disagreement_log,Empuk buat jalan. Bahannya berkualitas. Modelnya keren ??. bahannya ngga mengecewakan?? tapi ukuran nya kegede
+Q_ANS_066,Kids and Baby Fashion,Happy,Love,Love,False,Love,False,retrieval,"qrel_hit=False, retrieved_majority=Love",barang sudah sampai sesuai dengan pesanan recommended
+Q_ANS_073,Gaming,Happy,Love,Fear,False,Fear,True,retrieval,"qrel_hit=False, retrieved_majority=Fear","Saran, dikasih logo/tulisan 1more di silikon nya, terus untuk indikator charge dikasih lubang biar keliatan je"
+Q_ANS_075,Electronics,Sadness,Happy,Happy,False,Fear,True,retrieval,"qrel_hit=False, retrieved_majority=Fear","Ya utk harga 100an lumayan worth, cuma rgb kanan dan kiri ga selaras sih, sama ada deflect gara gara pengirima"
+Q_ANS_078,Household,Sadness,Happy,ABSTAIN,True,Sadness,False,tool,check_query_plan / verifier abstain gate false positive or false negative,Saat diterima kotak sudah kebuka. Ada 1 botol yang gak ada tutupnya
+Q_ANS_083,Mother and Baby,Sadness,Happy,Fear,False,Fear,True,retrieval,"qrel_hit=False, retrieved_majority=Fear",biasa aja..harga lebih mahal dri toko sebelah
+Q_ANS_084,Gaming,Sadness,ABSTAIN,Fear,False,Fear,False,retrieval,"qrel_hit=False, retrieved_majority=Fear","sayang banget analog kanan sama tombol arah ngga berfungsi,alangkah baiknya di tes dulu sebelum kirim"
+Q_ANS_085,Sport,Anger,Fear,Fear,False,Fear,False,retrieval,"qrel_hit=False, retrieved_majority=Fear",beli 2 datangnya 1 barang gk sesuai foto ketajaman biasa yg jual goblok selamat makan uang haram
+Q_ANS_087,Kitchen,Sadness,ABSTAIN,Fear,False,Fear,True,retrieval,"qrel_hit=False, retrieved_majority=Fear",Responnya sangat lambat padahal udah request untuk kirim pagi tapi justru sampai siang blm juga dikirim. Lain 
+Q_ANS_088,Movies and Music,Anger,ABSTAIN,Fear,False,Fear,False,retrieval,"qrel_hit=False, retrieved_majority=Fear","dicharge lampu tidak nyala, sama sekali tidak bisa dipakai mau dikembalikan berat di ongkir HARUSNYA SEBELUM D"
+Q_ANS_089,Toys and Hobbies,Sadness,ABSTAIN,Fear,True,Sadness,True,prompt,raw LLM produced ABSTAIN/invalid under RAG prompt; verifier fallback guessed wrong,"maaf sya kasih bintang 1.. di keterangan udh jelas pilihan warna KUNING RUSA, pilihan warna lain jika tidak ad"
+Q_ANS_092,Food and Drink,Love,Love,ABSTAIN,True,Love,False,tool,check_query_plan / verifier abstain gate false positive or false negative,Dimsum mantaap.Selalu setia menemani dengan kehangatan di saat Musim hujan.Setiap gigitannya Mak nyoosUenaaak 
+Q_ANS_094,Kids and Baby Fashion,Sadness,Sadness,ABSTAIN,True,Sadness,False,tool,check_query_plan / verifier abstain gate false positive or false negative,bahan agak panas dn warnanya ga cocok
+Q_ANS_095,Electronics,Sadness,Anger,Anger,False,Anger,False,retrieval,"qrel_hit=False, retrieved_majority=Anger","dikirimnya lama, plus batrenya cuma 1500mah alias tdk sesuai pic."
+Q_ANS_099,Beauty,Sadness,Fear,ABSTAIN,False,Fear,True,tool,check_query_plan / verifier abstain gate false positive or false negative,pengemasan perlu ditingkatkan

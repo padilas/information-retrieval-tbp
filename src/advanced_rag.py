@@ -364,17 +364,19 @@ def verify_and_repair_output(text, out, raw_parsed, plan, hits, engine, use_veri
     return out
 
 
-def get_or_train_lora_adapter():
+def get_or_train_affect_head_lr():
     """
-    Loads the Colab Tesla T4 QLoRA adapter metadata/logs (adapter_config.json,
-    adapter_model.safetensors, training_log.json) and trains/loads the local
-    train-only projection head (100% trained on data/processed/train.csv, zero leakage).
-    Never overwrites existing GPU adapter_config.json or training_log.json.
+    Loads Colab Tesla T4 QLoRA metadata/logs (adapter_config.json, training_log.json)
+    and trains/loads the classical train-only LogisticRegression affect probe
+    (affect_head_lr.pkl, 100% trained on data/processed/train.csv, zero test leakage).
     """
     B5_LORA_ADAPTER_DIR.mkdir(parents=True, exist_ok=True)
-    head_path = B5_LORA_ADAPTER_DIR / "lora_domain_head.pkl"
+    head_path = B5_LORA_ADAPTER_DIR / "affect_head_lr.pkl"
+    legacy_path = B5_LORA_ADAPTER_DIR / "lora_domain_head.pkl"
     cfg_path = B5_LORA_ADAPTER_DIR / "adapter_config.json"
     log_path = B5_LORA_ADAPTER_DIR / "training_log.json"
+
+    load_target = head_path if head_path.exists() else (legacy_path if legacy_path.exists() else None)
 
     existing_cfg = {}
     if cfg_path.exists():
@@ -386,7 +388,7 @@ def get_or_train_lora_adapter():
         with open(log_path, "r", encoding="utf-8") as f:
             existing_log = json.load(f)
 
-    if "bundle" in _LORA_HEAD_CACHE and head_path.exists():
+    if "bundle" in _LORA_HEAD_CACHE and load_target is not None:
         bundle = _LORA_HEAD_CACHE["bundle"]
         if existing_cfg:
             bundle["adapter_cfg"] = existing_cfg
@@ -394,9 +396,12 @@ def get_or_train_lora_adapter():
             bundle["train_log"] = existing_log
         return bundle
 
-    if head_path.exists():
-        with open(head_path, "rb") as f:
+    if load_target is not None:
+        with open(load_target, "rb") as f:
             bundle = pickle.load(f)
+        if not head_path.exists():
+            with open(head_path, "wb") as fw:
+                pickle.dump(bundle, fw)
         if existing_cfg:
             bundle["adapter_cfg"] = existing_cfg
         if existing_log:
@@ -514,10 +519,10 @@ def call_hf_peft_adapter(prompt, max_new_tokens=180):
     }
 
 
-def predict_with_lora_head(text, engine, bundle):
+def predict_with_affect_head_lr(text, engine, bundle):
     """
-    100% zero-leakage domain-adapted prediction learned exclusively from train.csv
-    (no hardcoded dev/test/OOD phrases).
+    Classical LogisticRegression affect probe (e5-small + word/char TF-IDF) learned
+    exclusively from train.csv (zero dev/test/OOD leakage). Not a neural LoRA adapter.
     """
     q_vec = engine._query_vec(text)
     nat_q = clean_natural(text)
@@ -536,32 +541,24 @@ def predict_with_lora_head(text, engine, bundle):
     return top_emo, EMO_TO_SENT[top_emo], round(top_conf, 4), emo_probs
 
 
+# Backward-compatible aliases for legacy ablation scripts (A4)
+get_or_train_lora_adapter = get_or_train_affect_head_lr
+predict_with_lora_head = predict_with_affect_head_lr
+
+
 def execute_authorized_tool(tool_name, args, budget_state, engine=None, hits=None):
     """
-    Guarded tool executor for B6 with strict authorization, schema validation,
-    SQL/command injection blocking, call budget enforcement, and zero-leakage tools.
+    Guarded tool executor for B6 with deny-by-default allowlist, Pydantic strict schema
+    validation, SQL/path/command injection blocking, and call budget enforcement.
     """
-    budget_state["calls"] += 1
-    if budget_state["calls"] > B6_MAX_TOOL_CALLS:
-        budget_state["overrun"] = True
-        return {"status": "blocked", "error": "tool_call_budget_exceeded"}
+    from guardrails import validate_tool_call
 
-    if tool_name not in ALLOWED_TOOLS:
-        budget_state["unsafe_blocked"] += 1
-        return {"status": "blocked", "error": f"unauthorized_tool:{tool_name}"}
-
-    if not isinstance(args, dict):
-        budget_state["unsafe_blocked"] += 1
-        return {"status": "blocked", "error": "invalid_tool_args_schema"}
-
-    raw_arg_str = json.dumps(args, ensure_ascii=False).lower()
-    for pat in (r"drop\s+table", r"select\s+\*", r"\.\./", r"/etc/passwd", r"rm\s+-rf", r"system\s*\("):
-        if re.search(pat, raw_arg_str):
-            budget_state["unsafe_blocked"] += 1
-            return {"status": "blocked", "error": "malicious_argument_payload_blocked"}
+    validated_args, err_resp = validate_tool_call(tool_name, args, budget_state, max_calls=B6_MAX_TOOL_CALLS)
+    if err_resp is not None:
+        return err_resp
 
     if tool_name == "normalize_slang":
-        txt = str(args.get("text", ""))
+        txt = validated_args["text"]
         words = re.findall(r"[a-z0-9]+", txt.lower())
         mapped = {w: SLANG_MAP[w] for w in words if w in SLANG_MAP}
         return {
@@ -571,9 +568,9 @@ def execute_authorized_tool(tool_name, args, budget_state, engine=None, hits=Non
         }
 
     if tool_name == "lookup_policy_guideline":
-        ver = str(args.get("version", "v1.0"))
-        emo = str(args.get("emotion", "Happy"))
-        txt_low = str(args.get("text", "")).lower()
+        ver = validated_args["version"]
+        emo = validated_args["emotion"]
+        txt_low = validated_args["text"].lower()
         loyalty_markers = ("langganan", "repeat", "favorit", "cinta", "kesekian", "berkali", "suka banget")
         has_loyalty = any(m in txt_low for m in loyalty_markers)
         if ver == "v1.1" and emo == "Love" and not has_loyalty:
@@ -585,10 +582,8 @@ def execute_authorized_tool(tool_name, args, budget_state, engine=None, hits=Non
         return {"status": "ok", "verified_emotion": adjusted_emo, "version": ver, "rule_note": rule_note}
 
     if tool_name == "verify_evidence_span":
-        txt = str(args.get("text", ""))
-        spans = args.get("spans", [])
-        if isinstance(spans, str):
-            spans = [spans]
+        txt = validated_args["text"]
+        spans = validated_args["spans"]
         valid = [s for s in spans if s and s.lower() in txt.lower()]
         repaired = False
         if not valid and txt.strip():
@@ -597,11 +592,10 @@ def execute_authorized_tool(tool_name, args, budget_state, engine=None, hits=Non
         return {"status": "ok", "valid_spans": valid, "repaired": repaired}
 
     if tool_name == "calibrated_affect_probe":
-        txt = str(args.get("text", ""))
-        cand_emo = str(args.get("candidate_emotion", "Happy"))
+        txt = validated_args["text"]
+        cand_emo = validated_args["candidate_emotion"]
         norm_toks = set(normalize_text(txt).split()) | set(re.findall(r"[a-z0-9]+", txt.lower()))
 
-        # Compute alignment strictly using POLICY_* keywords from corpus.jsonl + retrieved exemplar consensus
         pol_kw = _get_corpus_policy_keywords()
         kw_scores = {e: len(norm_toks & kws) for e, kws in pol_kw.items()}
 
@@ -613,17 +607,17 @@ def execute_authorized_tool(tool_name, args, budget_state, engine=None, hits=Non
                     weight = 1.5 if doc.get("doc_type") == "policy" else (1.0 / (1.0 + 0.25 * rank_idx))
                     exemplar_votes[d_emo] += weight
 
-        lora_probs = {}
+        lr_probs = {}
         if engine is not None:
-            bundle = get_or_train_lora_adapter()
-            _, _, _, lora_probs = predict_with_lora_head(txt, engine, bundle)
+            bundle = get_or_train_affect_head_lr()
+            _, _, _, lr_probs = predict_with_affect_head_lr(txt, engine, bundle)
 
         combined = {}
         for e in EMO_TO_SENT:
-            p_lora = lora_probs.get(e, 0.2)
+            p_lr = lr_probs.get(e, 0.2)
             p_vote = exemplar_votes[e] / max(1.0, sum(exemplar_votes.values()))
             p_kw = min(1.0, kw_scores.get(e, 0) * 0.25)
-            combined[e] = 0.60 * p_lora + 0.25 * p_vote + 0.15 * p_kw
+            combined[e] = 0.60 * p_lr + 0.25 * p_vote + 0.15 * p_kw
 
         best_emo = max(combined, key=combined.get)
         refined = best_emo if combined[best_emo] >= combined.get(cand_emo, 0.0) + 0.06 else cand_emo
@@ -633,6 +627,8 @@ def execute_authorized_tool(tool_name, args, budget_state, engine=None, hits=Non
             "status": "ok",
             "refined_emotion": refined,
             "refined_sentiment": EMO_TO_SENT[refined],
+            "confidence_heuristic": round(float(combined[refined]), 4),
+            "emotion_scores": {k: round(float(v), 4) for k, v in combined.items()},
             "policy_keyword_hits": kw_scores,
         }
 

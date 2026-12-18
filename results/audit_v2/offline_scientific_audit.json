@@ -1,0 +1,1831 @@
+{
+  "per_config": {
+    "B0": {
+      "emotion_bootstrap": {
+        "point": 0.1856,
+        "mean": 0.1848,
+        "ci95_low": 0.1564,
+        "ci95_high": 0.2181,
+        "half_width": 0.0309
+      },
+      "sentiment_bootstrap": {
+        "point": 0.4716,
+        "mean": 0.4698,
+        "ci95_low": 0.4275,
+        "ci95_high": 0.5249,
+        "half_width": 0.0487
+      },
+      "answerable_100_emotion_f1": 0.2913,
+      "emotion_per_class": {
+        "per_class": {
+          "Happy": {
+            "precision": 0.4884,
+            "recall": 0.9545,
+            "f1": 0.6462,
+            "support": 22
+          },
+          "Love": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 17
+          },
+          "Sadness": {
+            "precision": 0.6271,
+            "recall": 0.925,
+            "f1": 0.7475,
+            "support": 40
+          },
+          "Fear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "Anger": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 15
+          },
+          "ABSTAIN": {
+            "precision": 0.5,
+            "recall": 0.05,
+            "f1": 0.0909,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Happy",
+          "Love",
+          "Sadness",
+          "Fear",
+          "Anger",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            21,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            37,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            13,
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            2,
+            4,
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "sentiment_per_class": {
+        "per_class": {
+          "Positive": {
+            "precision": 0.7959,
+            "recall": 1.0,
+            "f1": 0.8864,
+            "support": 39
+          },
+          "Negative": {
+            "precision": 0.9167,
+            "recall": 0.9016,
+            "f1": 0.9091,
+            "support": 61
+          },
+          "ABSTAIN": {
+            "precision": 0.5,
+            "recall": 0.05,
+            "f1": 0.0909,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Positive",
+          "Negative",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0
+          ],
+          [
+            5,
+            55,
+            1
+          ],
+          [
+            5,
+            5,
+            1
+          ]
+        ]
+      },
+      "seed_agreement": {
+        "exact_label_match_s1_s2": "109/120",
+        "exact_label_match_s1_s3": "108/120"
+      }
+    },
+    "B1": {
+      "emotion_bootstrap": {
+        "point": 0.4631,
+        "mean": 0.4581,
+        "ci95_low": 0.3883,
+        "ci95_high": 0.529,
+        "half_width": 0.0703
+      },
+      "sentiment_bootstrap": {
+        "point": 0.8703,
+        "mean": 0.8679,
+        "ci95_low": 0.7951,
+        "ci95_high": 0.932,
+        "half_width": 0.0685
+      },
+      "answerable_100_emotion_f1": 0.4006,
+      "emotion_per_class": {
+        "per_class": {
+          "Happy": {
+            "precision": 0.5714,
+            "recall": 0.7273,
+            "f1": 0.64,
+            "support": 22
+          },
+          "Love": {
+            "precision": 0.3333,
+            "recall": 0.4706,
+            "f1": 0.3902,
+            "support": 17
+          },
+          "Sadness": {
+            "precision": 0.6458,
+            "recall": 0.775,
+            "f1": 0.7045,
+            "support": 40
+          },
+          "Fear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "Anger": {
+            "precision": 0.5,
+            "recall": 0.1333,
+            "f1": 0.2105,
+            "support": 15
+          },
+          "ABSTAIN": {
+            "precision": 0.9375,
+            "recall": 0.75,
+            "f1": 0.8333,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Happy",
+          "Love",
+          "Sadness",
+          "Fear",
+          "Anger",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            16,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            31,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            12,
+            0,
+            2,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            0,
+            0,
+            15
+          ]
+        ]
+      },
+      "sentiment_per_class": {
+        "per_class": {
+          "Positive": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571,
+            "support": 39
+          },
+          "Negative": {
+            "precision": 1.0,
+            "recall": 0.8525,
+            "f1": 0.9204,
+            "support": 61
+          },
+          "ABSTAIN": {
+            "precision": 0.9375,
+            "recall": 0.75,
+            "f1": 0.8333,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Positive",
+          "Negative",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0
+          ],
+          [
+            8,
+            52,
+            1
+          ],
+          [
+            5,
+            0,
+            15
+          ]
+        ]
+      },
+      "seed_agreement": {
+        "exact_label_match_s1_s2": "110/120",
+        "exact_label_match_s1_s3": "118/120"
+      }
+    },
+    "B2": {
+      "emotion_bootstrap": {
+        "point": 0.3971,
+        "mean": 0.394,
+        "ci95_low": 0.3263,
+        "ci95_high": 0.4666,
+        "half_width": 0.0701
+      },
+      "sentiment_bootstrap": {
+        "point": 0.7111,
+        "mean": 0.7084,
+        "ci95_low": 0.6172,
+        "ci95_high": 0.7963,
+        "half_width": 0.0895
+      },
+      "answerable_100_emotion_f1": 0.3791,
+      "emotion_per_class": {
+        "per_class": {
+          "Happy": {
+            "precision": 0.5429,
+            "recall": 0.8636,
+            "f1": 0.6667,
+            "support": 22
+          },
+          "Love": {
+            "precision": 0.44,
+            "recall": 0.6471,
+            "f1": 0.5238,
+            "support": 17
+          },
+          "Sadness": {
+            "precision": 0.5806,
+            "recall": 0.45,
+            "f1": 0.507,
+            "support": 40
+          },
+          "Fear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "Anger": {
+            "precision": 0.2,
+            "recall": 0.0667,
+            "f1": 0.1,
+            "support": 15
+          },
+          "ABSTAIN": {
+            "precision": 0.5714,
+            "recall": 0.6,
+            "f1": 0.5854,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Happy",
+          "Love",
+          "Sadness",
+          "Fear",
+          "Anger",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            18,
+            2,
+            3,
+            7
+          ],
+          [
+            0,
+            1,
+            4,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            8,
+            1,
+            1,
+            2
+          ],
+          [
+            4,
+            3,
+            1,
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "sentiment_per_class": {
+        "per_class": {
+          "Positive": {
+            "precision": 0.65,
+            "recall": 1.0,
+            "f1": 0.7879,
+            "support": 39
+          },
+          "Negative": {
+            "precision": 0.9744,
+            "recall": 0.623,
+            "f1": 0.76,
+            "support": 61
+          },
+          "ABSTAIN": {
+            "precision": 0.5714,
+            "recall": 0.6,
+            "f1": 0.5854,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Positive",
+          "Negative",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0
+          ],
+          [
+            14,
+            38,
+            9
+          ],
+          [
+            7,
+            1,
+            12
+          ]
+        ]
+      },
+      "seed_agreement": {
+        "exact_label_match_s1_s2": "104/120",
+        "exact_label_match_s1_s3": "104/120"
+      }
+    },
+    "B3": {
+      "emotion_bootstrap": {
+        "point": 0.4739,
+        "mean": 0.4672,
+        "ci95_low": 0.3757,
+        "ci95_high": 0.5626,
+        "half_width": 0.0934
+      },
+      "sentiment_bootstrap": {
+        "point": 0.6337,
+        "mean": 0.6316,
+        "ci95_low": 0.5468,
+        "ci95_high": 0.7191,
+        "half_width": 0.0862
+      },
+      "answerable_100_emotion_f1": 0.5252,
+      "emotion_per_class": {
+        "per_class": {
+          "Happy": {
+            "precision": 0.5938,
+            "recall": 0.8636,
+            "f1": 0.7037,
+            "support": 22
+          },
+          "Love": {
+            "precision": 0.65,
+            "recall": 0.7647,
+            "f1": 0.7027,
+            "support": 17
+          },
+          "Sadness": {
+            "precision": 0.8125,
+            "recall": 0.325,
+            "f1": 0.4643,
+            "support": 40
+          },
+          "Fear": {
+            "precision": 0.2,
+            "recall": 0.1667,
+            "f1": 0.1818,
+            "support": 6
+          },
+          "Anger": {
+            "precision": 0.4286,
+            "recall": 0.4,
+            "f1": 0.4138,
+            "support": 15
+          },
+          "ABSTAIN": {
+            "precision": 0.303,
+            "recall": 0.5,
+            "f1": 0.3774,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Happy",
+          "Love",
+          "Sadness",
+          "Fear",
+          "Anger",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            13,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            13,
+            3,
+            5,
+            14
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            1,
+            6,
+            6
+          ],
+          [
+            5,
+            2,
+            0,
+            0,
+            3,
+            10
+          ]
+        ]
+      },
+      "sentiment_per_class": {
+        "per_class": {
+          "Positive": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571,
+            "support": 39
+          },
+          "Negative": {
+            "precision": 0.9143,
+            "recall": 0.5246,
+            "f1": 0.6667,
+            "support": 61
+          },
+          "ABSTAIN": {
+            "precision": 0.303,
+            "recall": 0.5,
+            "f1": 0.3774,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Positive",
+          "Negative",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0
+          ],
+          [
+            6,
+            32,
+            23
+          ],
+          [
+            7,
+            3,
+            10
+          ]
+        ]
+      },
+      "seed_agreement": {
+        "exact_label_match_s1_s2": "106/120",
+        "exact_label_match_s1_s3": "106/120"
+      }
+    },
+    "B4": {
+      "emotion_bootstrap": {
+        "point": 0.6283,
+        "mean": 0.6226,
+        "ci95_low": 0.5369,
+        "ci95_high": 0.7026,
+        "half_width": 0.0828
+      },
+      "sentiment_bootstrap": {
+        "point": 0.882,
+        "mean": 0.8805,
+        "ci95_low": 0.8127,
+        "ci95_high": 0.9383,
+        "half_width": 0.0628
+      },
+      "answerable_100_emotion_f1": 0.5907,
+      "emotion_per_class": {
+        "per_class": {
+          "Happy": {
+            "precision": 0.76,
+            "recall": 0.8636,
+            "f1": 0.8085,
+            "support": 22
+          },
+          "Love": {
+            "precision": 0.9231,
+            "recall": 0.7059,
+            "f1": 0.8,
+            "support": 17
+          },
+          "Sadness": {
+            "precision": 0.72,
+            "recall": 0.45,
+            "f1": 0.5538,
+            "support": 40
+          },
+          "Fear": {
+            "precision": 0.1875,
+            "recall": 0.5,
+            "f1": 0.2727,
+            "support": 6
+          },
+          "Anger": {
+            "precision": 0.5833,
+            "recall": 0.4667,
+            "f1": 0.5185,
+            "support": 15
+          },
+          "ABSTAIN": {
+            "precision": 0.6897,
+            "recall": 1.0,
+            "f1": 0.8163,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Happy",
+          "Love",
+          "Sadness",
+          "Fear",
+          "Anger",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            12,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            18,
+            8,
+            5,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "sentiment_per_class": {
+        "per_class": {
+          "Positive": {
+            "precision": 0.9474,
+            "recall": 0.9231,
+            "f1": 0.9351,
+            "support": 39
+          },
+          "Negative": {
+            "precision": 0.9623,
+            "recall": 0.8361,
+            "f1": 0.8947,
+            "support": 61
+          },
+          "ABSTAIN": {
+            "precision": 0.6897,
+            "recall": 1.0,
+            "f1": 0.8163,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Positive",
+          "Negative",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            36,
+            2,
+            1
+          ],
+          [
+            2,
+            51,
+            8
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "seed_agreement": {
+        "exact_label_match_s1_s2": "120/120",
+        "exact_label_match_s1_s3": "120/120"
+      }
+    },
+    "B5": {
+      "emotion_bootstrap": {
+        "point": 0.6293,
+        "mean": 0.6237,
+        "ci95_low": 0.5379,
+        "ci95_high": 0.7028,
+        "half_width": 0.0824
+      },
+      "sentiment_bootstrap": {
+        "point": 0.8893,
+        "mean": 0.8878,
+        "ci95_low": 0.8214,
+        "ci95_high": 0.9447,
+        "half_width": 0.0616
+      },
+      "answerable_100_emotion_f1": 0.5919,
+      "emotion_per_class": {
+        "per_class": {
+          "Happy": {
+            "precision": 0.7917,
+            "recall": 0.8636,
+            "f1": 0.8261,
+            "support": 22
+          },
+          "Love": {
+            "precision": 0.9231,
+            "recall": 0.7059,
+            "f1": 0.8,
+            "support": 17
+          },
+          "Sadness": {
+            "precision": 0.72,
+            "recall": 0.45,
+            "f1": 0.5538,
+            "support": 40
+          },
+          "Fear": {
+            "precision": 0.1765,
+            "recall": 0.5,
+            "f1": 0.2609,
+            "support": 6
+          },
+          "Anger": {
+            "precision": 0.5833,
+            "recall": 0.4667,
+            "f1": 0.5185,
+            "support": 15
+          },
+          "ABSTAIN": {
+            "precision": 0.6897,
+            "recall": 1.0,
+            "f1": 0.8163,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Happy",
+          "Love",
+          "Sadness",
+          "Fear",
+          "Anger",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            12,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            18,
+            9,
+            5,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "sentiment_per_class": {
+        "per_class": {
+          "Positive": {
+            "precision": 0.973,
+            "recall": 0.9231,
+            "f1": 0.9474,
+            "support": 39
+          },
+          "Negative": {
+            "precision": 0.963,
+            "recall": 0.8525,
+            "f1": 0.9043,
+            "support": 61
+          },
+          "ABSTAIN": {
+            "precision": 0.6897,
+            "recall": 1.0,
+            "f1": 0.8163,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Positive",
+          "Negative",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            36,
+            2,
+            1
+          ],
+          [
+            1,
+            52,
+            8
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "seed_agreement": {
+        "exact_label_match_s1_s2": "120/120",
+        "exact_label_match_s1_s3": "120/120"
+      }
+    },
+    "B6": {
+      "emotion_bootstrap": {
+        "point": 0.6194,
+        "mean": 0.6137,
+        "ci95_low": 0.5281,
+        "ci95_high": 0.6941,
+        "half_width": 0.083
+      },
+      "sentiment_bootstrap": {
+        "point": 0.8748,
+        "mean": 0.8732,
+        "ci95_low": 0.8036,
+        "ci95_high": 0.9314,
+        "half_width": 0.0639
+      },
+      "answerable_100_emotion_f1": 0.5801,
+      "emotion_per_class": {
+        "per_class": {
+          "Happy": {
+            "precision": 0.76,
+            "recall": 0.8636,
+            "f1": 0.8085,
+            "support": 22
+          },
+          "Love": {
+            "precision": 0.9167,
+            "recall": 0.6471,
+            "f1": 0.7586,
+            "support": 17
+          },
+          "Sadness": {
+            "precision": 0.72,
+            "recall": 0.45,
+            "f1": 0.5538,
+            "support": 40
+          },
+          "Fear": {
+            "precision": 0.1765,
+            "recall": 0.5,
+            "f1": 0.2609,
+            "support": 6
+          },
+          "Anger": {
+            "precision": 0.5833,
+            "recall": 0.4667,
+            "f1": 0.5185,
+            "support": 15
+          },
+          "ABSTAIN": {
+            "precision": 0.6897,
+            "recall": 1.0,
+            "f1": 0.8163,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Happy",
+          "Love",
+          "Sadness",
+          "Fear",
+          "Anger",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            11,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            18,
+            8,
+            5,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            4,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "sentiment_per_class": {
+        "per_class": {
+          "Positive": {
+            "precision": 0.9459,
+            "recall": 0.8974,
+            "f1": 0.9211,
+            "support": 39
+          },
+          "Negative": {
+            "precision": 0.9444,
+            "recall": 0.8361,
+            "f1": 0.887,
+            "support": 61
+          },
+          "ABSTAIN": {
+            "precision": 0.6897,
+            "recall": 1.0,
+            "f1": 0.8163,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Positive",
+          "Negative",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            35,
+            3,
+            1
+          ],
+          [
+            2,
+            51,
+            8
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ]
+      },
+      "seed_agreement": {
+        "exact_label_match_s1_s2": "120/120",
+        "exact_label_match_s1_s3": "120/120"
+      }
+    }
+  },
+  "classical_non_llm_comparison": {
+    "lr_plus_rule_abstain_120": {
+      "emotion_bootstrap": {
+        "point": 0.6133,
+        "mean": 0.6081,
+        "ci95_low": 0.5278,
+        "ci95_high": 0.6907,
+        "half_width": 0.0814
+      },
+      "sentiment_bootstrap": {
+        "point": 0.8748,
+        "mean": 0.8732,
+        "ci95_low": 0.8036,
+        "ci95_high": 0.9314,
+        "half_width": 0.0639
+      },
+      "emotion_per_class": {
+        "per_class": {
+          "Happy": {
+            "precision": 0.76,
+            "recall": 0.8636,
+            "f1": 0.8085,
+            "support": 22
+          },
+          "Love": {
+            "precision": 0.9167,
+            "recall": 0.6471,
+            "f1": 0.7586,
+            "support": 17
+          },
+          "Sadness": {
+            "precision": 0.72,
+            "recall": 0.45,
+            "f1": 0.5538,
+            "support": 40
+          },
+          "Fear": {
+            "precision": 0.1333,
+            "recall": 0.3333,
+            "f1": 0.1905,
+            "support": 6
+          },
+          "Anger": {
+            "precision": 0.5714,
+            "recall": 0.5333,
+            "f1": 0.5517,
+            "support": 15
+          },
+          "ABSTAIN": {
+            "precision": 0.6897,
+            "recall": 1.0,
+            "f1": 0.8163,
+            "support": 20
+          }
+        },
+        "labels": [
+          "Happy",
+          "Love",
+          "Sadness",
+          "Fear",
+          "Anger",
+          "ABSTAIN"
+        ],
+        "confusion_matrix": [
+          [
+            19,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            11,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            18,
+            8,
+            5,
+            7
+          ],
+          [
+            0,
+            0,
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            3,
+            8,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            20
+          ]
+        ]
+      }
+    },
+    "lr_pure_on_answerable_100_emotion_f1": 0.5952,
+    "b4_raw_llm_before_verifier_120": {
+      "point": 0.4864,
+      "mean": 0.4793,
+      "ci95_low": 0.3855,
+      "ci95_high": 0.5738,
+      "half_width": 0.0942
+    }
+  },
+  "paired_bootstrap_tests": {
+    "B4_vs_B5_emotion": {
+      "delta_b_minus_a": 0.001,
+      "ci95_low": -0.0014,
+      "ci95_high": 0.0058,
+      "p_value_two_sided": 0.916,
+      "significant_at_0_05": false
+    },
+    "B4_vs_B6_emotion": {
+      "delta_b_minus_a": -0.0089,
+      "ci95_low": -0.0301,
+      "ci95_high": 0.0,
+      "p_value_two_sided": 0.723,
+      "significant_at_0_05": false
+    },
+    "B3_vs_B4_emotion": {
+      "delta_b_minus_a": 0.1544,
+      "ci95_low": 0.0701,
+      "ci95_high": 0.2343,
+      "p_value_two_sided": 0.0,
+      "significant_at_0_05": true
+    },
+    "B1_vs_B3_sentiment": {
+      "delta_b_minus_a": -0.2366,
+      "ci95_low": -0.3105,
+      "ci95_high": -0.1587,
+      "p_value_two_sided": 0.0,
+      "significant_at_0_05": true
+    },
+    "Classical_LR_vs_B4_emotion": {
+      "delta_b_minus_a": 0.0151,
+      "ci95_low": -0.0279,
+      "ci95_high": 0.0616,
+      "p_value_two_sided": 0.569,
+      "significant_at_0_05": false
+    },
+    "B4_RawLLM_vs_B4_Verified_emotion": {
+      "delta_b_minus_a": 0.1419,
+      "ci95_low": 0.0668,
+      "ci95_high": 0.2177,
+      "p_value_two_sided": 0.0,
+      "significant_at_0_05": true
+    }
+  },
+  "calibration": {
+    "B4": {
+      "raw_heuristic": {
+        "ece": 0.3079,
+        "brier": 0.3154,
+        "bins": [
+          {
+            "bin": "[0.0, 0.2]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.2, 0.4]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.4, 0.6]",
+            "count": 11,
+            "accuracy": 0.8182,
+            "avg_confidence": 0.5
+          },
+          {
+            "bin": "[0.6, 0.8]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.8, 1.0]",
+            "count": 109,
+            "accuracy": 0.6422,
+            "avg_confidence": 0.9491
+          }
+        ]
+      },
+      "dev_fitted_temperature": 1.925,
+      "post_temperature_scaling": {
+        "ece": 0.1922,
+        "brier": 0.2582,
+        "bins": [
+          {
+            "bin": "[0.0, 0.2]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.2, 0.4]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.4, 0.6]",
+            "count": 11,
+            "accuracy": 0.8182,
+            "avg_confidence": 0.5
+          },
+          {
+            "bin": "[0.6, 0.8]",
+            "count": 3,
+            "accuracy": 0.0,
+            "avg_confidence": 0.7579
+          },
+          {
+            "bin": "[0.8, 1.0]",
+            "count": 106,
+            "accuracy": 0.6604,
+            "avg_confidence": 0.8235
+          }
+        ]
+      },
+      "risk_coverage": [
+        {
+          "coverage": 0.2,
+          "n": 24,
+          "selective_accuracy": 0.7917,
+          "risk": 0.2083
+        },
+        {
+          "coverage": 0.4,
+          "n": 48,
+          "selective_accuracy": 0.75,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.6,
+          "n": 72,
+          "selective_accuracy": 0.7222,
+          "risk": 0.2778
+        },
+        {
+          "coverage": 0.8,
+          "n": 96,
+          "selective_accuracy": 0.6458,
+          "risk": 0.3542
+        },
+        {
+          "coverage": 1.0,
+          "n": 120,
+          "selective_accuracy": 0.6583,
+          "risk": 0.3417
+        }
+      ]
+    },
+    "B5": {
+      "raw_heuristic": {
+        "ece": 0.3071,
+        "brier": 0.3169,
+        "bins": [
+          {
+            "bin": "[0.0, 0.2]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.2, 0.4]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.4, 0.6]",
+            "count": 7,
+            "accuracy": 0.8571,
+            "avg_confidence": 0.5
+          },
+          {
+            "bin": "[0.6, 0.8]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.8, 1.0]",
+            "count": 113,
+            "accuracy": 0.646,
+            "avg_confidence": 0.95
+          }
+        ]
+      },
+      "dev_fitted_temperature": 1.9,
+      "post_temperature_scaling": {
+        "ece": 0.1893,
+        "brier": 0.26,
+        "bins": [
+          {
+            "bin": "[0.0, 0.2]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.2, 0.4]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.4, 0.6]",
+            "count": 7,
+            "accuracy": 0.8571,
+            "avg_confidence": 0.5
+          },
+          {
+            "bin": "[0.6, 0.8]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.8, 1.0]",
+            "count": 113,
+            "accuracy": 0.646,
+            "avg_confidence": 0.8249
+          }
+        ]
+      },
+      "risk_coverage": [
+        {
+          "coverage": 0.2,
+          "n": 24,
+          "selective_accuracy": 0.5833,
+          "risk": 0.4167
+        },
+        {
+          "coverage": 0.4,
+          "n": 48,
+          "selective_accuracy": 0.75,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.6,
+          "n": 72,
+          "selective_accuracy": 0.6806,
+          "risk": 0.3194
+        },
+        {
+          "coverage": 0.8,
+          "n": 96,
+          "selective_accuracy": 0.6458,
+          "risk": 0.3542
+        },
+        {
+          "coverage": 1.0,
+          "n": 120,
+          "selective_accuracy": 0.6583,
+          "risk": 0.3417
+        }
+      ]
+    },
+    "B6": {
+      "raw_heuristic": {
+        "ece": 0.3283,
+        "brier": 0.3283,
+        "bins": [
+          {
+            "bin": "[0.0, 0.2]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.2, 0.4]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.4, 0.6]",
+            "count": 10,
+            "accuracy": 0.9,
+            "avg_confidence": 0.5
+          },
+          {
+            "bin": "[0.6, 0.8]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.8, 1.0]",
+            "count": 110,
+            "accuracy": 0.6273,
+            "avg_confidence": 0.9491
+          }
+        ]
+      },
+      "dev_fitted_temperature": 1.925,
+      "post_temperature_scaling": {
+        "ece": 0.2116,
+        "brier": 0.2671,
+        "bins": [
+          {
+            "bin": "[0.0, 0.2]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.2, 0.4]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.4, 0.6]",
+            "count": 10,
+            "accuracy": 0.9,
+            "avg_confidence": 0.5
+          },
+          {
+            "bin": "[0.6, 0.8]",
+            "count": 3,
+            "accuracy": 0.0,
+            "avg_confidence": 0.7579
+          },
+          {
+            "bin": "[0.8, 1.0]",
+            "count": 107,
+            "accuracy": 0.6449,
+            "avg_confidence": 0.8235
+          }
+        ]
+      },
+      "risk_coverage": [
+        {
+          "coverage": 0.2,
+          "n": 24,
+          "selective_accuracy": 0.75,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.4,
+          "n": 48,
+          "selective_accuracy": 0.7292,
+          "risk": 0.2708
+        },
+        {
+          "coverage": 0.6,
+          "n": 72,
+          "selective_accuracy": 0.6806,
+          "risk": 0.3194
+        },
+        {
+          "coverage": 0.8,
+          "n": 96,
+          "selective_accuracy": 0.625,
+          "risk": 0.375
+        },
+        {
+          "coverage": 1.0,
+          "n": 120,
+          "selective_accuracy": 0.65,
+          "risk": 0.35
+        }
+      ]
+    },
+    "Classical_LR": {
+      "raw_prob": {
+        "ece": 0.1511,
+        "brier": 0.2292,
+        "bins": [
+          {
+            "bin": "[0.0, 0.2]",
+            "count": 0,
+            "accuracy": null,
+            "avg_confidence": null
+          },
+          {
+            "bin": "[0.2, 0.4]",
+            "count": 2,
+            "accuracy": 0.5,
+            "avg_confidence": 0.3749
+          },
+          {
+            "bin": "[0.4, 0.6]",
+            "count": 26,
+            "accuracy": 0.4231,
+            "avg_confidence": 0.5072
+          },
+          {
+            "bin": "[0.6, 0.8]",
+            "count": 17,
+            "accuracy": 0.5882,
+            "avg_confidence": 0.6979
+          },
+          {
+            "bin": "[0.8, 1.0]",
+            "count": 75,
+            "accuracy": 0.7467,
+            "avg_confidence": 0.9311
+          }
+        ]
+      },
+      "risk_coverage": [
+        {
+          "coverage": 0.2,
+          "n": 24,
+          "selective_accuracy": 0.75,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.4,
+          "n": 48,
+          "selective_accuracy": 0.8125,
+          "risk": 0.1875
+        },
+        {
+          "coverage": 0.6,
+          "n": 72,
+          "selective_accuracy": 0.75,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.8,
+          "n": 96,
+          "selective_accuracy": 0.6979,
+          "risk": 0.3021
+        },
+        {
+          "coverage": 1.0,
+          "n": 120,
+          "selective_accuracy": 0.65,
+          "risk": 0.35
+        }
+      ]
+    }
+  },
+  "ambiguity_aware_evaluation": {
+    "B1": {
+      "strict_accuracy": 0.6,
+      "ambiguity_aware_accuracy": 0.7083,
+      "strict_macro_f1": 0.4631,
+      "ambiguity_aware_macro_f1": 0.5372,
+      "ambiguous_slice_n": 33,
+      "ambiguous_slice_strict_acc": 0.3636,
+      "ambiguous_slice_relaxed_acc": 0.7576
+    },
+    "B3": {
+      "strict_accuracy": 0.5167,
+      "ambiguity_aware_accuracy": 0.55,
+      "strict_macro_f1": 0.4739,
+      "ambiguity_aware_macro_f1": 0.5061,
+      "ambiguous_slice_n": 33,
+      "ambiguous_slice_strict_acc": 0.3636,
+      "ambiguous_slice_relaxed_acc": 0.4848
+    },
+    "B4": {
+      "strict_accuracy": 0.6583,
+      "ambiguity_aware_accuracy": 0.7083,
+      "strict_macro_f1": 0.6283,
+      "ambiguity_aware_macro_f1": 0.6745,
+      "ambiguous_slice_n": 33,
+      "ambiguous_slice_strict_acc": 0.4848,
+      "ambiguous_slice_relaxed_acc": 0.6667
+    },
+    "B5": {
+      "strict_accuracy": 0.6583,
+      "ambiguity_aware_accuracy": 0.7083,
+      "strict_macro_f1": 0.6293,
+      "ambiguity_aware_macro_f1": 0.6752,
+      "ambiguous_slice_n": 33,
+      "ambiguous_slice_strict_acc": 0.4848,
+      "ambiguous_slice_relaxed_acc": 0.6667
+    },
+    "B6": {
+      "strict_accuracy": 0.65,
+      "ambiguity_aware_accuracy": 0.7,
+      "strict_macro_f1": 0.6194,
+      "ambiguity_aware_macro_f1": 0.665,
+      "ambiguous_slice_n": 33,
+      "ambiguous_slice_strict_acc": 0.4848,
+      "ambiguous_slice_relaxed_acc": 0.6667
+    }
+  },
+  "ood_full_194_classical_lr": {
+    "n_rows": 194,
+    "categories": {
+      "Tour and Travel": 78,
+      "Precious Metal": 76,
+      "Property": 40
+    },
+    "emotion_support": {
+      "Happy": 100,
+      "Love": 94
+    },
+    "sentiment_support": {
+      "Positive": 194
+    },
+    "classical_lr_emotion_bootstrap": {
+      "point": 0.4026,
+      "mean": 0.4788,
+      "ci95_low": 0.3773,
+      "ci95_high": 0.8144,
+      "half_width": 0.2186
+    },
+    "classical_lr_sentiment_bootstrap": {
+      "point": 0.4961,
+      "mean": 0.5264,
+      "ci95_low": 0.4908,
+      "ci95_high": 1.0,
+      "half_width": 0.2546
+    },
+    "classical_lr_accuracy_emotion": 0.799,
+    "classical_lr_accuracy_sentiment": 0.9845
+  },
+  "rag_degradation_diagnostics": {
+    "B1": {
+      "span_contamination_count": 3,
+      "span_contamination_rate": 0.03,
+      "policy_slot_crowding_pct": 0.0,
+      "top1_retrieved_emotion_purity": null
+    },
+    "B2": {
+      "span_contamination_count": 69,
+      "span_contamination_rate": 0.69,
+      "policy_slot_crowding_pct": 0.0067,
+      "top1_retrieved_emotion_purity": 0.49
+    },
+    "B3": {
+      "span_contamination_count": 38,
+      "span_contamination_rate": 0.38,
+      "policy_slot_crowding_pct": 0.2017,
+      "top1_retrieved_emotion_purity": 0.63
+    },
+    "B4": {
+      "span_contamination_count": 0,
+      "span_contamination_rate": 0.0,
+      "policy_slot_crowding_pct": 0.2017,
+      "top1_retrieved_emotion_purity": 0.63
+    }
+  },
+  "b4_error_taxonomy": {
+    "total_errors": 41,
+    "total_items": 120,
+    "counts_by_root_cause": {
+      "source": 6,
+      "prompt": 1,
+      "retrieval": 25,
+      "adaptation": 0,
+      "reasoning": 0,
+      "tool": 9
+    }
+  },
+  "near_duplicate_train_vs_test": {
+    "answerable_test_queries": 100,
+    "train_rows": 3875,
+    "exact_normalized_overlap": 0,
+    "cosine_ge_0_98": 1,
+    "cosine_ge_0_95": 16,
+    "median_max_cosine": 0.9235,
+    "p95_max_cosine": 0.9661
+  }
+}

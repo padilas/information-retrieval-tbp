@@ -1,3 +1,5 @@
+import hashlib
+import json
 import os
 from pathlib import Path
 
@@ -32,20 +34,21 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434/api/generate")
 TEMPERATURE = float(os.getenv("TEMPERATURE", "0.1"))
 SEED = int(os.getenv("SEED", "42"))
 MAX_TOKENS = int(os.getenv("MAX_TOKENS", "300"))
-LLM_TIMEOUT = int(os.getenv("LLM_TIMEOUT", "45"))
+LLM_TIMEOUT = int(os.getenv("LLM_TIMEOUT", "120"))
+ALLOW_FALLBACK = os.getenv("ALLOW_FALLBACK", "false").strip().lower() in ("1", "true", "yes")
 
-INDEX_VERSION = os.getenv("INDEX_VERSION", "corpus_v3")
+INDEX_VERSION = os.getenv("INDEX_VERSION", "corpus_v4")
 CHUNKING_STRATEGY = os.getenv("CHUNKING_STRATEGY", "heading_aware")
-TOP_K = int(os.getenv("TOP_K", "3"))
-CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "240"))
-CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "60"))
-BM25_K1 = float(os.getenv("BM25_K1", "1.2"))
-BM25_B = float(os.getenv("BM25_B", "0.4"))
-RRF_K = int(os.getenv("RRF_K", "30"))
-CAT_BOOST = float(os.getenv("CAT_BOOST", "1.15"))
-POLICY_BOOST = float(os.getenv("POLICY_BOOST", "1.25"))
-MAX_CTX_CHARS = int(os.getenv("MAX_CTX_CHARS", "1500"))
-EXEMPLARS_PER_CLASS = int(os.getenv("EXEMPLARS_PER_CLASS", "120"))
+TOP_K = int(os.getenv("TOP_K", "5"))
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "180"))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "45"))
+BM25_K1 = float(os.getenv("BM25_K1", "1.5"))
+BM25_B = float(os.getenv("BM25_B", "0.75"))
+RRF_K = int(os.getenv("RRF_K", "60"))
+CAT_BOOST = float(os.getenv("CAT_BOOST", "1.3"))
+POLICY_BOOST = float(os.getenv("POLICY_BOOST", "2.4"))
+MAX_CTX_CHARS = int(os.getenv("MAX_CTX_CHARS", "2800"))
+EXEMPLARS_PER_CLASS = int(os.getenv("EXEMPLARS_PER_CLASS", "65"))
 
 A7_LOW_TOPK = int(os.getenv("A7_LOW_TOPK", "2"))
 A7_LOW_CHARS = int(os.getenv("A7_LOW_CHARS", "900"))
@@ -60,3 +63,37 @@ B5_LORA_ADAPTER_DIR = PROJECT_ROOT / os.getenv("B5_LORA_ADAPTER_DIR", "models/qw
 B5_LORA_MODEL = os.getenv("B5_LORA_MODEL", "qwen25-prdect-lora")
 B6_MAX_TOOL_CALLS = int(os.getenv("B6_MAX_TOOL_CALLS", "4"))
 B6_TOKEN_BUDGET = int(os.getenv("B6_TOKEN_BUDGET", "1200"))
+B6_MAX_INPUT_CHARS = int(os.getenv("B6_MAX_INPUT_CHARS", "2000"))
+
+
+def resolved_config_dict():
+    return {
+        "BASE_MODEL": BASE_MODEL,
+        "B5_LORA_MODEL": B5_LORA_MODEL,
+        "EMBED_MODEL": EMBED_MODEL,
+        "TEMPERATURE": TEMPERATURE,
+        "SEED": SEED,
+        "MAX_TOKENS": MAX_TOKENS,
+        "INDEX_VERSION": INDEX_VERSION,
+        "CHUNKING_STRATEGY": CHUNKING_STRATEGY,
+        "TOP_K": TOP_K,
+        "CHUNK_SIZE": CHUNK_SIZE,
+        "CHUNK_OVERLAP": CHUNK_OVERLAP,
+        "BM25_K1": BM25_K1,
+        "BM25_B": BM25_B,
+        "RRF_K": RRF_K,
+        "CAT_BOOST": CAT_BOOST,
+        "POLICY_BOOST": POLICY_BOOST,
+        "MAX_CTX_CHARS": MAX_CTX_CHARS,
+        "B4_SUFFICIENCY_THRESHOLD": B4_SUFFICIENCY_THRESHOLD,
+        "B4_MAX_RETRIES": B4_MAX_RETRIES,
+        "B6_MAX_TOOL_CALLS": B6_MAX_TOOL_CALLS,
+        "B6_MAX_INPUT_CHARS": B6_MAX_INPUT_CHARS,
+        "ALLOW_FALLBACK": ALLOW_FALLBACK,
+    }
+
+
+def get_config_hash():
+    blob = json.dumps(resolved_config_dict(), sort_keys=True)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:12]
+
